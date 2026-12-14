@@ -69,8 +69,9 @@ const FormContact = () => {
           required
         >
           <option value="">Selecciona una opción</option>
-          <option value="owner">Dueño de mascota</option>
-          <option value="walker">Paseador interesado</option>
+          <option value="student">Estudiante / Egresado</option>
+          <option value="organization">Empresa / Entidad</option>
+          <option value="faculty">Docente / Coordinación Académica</option>
           <option value="other">Otro</option>
         </select>
       </div>
@@ -137,7 +138,7 @@ const FormContact = () => {
           <option value="">Selecciona un asunto</option>
           <option value="info-general">Información general</option>
           <option value="como-funciona">¿Cómo funciona la plataforma?</option>
-          <option value="ser-paseador">Quiero ser paseador</option>
+          <option value="practicas-empleo">Prácticas académicas o vacantes</option>
           <option value="problema-tecnico">Problema técnico</option>
           <option value="sugerencia">Sugerencia o mejora</option>
           <option value="otro">Otro</option>

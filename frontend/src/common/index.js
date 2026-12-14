@@ -335,14 +335,14 @@ categories: {
 
 
 
- // — WALKER: aplicación —
+  // — DOCENTE: aplicación —
   teacherApply: {
     url: `${backendDomain}/api/teachers/apply`,
     method: 'PUT',
     credentials: 'include',
   },
 
-  // — WALKER: publicaciones —
+  // — DOCENTE: publicaciones —
   teacherPostsList: teacherId => ({
     url: `${backendDomain}/api/teachers/${teacherId}/posts`,
     method: 'GET',
@@ -363,7 +363,7 @@ categories: {
 
 
   
-  // — WALKER: reservas/intereses —
+  // — DOCENTE: reservas/intereses —
   teacherBookingsList: teacherId => ({
     url: `${backendDomain}/api/teachers/${teacherId}/bookings`,
     method: 'GET',
@@ -382,7 +382,7 @@ categories: {
     headers: { 'Content-Type': 'application/json' },
   }),
 
-  // — WALKER: estadísticas —
+  // — DOCENTE: estadísticas —
   teacherStats: {
     url: `${backendDomain}/api/teachers/stats`,
     method: 'GET',
@@ -543,161 +543,6 @@ categories: {
     url: `${backendDomain}/api/exams/evaluate`,
     method: 'POST',
     credentials: 'include',
-  },
-
-  // --- APIs DE WALKER PROFILE (LEGACY) ---
-  
-  // Subir documentos del walker (cédula, antecedentes, foto)
-  uploadWalkerDocuments: {
-    url: `${backendDomain}/api/walkers/upload-documents`,
-    method: 'POST',
-    credentials: 'include',
-  },
-  
-  // Obtener estadísticas del walker (perfil propio)
-  getMyWalkerStats: {
-    url: `${backendDomain}/api/walker/stats`,
-    method: 'GET',
-    credentials: 'include',
-  },
-  
-  // Búsqueda avanzada de walkers (público)
-  searchWalkers: {
-    url: `${backendDomain}/api/walkers/search`,
-    method: 'GET',
-  },
-
-  // Obtener paseadores verificados (público)
-  getVerifiedWalkers: {
-    url: `${backendDomain}/api/walkers/verified`,
-    method: 'GET',
-  },
-
-  // Obtener detalles de un walker específico (público)
-  getWalkerById: {
-    url: `${backendDomain}/api/walkers`,
-    method: 'GET',
-  },
-
-  // ===== WALKER DASHBOARD APIs =====
-  // Obtener perfil del walker (propio)
-  getWalkerProfile: {
-    url: `${backendDomain}/api/walker/profile`,
-    method: 'GET',
-    credentials: 'include',
-  },
-
-  // Actualizar perfil del walker
-  updateWalkerProfile: {
-    url: `${backendDomain}/api/walker/profile`,
-    method: 'PUT',
-    credentials: 'include',
-  },
-
-  // Enviar perfil para verificación
-  submitWalkerForVerification: {
-    url: `${backendDomain}/api/walker/profile/submit-verification`,
-    method: 'PATCH',
-    credentials: 'include',
-  },
-
-  // Alternar publicación de ofertas
-  toggleWalkerPublication: {
-    url: `${backendDomain}/api/walker/profile/toggle-publication`,
-    method: 'PATCH',
-    credentials: 'include',
-  },
-
-  // Migrar walker al modelo público
-  migrateWalkerToPublic: {
-    url: `${backendDomain}/api/walker/migrate-to-public`,
-    method: 'POST',
-    credentials: 'include',
-  },
-
-  // Subir archivos del walker
-  uploadWalkerFile: {
-    url: `${backendDomain}/api/walker/upload-file`,
-    method: 'POST',
-    credentials: 'include',
-  },
-
-  // ===== WALKER MANAGEMENT APIs (ADMIN) =====
-  // Obtener paseadores pendientes
-  getPendingWalkers: {
-    url: `${backendDomain}/api/admin/walkers/pending`,
-    method: 'GET',
-    credentials: 'include',
-  },
-
-  // Obtener todos los paseadores con filtros
-  getAllWalkers: {
-    url: `${backendDomain}/api/admin/walkers`,
-    method: 'GET',
-    credentials: 'include',
-  },
-
-  // Obtener detalles de un paseador
-  getWalkerDetails: (walkerId) => ({
-    url: `${backendDomain}/api/admin/walkers/${walkerId}`,
-    method: 'GET',
-    credentials: 'include',
-  }),
-
-  // Aprobar paseador
-  approveWalker: (walkerId) => ({
-    url: `${backendDomain}/api/admin/walkers/${walkerId}/approve`,
-    method: 'PATCH',
-    credentials: 'include',
-    headers: { 'Content-Type': 'application/json' },
-  }),
-
-  // Rechazar paseador
-  rejectWalker: (walkerId) => ({
-    url: `${backendDomain}/api/admin/walkers/${walkerId}/reject`,
-    method: 'PATCH',
-    credentials: 'include',
-    headers: { 'Content-Type': 'application/json' },
-  }),
-
-  // Suspender paseador
-  suspendWalker: (walkerId) => ({
-    url: `${backendDomain}/api/admin/walkers/${walkerId}/suspend`,
-    method: 'PUT',
-    credentials: 'include',
-    headers: { 'Content-Type': 'application/json' },
-  }),
-
-  // Actualizar perfil de walker (dashboard)
-  updateWalkerProfileData: {
-    url: `${backendDomain}/api/walker/profile`,
-    method: 'PUT',
-    credentials: 'include',
-    headers: { 'Content-Type': 'application/json' },
-  },
-
-  // Actualizar horarios
-  updateWalkerSchedule: {
-    url: `${backendDomain}/api/walker/schedule`,
-    method: 'PUT',
-    credentials: 'include',
-    headers: { 'Content-Type': 'application/json' },
-  },
-
-  // Actualizar servicios
-  updateWalkerServices: {
-    url: `${backendDomain}/api/walker/services`,
-    method: 'PUT',
-    credentials: 'include',
-    headers: { 'Content-Type': 'application/json' },
-  },
-
-  // Cambiar disponibilidad
-  toggleWalkerAvailability: {
-    url: `${backendDomain}/api/walker/availability`,
-    method: 'PUT',
-    credentials: 'include',
-    headers: { 'Content-Type': 'application/json' },
   },
 
   // --- Rutas de Upload de Imágenes ---

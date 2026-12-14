@@ -60,49 +60,50 @@ export default function Home() {
           <div className="text-center">
             <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full mb-6">
               <FaGraduationCap className="text-xl" />
-              <span className="font-semibold">Publientis</span>
+              <span className="font-semibold">Publientis · Prácticas, Empleo y Procesos</span>
             </div>
             <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">
-              Construye tu{' '}
+              Conecta tu{' '}
               <span className="bg-gradient-to-r from-yellow-300 to-orange-400 bg-clip-text text-transparent">
-                Futuro Académico
-              </span>
+                Proceso Académico
+              </span>{' '}
+              con Empresas Reales
             </h1>
             <p className="text-xl text-blue-100 mb-8 max-w-3xl mx-auto leading-relaxed">
-              La plataforma donde estudiantes, facultad y empresas se conectan. 
-              Comparte tus logros, descubre oportunidades y construye tu red profesional.
+              Estudiantes y egresados muestran sus evidencias, portafolio y CV para acceder a prácticas
+              académicas (con o sin patrocinio económico) o vinculación laboral directa con empresas y entidades.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               {!user?._id ? (
                 <>
                   <Link
-                    to="/sign-up"
+                    to="/jobs"
                     className="bg-white text-blue-600 px-8 py-4 rounded-lg font-semibold hover:bg-blue-50 transition-all shadow-lg inline-flex items-center justify-center text-lg"
                   >
-                    Únete Ahora
+                    Explorar Prácticas y Vacantes
                     <FiArrowRight className="ml-2" />
                   </Link>
                   <Link
-                    to="/academic/feed"
+                    to="/sign-up"
                     className="border-2 border-white hover:bg-white hover:text-blue-600 text-white px-8 py-4 rounded-lg font-semibold transition-all inline-flex items-center justify-center text-lg"
                   >
-                    Explorar Feed
+                    Crear Perfil o Empresa
                   </Link>
                 </>
               ) : (
                 <>
                   <Link
-                    to="/academic/feed"
+                    to="/jobs"
                     className="bg-white text-blue-600 px-8 py-4 rounded-lg font-semibold hover:bg-blue-50 transition-all shadow-lg inline-flex items-center justify-center text-lg"
                   >
-                    Ver Feed Académico
+                    Ver Prácticas y Empleos
                     <FiArrowRight className="ml-2" />
                   </Link>
                   <Link
-                    to="/academic/create-publication"
+                    to="/"
                     className="border-2 border-white hover:bg-white hover:text-blue-600 text-white px-8 py-4 rounded-lg font-semibold transition-all inline-flex items-center justify-center text-lg"
                   >
-                    Crear Publicación
+                    Explorar Vitrina de Talento
                   </Link>
                 </>
               )}

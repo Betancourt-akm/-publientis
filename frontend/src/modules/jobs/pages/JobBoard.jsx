@@ -29,17 +29,19 @@ const JobBoard = () => {
 
   const [jobs, setJobs] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [errorMsg, setErrorMsg] = useState('');
   const [pagination, setPagination] = useState({ total: 0, page: 1, pages: 1 });
   const [showFilters, setShowFilters] = useState(false);
 
   // Filtros
-  const [search, setSearch] = useState(searchParams.get('search') || '');
+  const [search, setSearch] = useState(searchParams.get('search') || searchParams.get('q') || '');
   const [type, setType] = useState(searchParams.get('type') || '');
   const [faculty, setFaculty] = useState(searchParams.get('faculty') || '');
   const [modality, setModality] = useState(searchParams.get('modality') || '');
 
   const fetchJobs = useCallback(async (page = 1) => {
     setLoading(true);
+    setErrorMsg('');
     try {
       const params = { page, limit: 12 };
       if (search) params.search = search;
@@ -49,11 +51,17 @@ const JobBoard = () => {
 
       const result = await jobService.getActiveOffers(params);
       if (result.success) {
-        setJobs(result.data);
-        setPagination(result.pagination);
+        setJobs(result.data || []);
+        setPagination(result.pagination || { total: 0, page: 1, pages: 1 });
+      } else {
+        setErrorMsg(result.message || 'No se pudieron cargar las oportunidades.');
       }
     } catch (error) {
       console.error('Error fetching jobs:', error);
+      setErrorMsg(
+        error?.response?.data?.message ||
+          'No se pudo conectar con el servidor para cargar las prácticas y vacantes.'
+      );
     } finally {
       setLoading(false);
     }
@@ -194,12 +202,26 @@ const JobBoard = () => {
         <span>{pagination.total} oferta{pagination.total !== 1 ? 's' : ''} encontrada{pagination.total !== 1 ? 's' : ''}</span>
       </div>
 
+      {errorMsg && (
+        <div className="job-board__empty" role="alert">
+          <h3>No pudimos cargar las oportunidades</h3>
+          <p>{errorMsg}</p>
+          <button
+            type="button"
+            className="job-board__clear-filters"
+            onClick={() => fetchJobs(1)}
+          >
+            Reintentar
+          </button>
+        </div>
+      )}
+
       {loading ? (
         <div className="job-board__loading">
           <div className="job-board__spinner"></div>
           <p>Cargando ofertas...</p>
         </div>
-      ) : jobs.length === 0 ? (
+      ) : !errorMsg && jobs.length === 0 ? (
         <div className="job-board__empty">
           <FaBriefcase className="job-board__empty-icon" />
           <h3>No hay ofertas disponibles</h3>

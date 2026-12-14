@@ -5,7 +5,7 @@ import { useNavigate } from "react-router-dom";
 import SummaryApi from "../../common";
 
 /**
- * Componente de botón PayPal Card optimizado para Sako Pets
+ * Componente de botón PayPal Card optimizado para Publientis
  * @param {Object} props
  * @param {Object} props.product - Objeto con descripción y costo del producto
  * @param {string} props.product.description - Descripción del pedido
@@ -32,7 +32,7 @@ const PayPalCardButton = ({ product, cart, shippingInfo }) => {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         product: {
-          description: product?.description || "Compra en Sako Pets",
+          description: product?.description || "Compra en Publientis",
           cost: product?.cost,
         },
       }),

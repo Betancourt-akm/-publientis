@@ -16,8 +16,7 @@ async function isAdmin(userId) {
  */
 async function isTeacher(userId) {
   const u = await userModel.findById(userId);
-  // suponemos que el profe debe estar aprobado para tener permisos
-  return !!(u && u.role === 'WALKER' && u.metadata?.profileStatus === 'APPROVED');
+  return !!(u && (u.role === 'DOCENTE' || u.role === 'FACULTY'));
 }
 
 /**
@@ -26,7 +25,7 @@ async function isTeacher(userId) {
  */
 async function isStudent(userId) {
   const u = await userModel.findById(userId);
-  return !!(u && u.role === 'OWNER');
+  return !!(u && (u.role === 'STUDENT' || u.role === 'USER'));
 }
 
 module.exports = {

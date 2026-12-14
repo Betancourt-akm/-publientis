@@ -37,7 +37,7 @@ const consoleFormat = winston.format.combine(
 const logger = winston.createLogger({
   level: process.env.LOG_LEVEL || 'info',
   format: customFormat,
-  defaultMeta: { service: 'sako-pets-backend' },
+  defaultMeta: { service: 'publientis-backend' },
   transports: [
     // Logs de errores
     new winston.transports.File({
@@ -87,7 +87,7 @@ if (process.env.NODE_ENV !== 'production') {
 const securityLogger = winston.createLogger({
   level: 'info',
   format: customFormat,
-  defaultMeta: { service: 'sako-pets-security' },
+  defaultMeta: { service: 'publientis-security' },
   transports: [
     new winston.transports.File({
       filename: path.join(logDir, 'security.log'),
@@ -106,7 +106,7 @@ const securityLogger = winston.createLogger({
 const auditLogger = winston.createLogger({
   level: 'info',
   format: customFormat,
-  defaultMeta: { service: 'sako-pets-audit' },
+  defaultMeta: { service: 'publientis-audit' },
   transports: [
     new winston.transports.File({
       filename: path.join(logDir, 'audit.log'),

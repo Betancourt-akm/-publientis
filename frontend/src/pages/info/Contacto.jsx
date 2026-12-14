@@ -1,13 +1,13 @@
 // src/pages/Contacto.jsx
 import React from 'react';
-import { FaEnvelope, FaWhatsapp, FaPaw, FaHeart, FaPhone } from 'react-icons/fa';
+import { FaEnvelope, FaWhatsapp, FaGraduationCap, FaCheckCircle, FaPhone } from 'react-icons/fa';
 import FormContact from '../../form/FormContact';
 
 const Contacto = () => {
   const supportNumber = "573001234567";
   
   const handleWhatsApp = () => {
-    const message = `¡Hola! Me gustaría obtener más información sobre Sako Pets. 🐾`;
+    const message = `¡Hola! Me gustaría obtener más información sobre Publientis.`;
     window.open(`https://wa.me/${supportNumber}?text=${encodeURIComponent(message)}`, '_blank');
   };
 
@@ -17,11 +17,11 @@ const Contacto = () => {
         {/* Header */}
         <div className="text-center mb-12">
           <h1 className="text-4xl font-bold text-gray-800 mb-4 flex items-center justify-center">
-            <FaPaw className="mr-3 text-blue-600" />
+            <FaGraduationCap className="mr-3 text-blue-600" />
             Contáctanos
           </h1>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            En Sako Pets estamos comprometidos con el bienestar de tu mascota. 
+            En Publientis conectamos a estudiantes y egresados con empresas y entidades para prácticas académicas y vinculación laboral.
             ¿Tienes preguntas o necesitas ayuda? ¡Estamos aquí para ti!
           </p>
         </div>
@@ -67,10 +67,10 @@ const Contacto = () => {
                         Para consultas detalladas o solicitudes específicas.
                       </p>
                       <a
-                        href="mailto:contacto@sakopets.com"
+                        href="mailto:contacto@publientis.online"
                         className="text-blue-600 hover:text-blue-800 font-medium"
                       >
-                        contacto@sakopets.com
+                        contacto@publientis.online
                       </a>
                     </div>
                   </div>
@@ -102,25 +102,25 @@ const Contacto = () => {
             {/* Información adicional */}
             <div className="bg-gradient-to-br from-blue-50 to-purple-50 rounded-lg p-6">
               <h3 className="text-lg font-semibold text-gray-800 mb-3 flex items-center">
-                <FaHeart className="mr-2 text-red-500" />
-                ¿Por qué elegirnos?
+                <FaCheckCircle className="mr-2 text-blue-600" />
+                ¿Por qué elegir Publientis?
               </h3>
               <ul className="space-y-2 text-gray-600">
                 <li className="flex items-center">
                   <span className="w-2 h-2 bg-blue-500 rounded-full mr-3"></span>
-                  Paseadores verificados y confiables
+                  Talento estudiantil y procesos académicos verificados
                 </li>
                 <li className="flex items-center">
                   <span className="w-2 h-2 bg-blue-500 rounded-full mr-3"></span>
-                  Servicio 100% online y conveniente
+                  Prácticas con o sin patrocinio y empleabilidad directa
                 </li>
                 <li className="flex items-center">
                   <span className="w-2 h-2 bg-blue-500 rounded-full mr-3"></span>
-                  Soporte 24/7 para emergencias
+                  Seguimiento institucional de convenios y postulaciones
                 </li>
                 <li className="flex items-center">
                   <span className="w-2 h-2 bg-blue-500 rounded-full mr-3"></span>
-                  Precios justos y transparentes
+                  Portafolios, evidencias reales y CV integrado
                 </li>
               </ul>
             </div>

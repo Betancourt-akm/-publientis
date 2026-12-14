@@ -83,11 +83,16 @@ const Perfil = () => {
   // Función para obtener el color del rol
   const getRoleColor = (role) => {
     switch (role?.toUpperCase()) {
-      case 'WALKER':
+      case 'STUDENT':
+      case 'USER':
         return 'bg-blue-100 text-blue-800';
-      case 'OWNER':
+      case 'ORGANIZATION':
         return 'bg-green-100 text-green-800';
+      case 'FACULTY':
+      case 'DOCENTE':
+        return 'bg-indigo-100 text-indigo-800';
       case 'ADMIN':
+      case 'OWNER':
         return 'bg-purple-100 text-purple-800';
       default:
         return 'bg-gray-100 text-gray-800';
@@ -97,12 +102,18 @@ const Perfil = () => {
   // Función para obtener el texto del rol en español
   const getRoleText = (role) => {
     switch (role?.toUpperCase()) {
-      case 'WALKER':
-        return 'Paseador';
-      case 'OWNER':
-        return 'Dueño de Mascota';
+      case 'STUDENT':
+      case 'USER':
+        return 'Estudiante / Egresado';
+      case 'ORGANIZATION':
+        return 'Empresa / Entidad';
+      case 'FACULTY':
+      case 'DOCENTE':
+        return 'Docente / Facultad';
       case 'ADMIN':
         return 'Administrador';
+      case 'OWNER':
+        return 'Propietario';
       default:
         return 'Usuario';
     }

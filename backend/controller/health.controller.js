@@ -4,7 +4,7 @@ const healthCheck = (req, res) => {
   try {
     const healthData = {
       success: true,
-      message: "Servidor Sako Pets funcionando correctamente",
+      message: "Servidor Publientis funcionando correctamente",
       timestamp: new Date().toISOString(),
       environment: process.env.NODE_ENV || 'development',
       port: process.env.PORT || 8070,
@@ -31,10 +31,10 @@ const serverInfo = (req, res) => {
   try {
     const info = {
       success: true,
-      message: "Información del servidor Sako Pets",
+      message: "Información del servidor Publientis",
       server: {
-        name: "Sako Pets Backend",
-        description: "API para plataforma de cuidado de mascotas",
+        name: "Publientis Backend",
+        description: "API para plataforma de conexión académica, prácticas y empleabilidad",
         version: "1.0.0",
         environment: process.env.NODE_ENV || 'development',
         port: process.env.PORT || 8070,
@@ -51,8 +51,9 @@ const serverInfo = (req, res) => {
       endpoints: {
         auth: "/api/auth/*",
         users: "/api/users/*",
-        walkers: "/api/walkers/*",
-        bookings: "/api/bookings/*",
+        jobs: "/api/jobs/*",
+        academic: "/api/academic/*",
+        marketplace: "/api/marketplace/*",
         health: "/api/health"
       }
     };

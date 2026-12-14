@@ -88,7 +88,7 @@ export const uploadFileToCloudinary = async (file, fieldName, onProgress = null)
       });
 
       // Configurar y enviar request
-      xhr.open('POST', SummaryApi.uploadWalkerFile.url);
+      xhr.open('POST', SummaryApi.uploadImage.url);
       xhr.setRequestHeader('Authorization', `Bearer ${token}`);
       xhr.timeout = 60000; // 60 segundos timeout
       xhr.send(formData);

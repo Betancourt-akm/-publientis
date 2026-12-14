@@ -7,6 +7,7 @@ import {
 } from 'react-icons/fa';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { Context } from '../context';
+import { usePlatformConfig } from '../context/PlatformConfigContext';
 import Logo from '../components/logo/Logo';
 import NotificationCenter from '../components/notifications/NotificationCenter';
 import FriendRequestsBadge from '../components/friends/FriendRequestsBadge';
@@ -20,6 +21,7 @@ const ACCENT = {
 
 const Header = () => {
   const { user, logout } = useContext(Context);
+  const { isModuleEnabled } = usePlatformConfig();
   const location = useLocation();
   const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -67,35 +69,40 @@ const Header = () => {
     }
   };
 
+  const academicAndJobsEnabled = isModuleEnabled('academicAndJobsEnabled');
+  const studentShowcaseEnabled = isModuleEnabled('studentShowcaseEnabled');
+  const socialNetworkEnabled = isModuleEnabled('socialNetworkEnabled');
+
   /* ── nav items ── */
   const navItems = isOrganization ? [
-    { name: 'Talento',      path: '/',               icon: FaUserGraduate, accent: 'blue'  },
-    { name: 'Mis Ofertas',  path: '/jobs/my-offers', icon: FaBriefcase,    accent: 'blue'  },
-    { name: 'Publicar',     path: '/jobs/create',    icon: FaPlus,         accent: 'green' },
+    ...(studentShowcaseEnabled ? [{ name: 'Talento',      path: '/',               icon: FaUserGraduate, accent: 'blue'  }] : []),
+    ...(academicAndJobsEnabled ? [{ name: 'Mis Ofertas',  path: '/jobs/my-offers', icon: FaBriefcase,    accent: 'blue'  }] : []),
+    ...(academicAndJobsEnabled ? [{ name: 'Publicar',     path: '/jobs/create',    icon: FaPlus,         accent: 'green' }] : []),
   ] : [
-    { name: 'Talento',       path: '/',                      icon: FaUserGraduate, accent: 'blue'   },
-    { name: 'Oportunidades', path: '/jobs',                   icon: FaBriefcase,    accent: 'blue'   },
-    ...(user?._id   ? [{ name: 'Comunidad',   path: '/comunidad',            icon: FaUsers,        accent: 'blue'   }] : []),
-    ...(isFaculty   ? [{ name: 'Matchmaking', path: '/dashboard/matchmaking', icon: FaHandshake,    accent: 'green'  }] : []),
-    ...(canApprove  ? [{ name: 'Aprobar',     path: '/jobs/approval',         icon: FaGraduationCap,accent: 'purple' }] : []),
-    ...(isAdmin     ? [{ name: 'Admin',       path: '/admin-panel',           icon: FaUserShield,   accent: 'teal'   }] : []),
+    ...(studentShowcaseEnabled ? [{ name: 'Talento y Procesos', path: '/',        icon: FaUserGraduate, accent: 'blue'   }] : []),
+    ...(academicAndJobsEnabled ? [{ name: 'Prácticas y Empleos', path: '/jobs',   icon: FaBriefcase,    accent: 'blue'   }] : []),
+    ...(user?._id && socialNetworkEnabled ? [{ name: 'Comunidad', path: '/comunidad',      icon: FaUsers,        accent: 'blue'   }] : []),
+    ...(isFaculty && academicAndJobsEnabled ? [{ name: 'Matchmaking', path: '/dashboard/matchmaking', icon: FaHandshake, accent: 'green' }] : []),
+    ...(canApprove && academicAndJobsEnabled ? [{ name: 'Aprobar', path: '/jobs/approval', icon: FaGraduationCap, accent: 'purple' }] : []),
+    ...(isAdmin ? [{ name: 'Admin', path: '/admin-panel', icon: FaUserShield, accent: 'teal' }] : []),
   ];
 
   /* ── user dropdown items ── */
   const userMenuItems = user?._id ? [
     // ── Perfil
-    { name: 'Mi perfil',     path: `/academic/profile/${user._id}`, icon: FaUser },
-    { name: 'Editar perfil', path: '/academic/edit-profile',         icon: FaEdit },
+    ...(studentShowcaseEnabled ? [{ name: 'Mi perfil',     path: `/academic/profile/${user._id}`, icon: FaUser }] : []),
+    ...(studentShowcaseEnabled ? [{ name: 'Editar perfil', path: '/academic/edit-profile',         icon: FaEdit }] : []),
     { name: 'Mi cuenta',     path: '/perfil',                        icon: FaCog  },
     { divider: true },
     // ── Actividad
-    ...(!isOrganization ? [{ name: 'Mis publicaciones', path: `/academic/profile/${user._id}`, icon: FaNewspaper }] : []),
-    ...(isStudent || isAdmin    ? [{ name: 'Mis postulaciones', path: '/jobs/my-applications', icon: FaBriefcase }] : []),
-    ...(isOrganization            ? [{ name: 'Mi Dashboard',    path: '/organization-dashboard', icon: FaBuilding }] : []),
-    ...(isOrganization || isAdmin ? [{ name: 'Mis ofertas',     path: '/jobs/my-offers',        icon: FaBriefcase }] : []),
-    ...(isFaculty               ? [{ name: 'Matchmaking',       path: '/dashboard/matchmaking', icon: FaHandshake }] : []),
-    ...(canApprove              ? [{ name: 'Aprobar ofertas',   path: '/jobs/approval',          icon: FaGraduationCap }] : []),
-    ...(isAdmin                 ? [{ name: 'Panel Admin',       path: '/admin-panel',            icon: FaUserShield }] : []),
+    ...(!isOrganization && academicAndJobsEnabled ? [{ name: 'Mi portafolio y CV', path: '/perfil/portafolio', icon: FaGraduationCap }] : []),
+    ...(!isOrganization && studentShowcaseEnabled ? [{ name: 'Mis publicaciones', path: `/academic/profile/${user._id}`, icon: FaNewspaper }] : []),
+    ...((isStudent || isAdmin) && academicAndJobsEnabled ? [{ name: 'Mis postulaciones', path: '/jobs/my-applications', icon: FaBriefcase }] : []),
+    ...(isOrganization ? [{ name: 'Mi Dashboard', path: '/organization-dashboard', icon: FaBuilding }] : []),
+    ...((isOrganization || isAdmin) && academicAndJobsEnabled ? [{ name: 'Mis ofertas', path: '/jobs/my-offers', icon: FaBriefcase }] : []),
+    ...(isFaculty && academicAndJobsEnabled ? [{ name: 'Matchmaking', path: '/dashboard/matchmaking', icon: FaHandshake }] : []),
+    ...(canApprove && academicAndJobsEnabled ? [{ name: 'Aprobar ofertas', path: '/jobs/approval', icon: FaGraduationCap }] : []),
+    ...(isAdmin ? [{ name: 'Panel Admin', path: '/admin-panel', icon: FaUserShield }] : []),
     { divider: true },
     // ── Sesión
     { name: 'Cerrar sesión', action: logout, icon: FaSignOutAlt, danger: true },
@@ -170,8 +177,8 @@ const Header = () => {
               <FaSearch className="text-[17px]" />
             </button>
 
-            {/* Friend requests badge — logged-in only */}
-            {user?._id && <FriendRequestsBadge />}
+            {/* Friend requests badge — solo si red social está activa */}
+            {user?._id && socialNetworkEnabled && <FriendRequestsBadge />}
 
             {/* Notifications — logged-in only */}
             {user?._id && <NotificationCenter />}

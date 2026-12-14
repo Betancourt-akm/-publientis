@@ -106,14 +106,12 @@ const ResetPassword = () => {
                     
                     let redirectPath = '/'; // Default: home
                     
-                    if (userRole === 'WALKER') {
-                        redirectPath = '/walker/dashboard'; // Dashboard de paseador
-                        console.log('=== WALKER DETECTADO - Redirigiendo a dashboard ===');
-                    } else if (userRole === 'OWNER') {
-                        redirectPath = '/'; // Home
-                        console.log('=== OWNER DETECTADO - Redirigiendo a home ===');
-                    } else {
-                        console.log('=== ROL NO DETECTADO - Redirigiendo al home ===');
+                    if (userRole === 'ADMIN' || userRole === 'OWNER') {
+                        redirectPath = '/admin-panel';
+                    } else if (userRole === 'ORGANIZATION') {
+                        redirectPath = '/organization-dashboard';
+                    } else if (userRole === 'FACULTY' || userRole === 'DOCENTE') {
+                        redirectPath = '/employability-dashboard';
                     }
                     
                     console.log('Ruta de redirección:', redirectPath);

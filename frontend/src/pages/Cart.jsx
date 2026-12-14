@@ -403,7 +403,7 @@ const Cart = () => {
                 </p>
                 <PayPalCardButton
                   product={{
-                    description: `Pedido Sako Pets - ${cart.totalItems} producto(s)`,
+                    description: `Pedido Publientis - ${cart.totalItems} producto(s)`,
                     cost: (calculateTotal() / 4000).toFixed(2) // Convertir COP a USD
                   }}
                   cart={cart}

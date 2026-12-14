@@ -1,6 +1,10 @@
 const express = require('express');
 const router = express.Router();
 const adminController = require('../controller/adminController');
+const {
+  getAdminPlatformConfig,
+  updateAdminPlatformConfig
+} = require('../controller/platformConfigController');
 const { 
   getAllOrders, 
   updatePaymentStatus, 
@@ -39,11 +43,9 @@ router.get('/orders', getAllOrders); // GET /api/admin/orders
 router.put('/orders/:id/payment-status', updatePaymentStatus); // PUT /api/admin/orders/:id/payment-status
 router.put('/orders/:id/order-status', updateOrderStatus); // PUT /api/admin/orders/:id/order-status
 
-// Rutas para gestión de paseadores
-router.get('/walkers/pending', adminController.getPendingWalkers);
-router.get('/walkers', adminController.getAllWalkers); // ✅ Nueva ruta para todos los walkers
-router.patch('/walkers/:walkerId/approve', adminController.approveWalker);
-router.patch('/walkers/:walkerId/reject', adminController.rejectWalker);
+// Rutas para configuración de módulos (Feature Flags)
+router.get('/platform/config', getAdminPlatformConfig); // GET /api/admin/platform/config
+router.put('/platform/config', updateAdminPlatformConfig); // PUT /api/admin/platform/config
 
 // Rutas para estadísticas del sistema
 router.get('/stats', adminController.getSystemStats);

@@ -1,18 +1,18 @@
 // src/App.js
 
-import React, { Suspense, useState, useEffect } from 'react';
+import React, { Suspense } from 'react';
 import './App.css';
 import { Outlet, useLocation } from 'react-router-dom';
 import Header from './layouts/Header';
 import Footer from './layouts/Footer';
-// ✅ ToastContainer ELIMINADO - Sin toasts molestos
-// import FloatingWhatsApp from './layouts/whatsapp/FloatingWhatsApp';
 import ChatWidget from './components/chat/ChatWidget';
 import GlobalChatManager from './components/chat/GlobalChatManager';
 import SessionManager from './components/auth/SessionManager';
+import { usePlatformConfig } from './context/PlatformConfigContext';
 
 function App() {
   const location = useLocation();
+  const { isModuleEnabled } = usePlatformConfig();
   
   // Rutas donde se muestra el footer
   const showFooter = ['/perfil', '/about', '/contacto'].includes(location.pathname) || 
@@ -37,8 +37,8 @@ function App() {
         </Suspense>
       </main>
       
-      {/* Chat entre amigos - estilo Facebook */}
-      <GlobalChatManager />
+      {/* Chat entre amigos - solo si el módulo social está activo */}
+      {isModuleEnabled('socialNetworkEnabled') && <GlobalChatManager />}
       
       {/* Chat Flotante con IA */}
       <ChatWidget />

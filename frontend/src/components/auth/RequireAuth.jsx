@@ -5,7 +5,7 @@ import { useSelector } from 'react-redux';
 /**
  * Protege rutas según el/los roles permitidos.
  *
- * @param {string[]} allowedRoles  Roles autorizados (p. ej. ['WALKER'])
+ * @param {string[]} allowedRoles  Roles autorizados (p. ej. ['ADMIN', 'ORGANIZATION'])
  * @param {ReactNode} [children]   Opcional: hijos directos si no usas <Outlet/>
  */
 export default function RequireAuth({ allowedRoles = [], children }) {

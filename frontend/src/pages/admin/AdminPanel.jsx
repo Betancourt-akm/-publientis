@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react'
 import { useSelector } from 'react-redux'
-import { FaRegUserCircle, FaUsers, FaUserShield, FaHandshake, FaChartLine, FaComments, FaClipboardList, FaTasks, FaGraduationCap, FaCheckCircle, FaBriefcase, FaCog, FaChevronDown, FaChevronRight, FaBox, FaShoppingCart, FaMoneyBillWave } from "react-icons/fa";
+import { FaRegUserCircle, FaUsers, FaUserShield, FaHandshake, FaChartLine, FaComments, FaClipboardList, FaTasks, FaGraduationCap, FaCheckCircle, FaSlidersH, FaChevronDown, FaChevronRight, FaBox, FaShoppingCart } from "react-icons/fa";
 import { Link, Outlet, useNavigate, useLocation } from 'react-router-dom';
 import ROLE from '../../common/role';
+import { usePlatformConfig } from '../../context/PlatformConfigContext';
 
 const AdminPanel = () => {
     const user = useSelector(state => state?.user?.user)
+    const { isModuleEnabled } = usePlatformConfig();
     const navigate = useNavigate()
     const location = useLocation();
 
@@ -71,6 +73,12 @@ const AdminPanel = () => {
     // === SECCIÓN 2: Administración Plataforma ===
     const adminLinks = [
         {
+            path: "modulos",
+            label: "Control de Módulos",
+            icon: <FaSlidersH className="mr-2" />,
+            description: "Interruptores de funcionalidad"
+        },
+        {
             path: "all-users",
             label: "Usuarios",
             icon: <FaUsers className="mr-2" />,
@@ -82,12 +90,12 @@ const AdminPanel = () => {
             icon: <FaClipboardList className="mr-2" />,
             description: "Convenios, vacantes y tags"
         },
-        {
+        ...(isModuleEnabled('socialNetworkEnabled') ? [{
             path: "chat",
             label: "Mensajería",
             icon: <FaComments className="mr-2" />,
             description: "Chat con usuarios"
-        },
+        }] : []),
     ];
 
     // === SECCIÓN 3: Recursos Secundarios (Legacy E-commerce) ===
@@ -168,33 +176,37 @@ const AdminPanel = () => {
                 <div className="border-t border-gray-100 my-2"></div>
                 {renderNavSection('Administración', adminLinks)}
                 
-                <div className="border-t border-gray-100 my-2"></div>
-                <div className="px-4 py-2">
-                    <button 
-                        onClick={() => setShowLegacy(!showLegacy)}
-                        className="flex items-center w-full text-xs font-bold uppercase tracking-wider text-gray-400 hover:text-gray-600 transition-colors"
-                    >
-                        {showLegacy ? <FaChevronDown className="mr-1" size={10} /> : <FaChevronRight className="mr-1" size={10} />}
-                        Recursos
-                    </button>
-                </div>
-                {showLegacy && legacyLinks.map((link, index) => (
-                    <Link 
-                        key={index}
-                        to={`/admin-panel/${link.path}`}
-                        className={`
-                            px-4 py-2 mx-2 mb-1 rounded-lg transition-all duration-200 flex items-center text-sm
-                            ${isActive(link.path) 
-                                ? 'bg-gray-200 text-gray-800' 
-                                : 'hover:bg-gray-50 text-gray-500 hover:text-gray-700'}
-                        `}
-                    >
-                        {link.icon}
-                        <div className="flex-1">
-                            <div className="font-medium">{link.label}</div>
+                {isModuleEnabled('marketplaceEnabled') && (
+                    <>
+                        <div className="border-t border-gray-100 my-2"></div>
+                        <div className="px-4 py-2">
+                            <button 
+                                onClick={() => setShowLegacy(!showLegacy)}
+                                className="flex items-center w-full text-xs font-bold uppercase tracking-wider text-gray-400 hover:text-gray-600 transition-colors"
+                            >
+                                {showLegacy ? <FaChevronDown className="mr-1" size={10} /> : <FaChevronRight className="mr-1" size={10} />}
+                                Tienda / Recursos
+                            </button>
                         </div>
-                    </Link>
-                ))}
+                        {showLegacy && legacyLinks.map((link, index) => (
+                            <Link 
+                                key={index}
+                                to={`/admin-panel/${link.path}`}
+                                className={`
+                                    px-4 py-2 mx-2 mb-1 rounded-lg transition-all duration-200 flex items-center text-sm
+                                    ${isActive(link.path) 
+                                        ? 'bg-gray-200 text-gray-800' 
+                                        : 'hover:bg-gray-50 text-gray-500 hover:text-gray-700'}
+                                `}
+                            >
+                                {link.icon}
+                                <div className="flex-1">
+                                    <div className="font-medium">{link.label}</div>
+                                </div>
+                            </Link>
+                        ))}
+                    </>
+                )}
             </div>
         </aside>
 

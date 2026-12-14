@@ -50,8 +50,9 @@ const authValidation = {
       .withMessage('Apellido debe tener entre 2-50 caracteres y solo letras'),
     
     body('role')
-      .isIn(['OWNER', 'WALKER'])
-      .withMessage('Rol debe ser OWNER o WALKER'),
+      .optional()
+      .isIn(['STUDENT', 'USER', 'ORGANIZATION', 'FACULTY', 'DOCENTE', 'ADMIN', 'OWNER'])
+      .withMessage('Rol inválido'),
     
     body('phone')
       .optional()
@@ -145,152 +146,6 @@ const userValidation = {
   ]
 };
 
-// Validaciones para paseadores
-const walkerValidation = {
-  application: [
-    body('experience')
-      .isInt({ min: 0, max: 50 })
-      .withMessage('Experiencia debe ser un número entre 0 y 50 años'),
-    
-    body('services')
-      .isArray({ min: 1 })
-      .withMessage('Debe seleccionar al menos un servicio'),
-    
-    body('services.*')
-      .isIn(['WALK', 'CARE', 'TRAINING', 'GROOMING', 'BOARDING'])
-      .withMessage('Servicio inválido'),
-    
-    body('availability')
-      .isObject()
-      .withMessage('Disponibilidad debe ser un objeto'),
-    
-    body('hourlyRate')
-      .isFloat({ min: 10000, max: 100000 })
-      .withMessage('Tarifa por hora debe estar entre $10,000 y $100,000'),
-    
-    body('coverageArea')
-      .isArray({ min: 1 })
-      .withMessage('Debe seleccionar al menos una zona de cobertura'),
-    
-    body('emergencyContact.name')
-      .trim()
-      .isLength({ min: 2, max: 100 })
-      .withMessage('Nombre de contacto de emergencia requerido'),
-    
-    body('emergencyContact.phone')
-      .isMobilePhone('es-CO')
-      .withMessage('Teléfono de emergencia debe ser válido'),
-    
-    handleValidationErrors
-  ]
-};
-
-// Validaciones para reservas
-const bookingValidation = {
-  create: [
-    body('walkerId')
-      .isMongoId()
-      .withMessage('ID de paseador inválido'),
-    
-    body('petIds')
-      .isArray({ min: 1 })
-      .withMessage('Debe seleccionar al menos una mascota'),
-    
-    body('petIds.*')
-      .isMongoId()
-      .withMessage('ID de mascota inválido'),
-    
-    body('serviceType')
-      .isIn(['WALK', 'CARE', 'TRAINING', 'GROOMING', 'BOARDING'])
-      .withMessage('Tipo de servicio inválido'),
-    
-    body('scheduledDate')
-      .isISO8601()
-      .toDate()
-      .custom((value) => {
-        if (value <= new Date()) {
-          throw new Error('Fecha debe ser futura');
-        }
-        return true;
-      }),
-    
-    body('duration')
-      .isInt({ min: 30, max: 480 })
-      .withMessage('Duración debe estar entre 30 minutos y 8 horas'),
-    
-    body('location.address')
-      .trim()
-      .isLength({ min: 10, max: 200 })
-      .withMessage('Dirección debe tener entre 10-200 caracteres'),
-    
-    body('location.coordinates')
-      .isArray({ min: 2, max: 2 })
-      .withMessage('Coordenadas deben ser [longitud, latitud]'),
-    
-    body('location.coordinates.*')
-      .isFloat()
-      .withMessage('Coordenadas deben ser números válidos'),
-    
-    body('specialInstructions')
-      .optional()
-      .trim()
-      .isLength({ max: 1000 })
-      .withMessage('Instrucciones especiales no pueden exceder 1000 caracteres'),
-    
-    handleValidationErrors
-  ]
-};
-
-// Validaciones para mascotas
-const petValidation = {
-  create: [
-    body('name')
-      .trim()
-      .isLength({ min: 2, max: 50 })
-      .matches(/^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$/)
-      .withMessage('Nombre debe tener entre 2-50 caracteres y solo letras'),
-    
-    body('species')
-      .isIn(['DOG', 'CAT'])
-      .withMessage('Especie debe ser DOG o CAT'),
-    
-    body('breed')
-      .trim()
-      .isLength({ min: 2, max: 50 })
-      .withMessage('Raza debe tener entre 2-50 caracteres'),
-    
-    body('age')
-      .isInt({ min: 0, max: 30 })
-      .withMessage('Edad debe estar entre 0 y 30 años'),
-    
-    body('weight')
-      .isFloat({ min: 0.1, max: 100 })
-      .withMessage('Peso debe estar entre 0.1 y 100 kg'),
-    
-    body('size')
-      .isIn(['SMALL', 'MEDIUM', 'LARGE', 'EXTRA_LARGE'])
-      .withMessage('Tamaño inválido'),
-    
-    body('temperament')
-      .isIn(['CALM', 'ENERGETIC', 'AGGRESSIVE', 'SHY', 'FRIENDLY'])
-      .withMessage('Temperamento inválido'),
-    
-    body('medicalConditions')
-      .optional()
-      .trim()
-      .isLength({ max: 500 })
-      .withMessage('Condiciones médicas no pueden exceder 500 caracteres'),
-    
-    body('specialNeeds')
-      .optional()
-      .trim()
-      .isLength({ max: 500 })
-      .withMessage('Necesidades especiales no pueden exceder 500 caracteres'),
-    
-    handleValidationErrors
-  ]
-};
-
 // Validaciones para parámetros de URL
 const paramValidation = {
   mongoId: [
@@ -340,9 +195,6 @@ const queryValidation = {
 module.exports = {
   authValidation,
   userValidation,
-  walkerValidation,
-  bookingValidation,
-  petValidation,
   paramValidation,
   queryValidation,
   handleValidationErrors

@@ -1,11 +1,11 @@
 import React, { useState, useEffect, useContext } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { Context } from '../../context';
+import { usePlatformConfig } from '../../context/PlatformConfigContext';
 import {
   FaSearch, FaSlidersH, FaTimes, FaGraduationCap, FaBuilding,
-  FaHandshake, FaStar, FaCheckCircle, FaBriefcase, FaMapMarkerAlt,
-  FaClock, FaUserGraduate, FaChartLine, FaArrowRight, FaUsers,
-  FaBookOpen, FaLightbulb
+  FaHandshake, FaCheckCircle, FaBriefcase, FaUserGraduate, FaArrowRight,
+  FaUsers, FaBookOpen, FaLightbulb, FaExclamationTriangle, FaRedo
 } from 'react-icons/fa';
 import axiosInstance from '../../utils/axiosInstance';
 import TalentoCard from '../../components/marketplace/TalentoCard';
@@ -14,10 +14,22 @@ import './TalentMarketplace.css';
 
 const TalentMarketplace = () => {
   const { user } = useContext(Context);
-  const navigate = useNavigate();
+  const { isModuleEnabled } = usePlatformConfig();
+  const [searchParams] = useSearchParams();
 
-  const [activeTab, setActiveTab] = useState(user?.role === 'ORGANIZATION' ? 'talent' : 'jobs');
-  const [searchQuery, setSearchQuery] = useState('');
+  const academicAndJobsEnabled = isModuleEnabled('academicAndJobsEnabled');
+  const studentShowcaseEnabled = isModuleEnabled('studentShowcaseEnabled');
+  const socialNetworkEnabled = isModuleEnabled('socialNetworkEnabled');
+
+  const defaultTab =
+    user?.role === 'ORGANIZATION' && studentShowcaseEnabled
+      ? 'talent'
+      : academicAndJobsEnabled
+      ? 'jobs'
+      : 'talent';
+
+  const [activeTab, setActiveTab] = useState(defaultTab);
+  const [searchQuery, setSearchQuery] = useState(searchParams.get('q') || '');
   const [searchResults, setSearchResults] = useState([]);
   const [hasSearched, setHasSearched] = useState(false);
   const [searchLoading, setSearchLoading] = useState(false);
@@ -26,6 +38,7 @@ const TalentMarketplace = () => {
   const [featuredJobs, setFeaturedJobs] = useState([]);
   const [stats, setStats] = useState({ totalTalent: 0, totalJobs: 0, totalOrgs: 0, verifiedTalent: 0 });
   const [contentLoading, setContentLoading] = useState(true);
+  const [loadError, setLoadError] = useState('');
 
   const [showFilters, setShowFilters] = useState(false);
   const [programs, setPrograms] = useState([]);
@@ -38,22 +51,51 @@ const TalentMarketplace = () => {
   ];
 
   useEffect(() => {
+    if (!academicAndJobsEnabled && studentShowcaseEnabled && activeTab === 'jobs') {
+      setActiveTab('talent');
+    } else if (!studentShowcaseEnabled && academicAndJobsEnabled && activeTab === 'talent') {
+      setActiveTab('jobs');
+    }
+  }, [academicAndJobsEnabled, studentShowcaseEnabled, activeTab]);
+
+  useEffect(() => {
     fetchFeaturedContent();
     fetchStats();
     fetchPrograms();
-  }, []);
+  }, [studentShowcaseEnabled, academicAndJobsEnabled]);
+
+  useEffect(() => {
+    const qParam = searchParams.get('q');
+    if (qParam && qParam.trim()) {
+      setSearchQuery(qParam.trim());
+      runSearch(qParam.trim());
+    }
+  }, [searchParams]);
 
   const fetchFeaturedContent = async () => {
+    if (!studentShowcaseEnabled && !academicAndJobsEnabled) {
+      setContentLoading(false);
+      return;
+    }
     setContentLoading(true);
+    setLoadError('');
     try {
       const [talentRes, jobsRes] = await Promise.allSettled([
-        axiosInstance.get('/api/marketplace/search-talent', { params: { limit: 12 } }),
-        axiosInstance.get('/api/marketplace/search-jobs', { params: { limit: 12 } })
+        studentShowcaseEnabled
+          ? axiosInstance.get('/api/marketplace/search-talent', { params: { limit: 12 } })
+          : Promise.resolve({ data: { talents: [] } }),
+        academicAndJobsEnabled
+          ? axiosInstance.get('/api/marketplace/search-jobs', { params: { limit: 12 } })
+          : Promise.resolve({ data: { jobs: [] } })
       ]);
       if (talentRes.status === 'fulfilled') setFeaturedTalent(talentRes.value.data.talents || []);
       if (jobsRes.status === 'fulfilled') setFeaturedJobs(jobsRes.value.data.jobs || []);
+      if (talentRes.status === 'rejected' && jobsRes.status === 'rejected') {
+        setLoadError('No se pudo conectar con el servidor para cargar talento y vacantes.');
+      }
     } catch (error) {
       console.error('Error cargando contenido destacado:', error);
+      setLoadError('Ocurrió un error al cargar el contenido. Intenta nuevamente.');
     } finally {
       setContentLoading(false);
     }
@@ -77,28 +119,35 @@ const TalentMarketplace = () => {
     }
   };
 
-  const handleSearch = async (e) => {
-    e?.preventDefault();
-    if (!searchQuery.trim() && !filters.programId && !filters.location && filters.emphasis.length === 0 && !filters.jobType) return;
+  const runSearch = async (overrideQuery) => {
+    const qValue = typeof overrideQuery === 'string' ? overrideQuery : searchQuery;
+    if (!qValue.trim() && !filters.programId && !filters.location && filters.emphasis.length === 0 && !filters.jobType) return;
     setSearchLoading(true);
     setHasSearched(true);
+    setLoadError('');
     try {
       if (activeTab === 'talent') {
         const { data } = await axiosInstance.get('/api/marketplace/search-talent', {
-          params: { q: searchQuery, programId: filters.programId, emphasis: filters.emphasis.join(','), location: filters.location, limit: 20 }
+          params: { q: qValue, programId: filters.programId, emphasis: filters.emphasis.join(','), location: filters.location, limit: 20 }
         });
         setSearchResults(data.talents || []);
       } else {
         const { data } = await axiosInstance.get('/api/marketplace/search-jobs', {
-          params: { q: searchQuery, programId: filters.programId, location: filters.location, jobType: filters.jobType, limit: 20 }
+          params: { q: qValue, programId: filters.programId, location: filters.location, jobType: filters.jobType, limit: 20 }
         });
         setSearchResults(data.jobs || []);
       }
     } catch (error) {
       setSearchResults([]);
+      setLoadError('No se pudo completar la búsqueda en este momento.');
     } finally {
       setSearchLoading(false);
     }
+  };
+
+  const handleSearch = async (e) => {
+    e?.preventDefault();
+    await runSearch();
   };
 
   const clearSearch = () => {
@@ -127,32 +176,52 @@ const TalentMarketplace = () => {
         <div className="mp-hero__inner">
           <div className="mp-hero__badge">
             <FaHandshake />
-            <span>Plataforma de Vinculación Profesional</span>
+            <span>Conexión Académica · Prácticas y Empleabilidad</span>
           </div>
           <h1 className="mp-hero__title">
-            El lugar donde el <span className="mp-hero__highlight">talento universitario</span><br />
-            se encuentra con la oportunidad
+            Prácticas, empleo y <span className="mp-hero__highlight">procesos reales</span><br />
+            que conectan estudiantes con empresas
           </h1>
           <p className="mp-hero__sub">
-            Conectamos <strong>egresados</strong> con empresas e instituciones educativas,
-            y <strong>practicantes</strong> con centros de práctica — con o sin convenio universitario.
+            Para <strong>estudiantes y egresados</strong>: accede a prácticas académicas (con o sin patrocinio económico),
+            empleo directo y muestra tus evidencias y CV. Para <strong>empresas y entidades</strong>: conoce el trabajo real
+            del talento antes de vincularlo.
           </p>
 
+          <div className="mp-hero__cta-row">
+            {academicAndJobsEnabled && (
+              <Link to="/jobs?type=practica" className="mp-hero__cta mp-hero__cta--primary">
+                <FaBriefcase /> Explorar prácticas y empleos
+              </Link>
+            )}
+            <Link
+              to={user?.role === 'ORGANIZATION' ? '/jobs/create' : '/sign-up?role=ORGANIZATION'}
+              className="mp-hero__cta mp-hero__cta--outline"
+            >
+              <FaBuilding /> {user?.role === 'ORGANIZATION' ? 'Publicar vacante o práctica' : 'Soy Empresa / Entidad'}
+            </Link>
+          </div>
+
           {/* Search tabs */}
+          {(studentShowcaseEnabled || academicAndJobsEnabled) && (
           <div className="mp-search">
             <div className="mp-search__tabs">
-              <button
-                className={`mp-search__tab ${activeTab === 'talent' ? 'active' : ''}`}
-                onClick={() => { setActiveTab('talent'); setHasSearched(false); }}
-              >
-                <FaUserGraduate /> Buscar Talento
-              </button>
-              <button
-                className={`mp-search__tab ${activeTab === 'jobs' ? 'active' : ''}`}
-                onClick={() => { setActiveTab('jobs'); setHasSearched(false); }}
-              >
-                <FaBriefcase /> Buscar Oportunidades
-              </button>
+              {studentShowcaseEnabled && (
+                <button
+                  className={`mp-search__tab ${activeTab === 'talent' ? 'active' : ''}`}
+                  onClick={() => { setActiveTab('talent'); setHasSearched(false); }}
+                >
+                  <FaUserGraduate /> Vitrina de Talento y Procesos
+                </button>
+              )}
+              {academicAndJobsEnabled && (
+                <button
+                  className={`mp-search__tab ${activeTab === 'jobs' ? 'active' : ''}`}
+                  onClick={() => { setActiveTab('jobs'); setHasSearched(false); }}
+                >
+                  <FaBriefcase /> Prácticas y Empleos
+                </button>
+              )}
             </div>
 
             <form className="mp-search__bar" onSubmit={handleSearch}>
@@ -236,6 +305,7 @@ const TalentMarketplace = () => {
               </div>
             )}
           </div>
+          )}
         </div>
       </section>
 
@@ -279,7 +349,20 @@ const TalentMarketplace = () => {
       {/* ── MAIN CONTENT ── */}
       <div className="mp-content">
 
+        {loadError && (
+          <div className="mp-error-banner" role="alert">
+            <div className="mp-error-banner__text">
+              <FaExclamationTriangle />
+              <span>{loadError}</span>
+            </div>
+            <button type="button" className="mp-error-banner__btn" onClick={fetchFeaturedContent}>
+              <FaRedo /> Reintentar
+            </button>
+          </div>
+        )}
+
         {/* TALENT SECTION */}
+        {studentShowcaseEnabled && (
         <section className="mp-section">
           <div className="mp-section__header">
             <div>
@@ -320,8 +403,10 @@ const TalentMarketplace = () => {
             </div>
           )}
         </section>
+        )}
 
         {/* OPPORTUNITIES SECTION */}
+        {academicAndJobsEnabled && (
         <section className="mp-section">
           <div className="mp-section__header">
             <div>
@@ -366,6 +451,7 @@ const TalentMarketplace = () => {
             </div>
           )}
         </section>
+        )}
 
         {/* HOW IT WORKS */}
         <section className="mp-how">
@@ -416,10 +502,10 @@ const TalentMarketplace = () => {
               <FaBookOpen className="mp-forwho__icon" />
               <h3>Practicantes</h3>
               <ul>
-                <li><FaCheckCircle /> Encuentra centros de práctica</li>
+                <li><FaCheckCircle /> Prácticas con o sin patrocinio económico</li>
+                <li><FaCheckCircle /> Muestra tus procesos y evidencias reales</li>
                 <li><FaCheckCircle /> Con o sin convenio universitario</li>
-                <li><FaCheckCircle /> Filtra por nivel educativo</li>
-                <li><FaCheckCircle /> Gestiona tu proceso de práctica</li>
+                <li><FaCheckCircle /> Seguimiento y evaluación de práctica</li>
               </ul>
               <Link to="/jobs?type=practica" className="mp-forwho__btn mp-forwho__btn--white">
                 Buscar práctica <FaArrowRight />
@@ -428,33 +514,35 @@ const TalentMarketplace = () => {
 
             <div className="mp-forwho__card mp-forwho__card--green">
               <FaBuilding className="mp-forwho__icon" />
-              <h3>Instituciones y Empresas</h3>
+              <h3>Empresas y Entidades</h3>
               <ul>
-                <li><FaCheckCircle /> Accede a talento verificado</li>
-                <li><FaCheckCircle /> Publica con o sin convenio</li>
-                <li><FaCheckCircle /> Guarda candidatos favoritos</li>
+                <li><FaCheckCircle /> Revisa procesos y evidencias estudiantiles</li>
+                <li><FaCheckCircle /> Publica prácticas o empleo directo</li>
+                <li><FaCheckCircle /> Guarda candidatos y descarga su CV</li>
                 <li><FaCheckCircle /> Evalúa el desempeño post-práctica</li>
               </ul>
-              <Link to="/sign-up?role=ORGANIZATION" className="mp-forwho__btn mp-forwho__btn--white">
+              <Link to={user?.role === 'ORGANIZATION' ? '/jobs/create' : '/sign-up?role=ORGANIZATION'} className="mp-forwho__btn mp-forwho__btn--white">
                 Publicar oportunidad <FaArrowRight />
               </Link>
             </div>
           </div>
         </section>
 
-        {/* COMMUNITY HINT */}
-        <section className="mp-community">
-          <div className="mp-community__inner">
-            <FaUsers className="mp-community__icon" />
-            <div>
-              <h3>Además, una comunidad académica activa</h3>
-              <p>Comparte publicaciones, proyectos, investigaciones y conecta con colegas de tu área.</p>
+        {/* COMMUNITY HINT — solo visible si el módulo social está activo */}
+        {socialNetworkEnabled && (
+          <section className="mp-community">
+            <div className="mp-community__inner">
+              <FaUsers className="mp-community__icon" />
+              <div>
+                <h3>Además, una comunidad académica activa</h3>
+                <p>Comparte publicaciones, proyectos, investigaciones y conecta con colegas de tu área.</p>
+              </div>
+              <Link to={user ? '/comunidad' : '/sign-up'} className="mp-community__btn">
+                <FaLightbulb /> Explorar Comunidad
+              </Link>
             </div>
-            <Link to={user ? '/comunidad' : '/sign-up'} className="mp-community__btn">
-              <FaLightbulb /> Explorar Comunidad
-            </Link>
-          </div>
-        </section>
+          </section>
+        )}
 
       </div>
     </div>

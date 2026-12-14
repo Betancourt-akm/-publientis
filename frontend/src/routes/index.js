@@ -2,6 +2,7 @@ import React, { lazy } from 'react';
 import { createBrowserRouter } from 'react-router-dom';
 import App from '../App';
 import ProtectedRoute from '../components/auth/ProtectedRoute';
+import ModuleRouteGuard from '../components/auth/ModuleRouteGuard';
 import AdminControlPanel from '../pages/admin/AdminControlPanel';
 import dashboardRoutes from './dashboardRoutes';
 import TalentMarketplace from '../pages/marketplace/TalentMarketplace';
@@ -44,12 +45,12 @@ const ProductosAdmin = lazy(() => import('../pages/admin/ProductosAdmin.jsx'));
 const OrdenesAdmin = lazy(() => import('../pages/admin/OrdenesAdmin.jsx'));
 const VentasPanel = lazy(() => import('../pages/admin/VentasPanel.jsx'));
 const FinancieroPanel = lazy(() => import('../pages/admin/FinancieroPanel.jsx'));
-const TestAuth = lazy(() => import('../pages/admin/TestAuth.jsx'));
 const VendedoresAdmin = lazy(() => import('../pages/admin/VendedoresAdmin.jsx'));
 const ChatAdmin = lazy(() => import('../pages/admin/ChatAdmin.jsx'));
 const AdminPanel = lazy(() => import('../pages/admin/AdminPanel.jsx'));
 const AllUsers = lazy(() => import('../pages/admin/AllUsers.jsx'));
 const AdminManualData = lazy(() => import('../pages/admin/AdminManualData'));
+const PlatformModulesAdmin = lazy(() => import('../pages/admin/PlatformModulesAdmin.jsx'));
 const MyPortfolio = lazy(() => import('../pages/profile/MyPortfolio'));
 const UpgradeToPro = lazy(() => import('../pages/subscriptions/UpgradeToPro'));
 const Notifications = lazy(() => import('../pages/notifications/Notifications'));
@@ -70,12 +71,6 @@ const NotFound = lazy(() => import('../pages/NotFound.jsx'));
 
 // Páginas de Contenido Estático
 const Contacto = lazy(() => import('../pages/info/Contacto.jsx'));
-
-// Página de Pruebas PayPal
-const PayPalTest = lazy(() => import('../pages/payment/PayPalTest.jsx'));
-
-// Página de Demostración de Auth Modal
-const AuthModalDemo = lazy(() => import('../pages/auth/AuthModalDemo.jsx'));
 
 // Academic Profile Page (Public)
 const AcademicProfilePage = lazy(() => import('../modules/academic/pages/AcademicProfilePage'));
@@ -108,9 +103,9 @@ const router = createBrowserRouter([
             // Ruta Principal - Marketplace (PÚBLICO - Prioridad 1)
             { path: "", element: <TalentMarketplace /> },
             
-            // Comunidad Académica - Feed Social (Secundario)
-            { path: "comunidad", element: <ProtectedRoute><AcademicFeed /></ProtectedRoute> },
-            { path: "comunidad/guardados", element: <ProtectedRoute><SavedPublications /></ProtectedRoute> },
+            // Comunidad Académica - Feed Social (controlado por socialNetworkEnabled)
+            { path: "comunidad", element: <ModuleRouteGuard flag="socialNetworkEnabled"><ProtectedRoute><AcademicFeed /></ProtectedRoute></ModuleRouteGuard> },
+            { path: "comunidad/guardados", element: <ModuleRouteGuard flag="socialNetworkEnabled"><ProtectedRoute><SavedPublications /></ProtectedRoute></ModuleRouteGuard> },
             
             // Landing Informativa
             { path: "about", element: <Home /> }, // Landing informativa
@@ -129,48 +124,44 @@ const router = createBrowserRouter([
 
             // Usuario (Protegido - requiere login)
             { path: "/perfil", element: <ProtectedRoute><Perfil /></ProtectedRoute> },
-            { path: "/perfil/portafolio", element: <ProtectedRoute><MyPortfolio /></ProtectedRoute> },
+            { path: "/perfil/portafolio", element: <ModuleRouteGuard flag="academicAndJobsEnabled"><ProtectedRoute><MyPortfolio /></ProtectedRoute></ModuleRouteGuard> },
             { path: "/notificaciones", element: <ProtectedRoute><Notifications /></ProtectedRoute> },
-            { path: "friends", element: <ProtectedRoute><Friends /></ProtectedRoute> },
+            { path: "friends", element: <ModuleRouteGuard flag="socialNetworkEnabled"><ProtectedRoute><Friends /></ProtectedRoute></ModuleRouteGuard> },
             { path: "change-password", element: <ProtectedRoute><ChangePassword /></ProtectedRoute> },
             { path: "ubicacion", element: <Ubicacion /> },
-            { path: "vendedor", element: <ProtectedRoute><Vendedor /></ProtectedRoute> },
+            { path: "vendedor", element: <ModuleRouteGuard flag="marketplaceEnabled"><ProtectedRoute><Vendedor /></ProtectedRoute></ModuleRouteGuard> },
             
-            // E-commerce - Productos
-            { path: "productos", element: <Productos /> },
-            { path: "producto/:id", element: <ProductoDetalle /> },
-            { path: "categorias", element: <Categorias /> },
-            { path: "ofertas", element: <Productos /> },
+            // E-commerce - Productos (controlado por marketplaceEnabled)
+            { path: "productos", element: <ModuleRouteGuard flag="marketplaceEnabled"><Productos /></ModuleRouteGuard> },
+            { path: "producto/:id", element: <ModuleRouteGuard flag="marketplaceEnabled"><ProductoDetalle /></ModuleRouteGuard> },
+            { path: "categorias", element: <ModuleRouteGuard flag="marketplaceEnabled"><Categorias /></ModuleRouteGuard> },
+            { path: "ofertas", element: <ModuleRouteGuard flag="marketplaceEnabled"><Productos /></ModuleRouteGuard> },
             
-            // E-commerce - Carrito y Checkout (Protegido - requiere login)
-            { path: "cart", element: <ProtectedRoute><Cart /></ProtectedRoute> },
-            { path: "wishlist", element: <ProtectedRoute><Wishlist /></ProtectedRoute> },
-            { path: "checkout", element: <ProtectedRoute><Checkout /></ProtectedRoute> },
+            // E-commerce - Carrito y Checkout (controlado por marketplaceEnabled)
+            { path: "cart", element: <ModuleRouteGuard flag="marketplaceEnabled"><ProtectedRoute><Cart /></ProtectedRoute></ModuleRouteGuard> },
+            { path: "wishlist", element: <ModuleRouteGuard flag="marketplaceEnabled"><ProtectedRoute><Wishlist /></ProtectedRoute></ModuleRouteGuard> },
+            { path: "checkout", element: <ModuleRouteGuard flag="marketplaceEnabled"><ProtectedRoute><Checkout /></ProtectedRoute></ModuleRouteGuard> },
             
-            // E-commerce - Órdenes (Protegido - requiere login)
-            { path: "mis-ordenes", element: <ProtectedRoute><MisOrdenes /></ProtectedRoute> },
-            { path: "orden/:id", element: <ProtectedRoute><OrdenDetalle /></ProtectedRoute> },
+            // E-commerce - Órdenes (controlado por marketplaceEnabled)
+            { path: "mis-ordenes", element: <ModuleRouteGuard flag="marketplaceEnabled"><ProtectedRoute><MisOrdenes /></ProtectedRoute></ModuleRouteGuard> },
+            { path: "orden/:id", element: <ModuleRouteGuard flag="marketplaceEnabled"><ProtectedRoute><OrdenDetalle /></ProtectedRoute></ModuleRouteGuard> },
             
             // Contenido Estático
             { path: "contacto", element: <Contacto /> },
 
-            // Pagos
-            { path: "payment-success", element: <PaymentSuccessSimple /> }, // PayPal Card
-            { path: "payment-success-order", element: <PaymentSuccess /> }, // Con Order
-            { path: "order-confirmation", element: <OrderConfirmation /> }, // Contra Entrega
-            { path: "cancel-order", element: <CancelPayment /> },
-            { path: "paypal-test", element: <PayPalTest /> },
+            // Pagos de tienda (controlado por marketplaceEnabled)
+            { path: "payment-success", element: <ModuleRouteGuard flag="marketplaceEnabled"><PaymentSuccessSimple /></ModuleRouteGuard> },
+            { path: "payment-success-order", element: <ModuleRouteGuard flag="marketplaceEnabled"><PaymentSuccess /></ModuleRouteGuard> },
+            { path: "order-confirmation", element: <ModuleRouteGuard flag="marketplaceEnabled"><OrderConfirmation /></ModuleRouteGuard> },
+            { path: "cancel-order", element: <ModuleRouteGuard flag="marketplaceEnabled"><CancelPayment /></ModuleRouteGuard> },
 
-            // Tracking Público (NO requiere login)
-            { path: "track", element: <TrackOrder /> }, // Sin orderNumber
-            { path: "track/:orderNumber", element: <TrackOrder /> }, // Con orderNumber en URL
+            // Tracking Público de tienda (controlado por marketplaceEnabled)
+            { path: "track", element: <ModuleRouteGuard flag="marketplaceEnabled"><TrackOrder /></ModuleRouteGuard> },
+            { path: "track/:orderNumber", element: <ModuleRouteGuard flag="marketplaceEnabled"><TrackOrder /></ModuleRouteGuard> },
 
-            // Demostración
-            { path: "demo-auth", element: <AuthModalDemo /> }, // Demo del sistema de autenticación
-
-            // Academic Module (FIS Connect)
-            { path: "academic/profile/:userId", element: <AcademicProfilePage /> }, // Public profile
-            { path: "academic/dashboard", element: <ProtectedRoute><FacultyDashboard /></ProtectedRoute> }, // Faculty only
+            // Academic Module (FIS Connect - Vitrina estudiantil)
+            { path: "academic/profile/:userId", element: <ModuleRouteGuard flag="studentShowcaseEnabled"><AcademicProfilePage /></ModuleRouteGuard> },
+            { path: "academic/dashboard", element: <ProtectedRoute><FacultyDashboard /></ProtectedRoute> },
             
             // Suscripciones (discreta - solo organizaciones)
             { path: '/subscriptions/upgrade', element: <ProtectedRoute allowedRoles={["ORGANIZATION"]}><UpgradeToPro /></ProtectedRoute> },
@@ -179,51 +170,52 @@ const router = createBrowserRouter([
             { path: 'organization-dashboard', element: <ProtectedRoute allowedRoles={["ORGANIZATION"]}><OrganizationDashboard /></ProtectedRoute> },
 
             // Candidatos Guardados (solo organizaciones)
-            { path: '/saved-candidates', element: <ProtectedRoute allowedRoles={["ORGANIZATION", "ADMIN", "OWNER"]}><SavedCandidates /></ProtectedRoute> },
+            { path: '/saved-candidates', element: <ModuleRouteGuard flag="academicAndJobsEnabled"><ProtectedRoute allowedRoles={["ORGANIZATION", "ADMIN", "OWNER"]}><SavedCandidates /></ProtectedRoute></ModuleRouteGuard> },
             
             // Dashboard de Empleabilidad (solo Faculty/Admin)
             { path: '/employability-dashboard', element: <ProtectedRoute allowedRoles={["FACULTY", "DOCENTE", "ADMIN", "OWNER"]}><EmployabilityDashboard /></ProtectedRoute> },
             
             // Evaluaciones Post-Práctica
-            { path: '/evaluaciones', element: <ProtectedRoute><MyEvaluations /></ProtectedRoute> },
+            { path: '/evaluaciones', element: <ModuleRouteGuard flag="academicAndJobsEnabled"><ProtectedRoute><MyEvaluations /></ProtectedRoute></ModuleRouteGuard> },
             
             // Panel de Control Admin - Gestión de Vacantes
             { path: '/admin/control-panel', element: <ProtectedRoute allowedRoles={["FACULTY", "DOCENTE", "ADMIN", "OWNER"]}><AdminControlPanel /></ProtectedRoute> },
             
             // Dashboard de Matchmaking (Marketplace)
-            { path: '/dashboard/matchmaking', element: <ProtectedRoute allowedRoles={["DOCENTE", "FACULTY", "ADMIN", "OWNER"]}><MatchmakingDashboard /></ProtectedRoute> },
+            { path: '/dashboard/matchmaking', element: <ModuleRouteGuard flag="academicAndJobsEnabled"><ProtectedRoute allowedRoles={["DOCENTE", "FACULTY", "ADMIN", "OWNER"]}><MatchmakingDashboard /></ProtectedRoute></ModuleRouteGuard> },
             
             // Dashboards Adaptativos de Jerarquía Académica
             ...dashboardRoutes,
             
-            { path: "academic/edit-profile", element: <ProtectedRoute><EditProfile /></ProtectedRoute> },
-            { path: "academic/create-publication", element: <ProtectedRoute><CreatePublication /></ProtectedRoute> },
-            { path: "academic/publication/:pubId", element: <PublicationPage /> },
+            { path: "academic/edit-profile", element: <ModuleRouteGuard flag="studentShowcaseEnabled"><ProtectedRoute><EditProfile /></ProtectedRoute></ModuleRouteGuard> },
+            { path: "academic/create-publication", element: <ModuleRouteGuard flag="studentShowcaseEnabled"><ProtectedRoute><CreatePublication /></ProtectedRoute></ModuleRouteGuard> },
+            { path: "academic/publication/:pubId", element: <ModuleRouteGuard flag="studentShowcaseEnabled"><PublicationPage /></ModuleRouteGuard> },
 
-            // Vinculación Laboral (Jobs Module) - Acceso Público (Progressive Engagement)
-            { path: "jobs", element: <JobBoard /> }, // Público - ActionGate protege acciones críticas
-            { path: "jobs/create", element: <ProtectedRoute allowedRoles={["ORGANIZATION", "ADMIN", "OWNER"]}><CreateJobOffer /></ProtectedRoute> },
-            { path: "jobs/my-offers", element: <ProtectedRoute allowedRoles={["ORGANIZATION", "ADMIN", "OWNER"]}><MyOffers /></ProtectedRoute> },
-            { path: "jobs/my-applications", element: <ProtectedRoute allowedRoles={["STUDENT", "USER", "ADMIN", "OWNER"]}><MyApplications /></ProtectedRoute> },
-            { path: "jobs/approval", element: <ProtectedRoute allowedRoles={["FACULTY", "DOCENTE", "ADMIN", "OWNER"]}><JobApprovalPanel /></ProtectedRoute> },
-            { path: "jobs/:id/edit", element: <ProtectedRoute allowedRoles={["ORGANIZATION", "ADMIN", "OWNER"]}><EditJobOffer /></ProtectedRoute> },
-            { path: "jobs/:id/applicants", element: <ProtectedRoute allowedRoles={["ORGANIZATION", "ADMIN", "OWNER", "FACULTY", "DOCENTE"]}><JobApplicants /></ProtectedRoute> },
-            { path: "jobs/:id", element: <JobDetail /> },
+            // Vinculación Laboral y Prácticas (Jobs Module)
+            { path: "jobs", element: <ModuleRouteGuard flag="academicAndJobsEnabled"><JobBoard /></ModuleRouteGuard> },
+            { path: "jobs/create", element: <ModuleRouteGuard flag="academicAndJobsEnabled"><ProtectedRoute allowedRoles={["ORGANIZATION", "ADMIN", "OWNER"]}><CreateJobOffer /></ProtectedRoute></ModuleRouteGuard> },
+            { path: "jobs/my-offers", element: <ModuleRouteGuard flag="academicAndJobsEnabled"><ProtectedRoute allowedRoles={["ORGANIZATION", "ADMIN", "OWNER"]}><MyOffers /></ProtectedRoute></ModuleRouteGuard> },
+            { path: "jobs/my-applications", element: <ModuleRouteGuard flag="academicAndJobsEnabled"><ProtectedRoute allowedRoles={["STUDENT", "USER", "ADMIN", "OWNER"]}><MyApplications /></ProtectedRoute></ModuleRouteGuard> },
+            { path: "jobs/approval", element: <ModuleRouteGuard flag="academicAndJobsEnabled"><ProtectedRoute allowedRoles={["FACULTY", "DOCENTE", "ADMIN", "OWNER"]}><JobApprovalPanel /></ProtectedRoute></ModuleRouteGuard> },
+            { path: "jobs/:id/edit", element: <ModuleRouteGuard flag="academicAndJobsEnabled"><ProtectedRoute allowedRoles={["ORGANIZATION", "ADMIN", "OWNER"]}><EditJobOffer /></ProtectedRoute></ModuleRouteGuard> },
+            { path: "jobs/:id/applicants", element: <ModuleRouteGuard flag="academicAndJobsEnabled"><ProtectedRoute allowedRoles={["ORGANIZATION", "ADMIN", "OWNER", "FACULTY", "DOCENTE"]}><JobApplicants /></ProtectedRoute></ModuleRouteGuard> },
+            { path: "jobs/:id", element: <ModuleRouteGuard flag="academicAndJobsEnabled"><JobDetail /></ModuleRouteGuard> },
 
             // Administración
             {
                 path: "admin-panel",
                 element: <AdminPanel />,
                 children: [
-                    { path: "productos", element: <ProductosAdmin /> },
-                    { path: "vendedores", element: <VendedoresAdmin /> },
-                    { path: "ordenes", element: <OrdenesAdmin /> },
-                    { path: "ventas", element: <VentasPanel /> },
-                    { path: "financiero", element: <FinancieroPanel /> },
-                    { path: "chat", element: <ChatAdmin /> },
+                    { index: true, element: <PlatformModulesAdmin /> },
+                    { path: "modulos", element: <PlatformModulesAdmin /> },
+                    { path: "productos", element: <ModuleRouteGuard flag="marketplaceEnabled"><ProductosAdmin /></ModuleRouteGuard> },
+                    { path: "vendedores", element: <ModuleRouteGuard flag="marketplaceEnabled"><VendedoresAdmin /></ModuleRouteGuard> },
+                    { path: "ordenes", element: <ModuleRouteGuard flag="marketplaceEnabled"><OrdenesAdmin /></ModuleRouteGuard> },
+                    { path: "ventas", element: <ModuleRouteGuard flag="marketplaceEnabled"><VentasPanel /></ModuleRouteGuard> },
+                    { path: "financiero", element: <ModuleRouteGuard flag="marketplaceEnabled"><FinancieroPanel /></ModuleRouteGuard> },
+                    { path: "chat", element: <ModuleRouteGuard flag="socialNetworkEnabled"><ChatAdmin /></ModuleRouteGuard> },
                     { path: "all-users", element: <AllUsers /> },
                     { path: "manual-data", element: <AdminManualData /> },
-                    { path: "test-auth", element: <TestAuth /> },
                 ]
             },
 

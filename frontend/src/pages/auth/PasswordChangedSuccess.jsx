@@ -8,15 +8,17 @@ const PasswordChangedSuccess = () => {
     const [countdown, setCountdown] = useState(5);
     
     // Obtener datos del usuario desde el estado de navegación
-    const userRole = location.state?.userRole || 'OWNER';
+    const userRole = location.state?.userRole || 'STUDENT';
     const userName = location.state?.userName || '';
     
     // Determinar la ruta de redirección según el rol
     const getRedirectPath = () => {
-        if (userRole === 'WALKER') {
-            return '/walker/dashboard';
-        } else if (userRole === 'OWNER') {
-            return '/';
+        if (userRole === 'ADMIN' || userRole === 'OWNER') {
+            return '/admin-panel';
+        } else if (userRole === 'ORGANIZATION') {
+            return '/organization-dashboard';
+        } else if (userRole === 'FACULTY' || userRole === 'DOCENTE') {
+            return '/employability-dashboard';
         } else {
             return '/';
         }
@@ -26,10 +28,12 @@ const PasswordChangedSuccess = () => {
     
     // Obtener el nombre de la página de destino
     const getDestinationName = () => {
-        if (userRole === 'WALKER') {
-            return 'Dashboard de Paseador';
-        } else if (userRole === 'OWNER') {
-            return 'Página Principal';
+        if (userRole === 'ADMIN' || userRole === 'OWNER') {
+            return 'Panel de Administración';
+        } else if (userRole === 'ORGANIZATION') {
+            return 'Panel de Organización';
+        } else if (userRole === 'FACULTY' || userRole === 'DOCENTE') {
+            return 'Panel de Empleabilidad';
         } else {
             return 'Página Principal';
         }
@@ -104,7 +108,13 @@ const PasswordChangedSuccess = () => {
                     <div className="flex items-center justify-center mb-3">
                         {getIcon()}
                         <span className="ml-3 font-semibold text-gray-700">
-                            {userRole === 'WALKER' ? 'Paseador' : userRole === 'OWNER' ? 'Dueño de Mascota' : 'Usuario'}
+                            {userRole === 'ADMIN' || userRole === 'OWNER'
+                                ? 'Administrador'
+                                : userRole === 'ORGANIZATION'
+                                ? 'Empresa / Entidad'
+                                : userRole === 'FACULTY' || userRole === 'DOCENTE'
+                                ? 'Docente / Facultad'
+                                : 'Estudiante / Egresado'}
                         </span>
                     </div>
                     

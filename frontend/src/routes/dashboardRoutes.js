@@ -20,7 +20,7 @@ const DashboardGuard = ({ children, level }) => {
   const { user } = useContext(Context);
   
   if (!canAccessDashboard(user, level)) {
-    return <Navigate to="/dashboard" replace />;
+    return <Navigate to="/" replace />;
   }
   
   return children;

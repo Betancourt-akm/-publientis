@@ -300,7 +300,7 @@ async function createOrder(req, res, next) {
               currency_code: "USD",
               value: product.cost,
             },
-            description: product.description || "Compra en Sako Pets",
+            description: product.description || "Compra en Publientis",
           },
         ],
       }),

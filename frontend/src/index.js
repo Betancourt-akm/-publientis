@@ -9,6 +9,7 @@ import { HelmetProvider } from 'react-helmet-async';
 // ✅ ToastContainer ELIMINADO - Sin toasts molestos
 import ContextProvider from './context/index.js';
 import LocationProvider from './context/LocationContext.js';
+import PlatformConfigProvider from './context/PlatformConfigContext.jsx';
 import reportWebVitals from './reportWebVitals';
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
@@ -17,11 +18,12 @@ root.render(
     <HelmetProvider>
       <Provider store={store}>
         <ContextProvider>
-          <LocationProvider>
-            {/* ✅ ToastContainer ELIMINADO - Sin toasts molestos */}
-            {/* En lugar de AppRouter, usamos RouterProvider y le pasamos nuestro router */}
-            <RouterProvider router={router} />
-          </LocationProvider>
+          <PlatformConfigProvider>
+            <LocationProvider>
+              {/* En lugar de AppRouter, usamos RouterProvider y le pasamos nuestro router */}
+              <RouterProvider router={router} />
+            </LocationProvider>
+          </PlatformConfigProvider>
         </ContextProvider>
       </Provider>
     </HelmetProvider>
