@@ -7,11 +7,23 @@ import {
 } from 'react-icons/fa';
 import './VacanteCard.css';
 
-const TYPE_CONFIG = {
-  practica:     { label: 'Práctica',     color: '#3B82F6' },
-  empleo:       { label: 'Empleo',        color: '#10B981' },
-  voluntariado: { label: 'Voluntariado',  color: '#F59E0B' },
-  investigacion:{ label: 'Investigación', color: '#8B5CF6' },
+const getTypePresentation = (type, compensation) => {
+  if (type === 'practica') {
+    if (compensation?.type === 'remunerada') {
+      return { label: 'Práctica Patrocinada', color: '#059669' };
+    }
+    return { label: 'Práctica Académica', color: '#2563EB' };
+  }
+  if (type === 'empleo') {
+    return { label: 'Empleo Directo', color: '#0F766E' };
+  }
+  if (type === 'voluntariado') {
+    return { label: 'Voluntariado', color: '#D97706' };
+  }
+  if (type === 'investigacion') {
+    return { label: 'Investigación', color: '#7C3AED' };
+  }
+  return { label: type || 'Oportunidad', color: '#475569' };
 };
 
 const MODALITY_CONFIG = {
@@ -31,14 +43,21 @@ const formatTimeAgo = (date) => {
   return 'hace un momento';
 };
 
-const formatCompensation = (compensation) => {
-  if (!compensation) return null;
-  if (compensation.type === 'no_remunerada') return 'No remunerada';
-  if (compensation.type === 'por_definir') return 'A convenir';
-  if (compensation.amount > 0) {
-    return new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 }).format(compensation.amount);
+const formatCompensation = (compensation, type) => {
+  if (!compensation) return 'Apoyo / salario a convenir';
+  if (compensation.type === 'no_remunerada') {
+    return type === 'practica' ? 'Práctica sin patrocinio' : 'No remunerada';
   }
-  return null;
+  if (compensation.type === 'por_definir') return 'Apoyo / salario a convenir';
+  if (compensation.amount > 0) {
+    const formatted = new Intl.NumberFormat('es-CO', {
+      style: 'currency',
+      currency: compensation.currency || 'COP',
+      maximumFractionDigits: 0
+    }).format(compensation.amount);
+    return type === 'practica' ? `Apoyo: ${formatted}` : `Salario: ${formatted}`;
+  }
+  return type === 'practica' ? 'Con apoyo económico' : 'Remunerada';
 };
 
 const formatDuration = (duration) => {
@@ -60,13 +79,15 @@ const VacanteCard = ({ vacancy, onAction }) => {
   if (!vacancy) return null;
 
   const type = vacancy.type || 'empleo';
-  const typeConf = TYPE_CONFIG[type] || { label: type, color: '#6B7280' };
+  const typeConf = getTypePresentation(type, vacancy.compensation);
   const modalityConf = MODALITY_CONFIG[vacancy.modality];
-  const compensation = formatCompensation(vacancy.compensation);
+  const compensation = formatCompensation(vacancy.compensation, type);
   const duration = formatDuration(vacancy.duration);
   const location = formatLocation(vacancy.location);
   const tags = vacancy.tags || [];
   const targetPrograms = vacancy.targetPrograms || [];
+  const targetFaculties = vacancy.targetFaculties || [];
+  const isVerifiedOrg = vacancy.organization?.profileStatus === 'verified';
   const deadline = vacancy.applicationDeadline ? new Date(vacancy.applicationDeadline) : null;
   const isExpiringSoon = deadline && (deadline - new Date()) < 7 * 24 * 60 * 60 * 1000 && deadline > new Date();
 
@@ -91,11 +112,27 @@ const VacanteCard = ({ vacancy, onAction }) => {
           />
         </div>
         <div className="organization-info">
-          <h4 className="org-name">{vacancy.organization?.name || 'Institución / Empresa'}</h4>
+          <h4
+            className="org-name"
+            onClick={(e) => {
+              if (vacancy.organization?._id) {
+                e.stopPropagation();
+                navigate(`/empresa/${vacancy.organization._id}`);
+              }
+            }}
+            style={vacancy.organization?._id ? { cursor: 'pointer', textDecoration: 'underline' } : undefined}
+            title={vacancy.organization?._id ? 'Ver ficha pública de la empresa' : undefined}
+          >
+            {vacancy.organization?.name || 'Institución / Empresa'}
+          </h4>
           <div className="org-badges">
             {vacancy.university ? (
               <span className="convenio-badge convenio-badge--active">
-                <FaHandshake /> Con convenio
+                <FaHandshake /> {typeof vacancy.university === 'object' && vacancy.university.name ? `Convenio ${vacancy.university.name}` : 'Con convenio'}
+              </span>
+            ) : isVerifiedOrg ? (
+              <span className="convenio-badge convenio-badge--active">
+                <FaCheckCircle /> Empresa verificada
               </span>
             ) : (
               <span className="convenio-badge convenio-badge--open">
@@ -152,13 +189,16 @@ const VacanteCard = ({ vacancy, onAction }) => {
         </div>
 
         {/* Tags y programas */}
-        {(tags.length > 0 || targetPrograms.length > 0) && (
+        {(tags.length > 0 || targetPrograms.length > 0 || targetFaculties.length > 0) && (
           <div className="vacancy-tags">
             {targetPrograms.slice(0, 2).map((p, i) => (
-              <span key={i} className="program-tag">{typeof p === 'string' ? p : p.name}</span>
+              <span key={`p-${i}`} className="program-tag">{typeof p === 'string' ? p : p.name}</span>
+            ))}
+            {targetPrograms.length === 0 && targetFaculties.slice(0, 2).map((f, i) => (
+              <span key={`f-${i}`} className="program-tag">{f}</span>
             ))}
             {tags.slice(0, 3).map((tag, i) => (
-              <span key={i} className="emphasis-tag-small">{tag}</span>
+              <span key={`t-${i}`} className="emphasis-tag-small">{tag}</span>
             ))}
           </div>
         )}

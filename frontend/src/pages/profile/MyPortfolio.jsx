@@ -3,6 +3,7 @@ import { Context } from '../../context';
 import axiosInstance from '../../utils/axiosInstance';
 import uploadImage from '../../helpers/uploadImage';
 import { FaFileAlt, FaFilePdf, FaTrash, FaUpload, FaEye, FaPlus } from 'react-icons/fa';
+import ProfileProcessesProgress from '../../components/profile/ProfileProcessesProgress';
 import './MyPortfolio.css';
 
 const MyPortfolio = () => {
@@ -177,6 +178,8 @@ const MyPortfolio = () => {
           Gestiona tus documentos profesionales para destacar en postulaciones
         </p>
       </div>
+
+      <ProfileProcessesProgress user={user} portfolio={portfolio} />
 
       {/* Sección CV */}
       <section className="portfolio-section">

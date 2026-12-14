@@ -38,6 +38,39 @@ const applicationSchema = new mongoose.Schema({
     type: String,
     default: ''
   },
+  // Respuestas a preguntas filtro opcionales
+  screeningAnswers: [{
+    question: {
+      type: String,
+      trim: true,
+      default: ''
+    },
+    answer: {
+      type: String,
+      trim: true,
+      maxlength: [1000, 'La respuesta no puede superar 1000 caracteres'],
+      default: ''
+    }
+  }],
+  // Respaldo automático de perfil, CV y procesos/evidencias estudiantiles
+  attachedShowcase: {
+    profileUrl: {
+      type: String,
+      default: ''
+    },
+    cvUrl: {
+      type: String,
+      default: ''
+    },
+    processesCount: {
+      type: Number,
+      default: 0
+    },
+    highlightedProcesses: [{
+      id: { type: String, default: '' },
+      title: { type: String, default: '' }
+    }]
+  },
   // Historial de cambios de estado (trazabilidad)
   statusHistory: [{
     status: {

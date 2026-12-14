@@ -1,7 +1,12 @@
 import React, { useState, useEffect } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
-import { FaBriefcase, FaMapMarkerAlt, FaClock, FaBuilding, FaMoneyBillWave, FaGraduationCap, FaLaptopHouse, FaUsers, FaEye, FaPaperPlane, FaArrowLeft, FaCheckCircle, FaCalendarAlt } from 'react-icons/fa';
+import { Link, useParams, useNavigate } from 'react-router-dom';
+import {
+  FaBriefcase, FaMapMarkerAlt, FaClock, FaBuilding, FaMoneyBillWave,
+  FaGraduationCap, FaLaptopHouse, FaUsers, FaEye, FaPaperPlane,
+  FaArrowLeft, FaCheckCircle, FaCalendarAlt, FaFilePdf, FaLayerGroup, FaUser
+} from 'react-icons/fa';
 import { useSelector } from 'react-redux';
+import axiosInstance from '../../../utils/axiosInstance';
 import jobService from '../services/jobService';
 import applicationService from '../services/applicationService';
 import SEO from '../../../components/common/SEO';
@@ -41,6 +46,14 @@ const JobDetail = () => {
   const [applied, setApplied] = useState(false);
   const [coverLetter, setCoverLetter] = useState('');
   const [showApplyForm, setShowApplyForm] = useState(false);
+  const [screeningAnswers, setScreeningAnswers] = useState({});
+  const [applyFeedback, setApplyFeedback] = useState(null);
+  const [showcasePreview, setShowcasePreview] = useState({
+    loading: false,
+    hasCv: false,
+    processes: [],
+    totalProcesses: 0
+  });
 
   useEffect(() => {
     const fetchJob = async () => {
@@ -51,7 +64,6 @@ const JobDetail = () => {
         }
       } catch (error) {
         console.error('Error fetching job:', error);
-        alert('No se pudo cargar la oferta');
       } finally {
         setLoading(false);
       }
@@ -59,26 +71,94 @@ const JobDetail = () => {
     fetchJob();
   }, [id]);
 
-  const handleApplyAction = () => {
-    // Solo ejecutar si usuario está autenticado (ActionGate maneja la protección)
+  // Cargar vista previa de CV y procesos estudiantiles cuando el usuario abre el formulario de postulación
+  useEffect(() => {
+    if (!showApplyForm || !user?._id || !canApply) return;
+    let mounted = true;
+    const loadShowcase = async () => {
+      setShowcasePreview((prev) => ({ ...prev, loading: true }));
+      const [portfolioRes, pubsRes] = await Promise.allSettled([
+        axiosInstance.get('/api/portfolio/my-portfolio'),
+        axiosInstance.get(`/api/academic/publications/user/${user._id}`)
+      ]);
+
+      if (!mounted) return;
+      const portfolio = portfolioRes.status === 'fulfilled' ? portfolioRes.value?.data?.data : null;
+      const pubs =
+        pubsRes.status === 'fulfilled'
+          ? pubsRes.value?.data?.data || pubsRes.value?.data?.publications || []
+          : [];
+
+      const pubTitles = (Array.isArray(pubs) ? pubs : []).map((p) => ({
+        id: p._id,
+        title: p.title || 'Proceso académico publicado'
+      }));
+      const portfolioItems = [
+        ...(portfolio?.proyectos || []),
+        ...(portfolio?.planesAula || []),
+        ...(portfolio?.certificados || [])
+      ].map((item, idx) => ({
+        id: item._id || `pf-${idx}`,
+        title: item.name || item.title || 'Evidencia de portafolio'
+      }));
+
+      const combined = [...pubTitles, ...portfolioItems];
+      setShowcasePreview({
+        loading: false,
+        hasCv: Boolean(portfolio?.cv?.url),
+        processes: combined.slice(0, 3),
+        totalProcesses: combined.length
+      });
+    };
+
+    loadShowcase();
+    return () => {
+      mounted = false;
+    };
+  }, [showApplyForm, user?._id, canApply]);
+
+  const handleOpenApplyForm = () => {
+    setApplyFeedback(null);
     setShowApplyForm(true);
   };
 
   const handleApply = async () => {
+    setApplyFeedback(null);
+    const offerQuestions = Array.isArray(job?.screeningQuestions) ? job.screeningQuestions : [];
+
+    for (const q of offerQuestions) {
+      if (q.required && !(screeningAnswers[q.question] || '').trim()) {
+        setApplyFeedback({
+          type: 'error',
+          text: `Por favor responde la pregunta obligatoria: "${q.question}"`
+        });
+        return;
+      }
+    }
+
+    const formattedAnswers = offerQuestions.map((q) => ({
+      question: q.question,
+      answer: (screeningAnswers[q.question] || '').trim()
+    }));
+
     setApplying(true);
     try {
       const result = await applicationService.apply({
         jobOfferId: id,
-        coverLetter
+        coverLetter,
+        screeningAnswers: formattedAnswers
       });
       if (result.success) {
         setApplied(true);
         setShowApplyForm(false);
-        alert('¡Postulación enviada exitosamente!');
+        setApplyFeedback({
+          type: 'success',
+          text: '¡Postulación enviada con tu perfil, CV y procesos estudiantiles!'
+        });
       }
     } catch (error) {
       const msg = error.response?.data?.message || 'Error al enviar postulación';
-      alert(msg);
+      setApplyFeedback({ type: 'error', text: msg });
     } finally {
       setApplying(false);
     }
@@ -136,7 +216,16 @@ const JobDetail = () => {
           <h1 className="job-detail__title">{job.title}</h1>
 
           <div className="job-detail__meta">
-            <span><FaBuilding /> {job.organization?.name}</span>
+            <span>
+              <FaBuilding />{' '}
+              {job.organization?._id ? (
+                <Link to={`/empresa/${job.organization._id}`} className="job-detail__track-link" style={{ display: 'inline', marginTop: 0 }}>
+                  {job.organization.name}
+                </Link>
+              ) : (
+                job.organization?.name
+              )}
+            </span>
             {job.location?.city && (
               <span><FaMapMarkerAlt /> {job.location.city}{job.location.state ? `, ${job.location.state}` : ''}</span>
             )}
@@ -243,46 +332,131 @@ const JobDetail = () => {
           ) : applied ? (
             <div className="job-detail__applied">
               <FaCheckCircle /> Ya te postulaste a esta oferta
+              <Link to="/jobs/my-applications" className="job-detail__track-link">
+                Ver estado de mi postulación
+              </Link>
             </div>
           ) : showApplyForm ? (
             <div className="job-detail__apply-form">
-              <h3>Postularse</h3>
+              <h3>Postulación rápida</h3>
+
+              {/* Vista previa del respaldo automático */}
+              <div className="job-detail__showcase-box">
+                <div className="job-detail__showcase-title">
+                  <FaLayerGroup /> Se adjunta automáticamente:
+                </div>
+                <ul className="job-detail__showcase-list">
+                  <li>
+                    <FaUser /> Perfil académico de Publientis
+                  </li>
+                  <li>
+                    <FaFilePdf />{' '}
+                    {showcasePreview.hasCv
+                      ? 'Tu CV en PDF del portafolio'
+                      : 'CV generado automáticamente desde tu perfil'}
+                  </li>
+                  <li>
+                    <FaGraduationCap />{' '}
+                    {showcasePreview.loading
+                      ? 'Cargando tus procesos...'
+                      : showcasePreview.totalProcesses > 0
+                      ? `${showcasePreview.totalProcesses} proceso(s) / evidencia(s) documentada(s)`
+                      : 'Sin procesos publicados aún'}
+                  </li>
+                </ul>
+                {showcasePreview.processes.length > 0 ? (
+                  <div className="job-detail__showcase-chips">
+                    {showcasePreview.processes.map((proc) => (
+                      <span key={proc.id} className="job-detail__showcase-chip">
+                        {proc.title}
+                      </span>
+                    ))}
+                  </div>
+                ) : !showcasePreview.loading && (
+                  <p className="job-detail__showcase-tip">
+                    Tip: subir al menos 1 proceso en{' '}
+                    <Link to="/perfil/portafolio">Mi portafolio</Link> aumenta tu visibilidad ante empresas.
+                  </p>
+                )}
+              </div>
+
+              {/* Preguntas filtro opcionales de la oferta */}
+              {Array.isArray(job.screeningQuestions) && job.screeningQuestions.length > 0 && (
+                <div className="job-detail__screening">
+                  <h4>Preguntas de la empresa</h4>
+                  {job.screeningQuestions.map((q, idx) => (
+                    <div key={idx} className="job-detail__screening-item">
+                      <label>
+                        {q.question} {q.required && <span className="job-detail__req">*</span>}
+                      </label>
+                      <input
+                        type="text"
+                        value={screeningAnswers[q.question] || ''}
+                        onChange={(e) =>
+                          setScreeningAnswers((prev) => ({
+                            ...prev,
+                            [q.question]: e.target.value
+                          }))
+                        }
+                        placeholder="Escribe tu respuesta breve..."
+                        maxLength={1000}
+                      />
+                    </div>
+                  ))}
+                </div>
+              )}
+
               <textarea
-                placeholder="Carta de presentación (opcional) — Cuéntale a la organización por qué eres ideal para este puesto..."
+                placeholder="Mensaje breve opcional — destaca un proyecto o proceso relevante para esta oportunidad..."
                 value={coverLetter}
                 onChange={(e) => setCoverLetter(e.target.value)}
-                rows={5}
+                rows={4}
                 maxLength={3000}
                 className="job-detail__cover-letter"
               />
+
+              {applyFeedback && (
+                <div className={`job-detail__feedback job-detail__feedback--${applyFeedback.type}`} role="alert">
+                  {applyFeedback.text}
+                </div>
+              )}
+
               <div className="job-detail__apply-actions">
                 <ActionGate
                   action="apply_job"
-                  onProceed={handleApplyAction}
+                  onProceed={handleApply}
                 >
                   <button
+                    type="button"
                     className="apply-button"
-                    disabled={applied}
+                    disabled={applying || applied}
                   >
                     <FaPaperPlane />
-                    {applied ? '✓ Ya te postulaste' : 'Postularse a esta vacante'}
+                    {applying ? 'Enviando...' : 'Confirmar postulación'}
                   </button>
                 </ActionGate>
                 <button
+                  type="button"
                   className="job-detail__cancel-btn"
                   onClick={() => setShowApplyForm(false)}
+                  disabled={applying}
                 >
                   Cancelar
                 </button>
               </div>
             </div>
           ) : (
-            <button
-              className="job-detail__apply-btn job-detail__apply-btn--full"
-              onClick={() => setShowApplyForm(true)}
+            <ActionGate
+              action="apply_job"
+              onProceed={handleOpenApplyForm}
             >
-              <FaPaperPlane /> Postularme
-            </button>
+              <button
+                type="button"
+                className="job-detail__apply-btn job-detail__apply-btn--full"
+              >
+                <FaPaperPlane /> Postularme con mi perfil y procesos
+              </button>
+            </ActionGate>
           )}
         </aside>
       </div>

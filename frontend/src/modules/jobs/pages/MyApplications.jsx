@@ -6,14 +6,21 @@ import SEO from '../../../components/common/SEO';
 import './MyApplications.css';
 
 const STATUS_CONFIG = {
-  postulado: { label: 'Postulado', color: '#6366f1', icon: <FaClock /> },
-  en_revision: { label: 'En revisión', color: '#f59e0b', icon: <FaEye /> },
-  preseleccionado: { label: 'Preseleccionado', color: '#8b5cf6', icon: <FaCheckCircle /> },
-  entrevista: { label: 'Entrevista', color: '#3b82f6', icon: <FaBriefcase /> },
-  aceptado: { label: 'Aceptado', color: '#10b981', icon: <FaCheckCircle /> },
-  rechazado: { label: 'Rechazado', color: '#ef4444', icon: <FaTimesCircle /> },
-  retirado: { label: 'Retirado', color: '#9ca3af', icon: <FaUndo /> }
+  postulado: { label: 'Postulado', color: '#6366f1', icon: <FaClock />, step: 1 },
+  en_revision: { label: 'Perfil y procesos revisados', color: '#f59e0b', icon: <FaEye />, step: 2 },
+  preseleccionado: { label: 'Perfil y procesos revisados', color: '#8b5cf6', icon: <FaCheckCircle />, step: 2 },
+  entrevista: { label: 'En entrevista / prueba', color: '#3b82f6', icon: <FaBriefcase />, step: 3 },
+  aceptado: { label: 'Seleccionado / Convenio', color: '#10b981', icon: <FaCheckCircle />, step: 4 },
+  rechazado: { label: 'Proceso finalizado', color: '#ef4444', icon: <FaTimesCircle />, step: 4, closed: true },
+  retirado: { label: 'Proceso finalizado (retirado)', color: '#64748b', icon: <FaUndo />, step: 4, closed: true }
 };
+
+const TIMELINE_STAGES = [
+  { step: 1, label: 'Postulado' },
+  { step: 2, label: 'Perfil y procesos revisados' },
+  { step: 3, label: 'En entrevista / prueba' },
+  { step: 4, label: 'Seleccionado / Convenio' }
+];
 
 const MyApplications = () => {
   const navigate = useNavigate();
@@ -117,6 +124,37 @@ const MyApplications = () => {
                   {job?.location?.city && (
                     <span><FaMapMarkerAlt /> {job.location.city}</span>
                   )}
+                  {app.attachedShowcase?.processesCount > 0 && (
+                    <span className="my-apps__showcase-tag">
+                      <FaCheckCircle /> {app.attachedShowcase.processesCount} proceso(s) adjunto(s)
+                    </span>
+                  )}
+                </div>
+
+                {/* Semáforo / Línea de tiempo visible para el candidato */}
+                <div className="my-apps__timeline" aria-label="Progreso de la postulación">
+                  {TIMELINE_STAGES.map((stage) => {
+                    const isClosed = Boolean(statusCfg.closed);
+                    const currentStep = statusCfg.step || 1;
+                    const isLastStage = stage.step === 4;
+                    const stageLabel = isLastStage && isClosed ? 'Proceso finalizado' : stage.label;
+                    const isDone = !isClosed && currentStep > stage.step;
+                    const isCurrent = currentStep === stage.step;
+                    const stateClass = isClosed && isLastStage
+                      ? 'my-apps__step--closed'
+                      : isDone
+                      ? 'my-apps__step--done'
+                      : isCurrent
+                      ? 'my-apps__step--current'
+                      : 'my-apps__step--pending';
+
+                    return (
+                      <div key={stage.step} className={`my-apps__step ${stateClass}`}>
+                        <span className="my-apps__step-dot" />
+                        <span className="my-apps__step-label">{stageLabel}</span>
+                      </div>
+                    );
+                  })}
                 </div>
 
                 {app.interviewDate && (

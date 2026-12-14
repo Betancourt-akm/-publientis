@@ -351,3 +351,133 @@
     font-size: 1.4rem;
   }
 }
+
+/* Postulación rápida con respaldo de procesos (Fase B - CSS plano) */
+.job-detail__showcase-box {
+  background: #f8fafc;
+  border: 1px solid #dbeafe;
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+}
+
+.job-detail__showcase-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #1e3a8a;
+  margin-bottom: 8px;
+}
+
+.job-detail__showcase-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.84rem;
+  color: #334155;
+}
+
+.job-detail__showcase-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.job-detail__showcase-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.job-detail__showcase-chip {
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+  border-radius: 999px;
+  padding: 3px 9px;
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.job-detail__showcase-tip {
+  margin: 8px 0 0;
+  font-size: 0.8rem;
+  color: #475569;
+}
+
+.job-detail__showcase-tip a,
+.job-detail__track-link {
+  color: #1d4ed8;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.job-detail__track-link {
+  display: block;
+  margin-top: 8px;
+  font-size: 0.86rem;
+}
+
+.job-detail__screening {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.job-detail__screening h4 {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.job-detail__screening-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.job-detail__screening-item label {
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+.job-detail__screening-item input {
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.88rem;
+}
+
+.job-detail__req {
+  color: #dc2626;
+}
+
+.job-detail__feedback {
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+
+.job-detail__feedback--error {
+  background: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+}
+
+.job-detail__feedback--success {
+  background: #ecfdf5;
+  color: #065f46;
+  border: 1px solid #a7f3d0;
+}

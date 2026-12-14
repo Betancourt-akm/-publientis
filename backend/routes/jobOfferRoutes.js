@@ -3,6 +3,7 @@ const router = express.Router();
 const { protect } = require('../middleware/authMiddleware');
 const { authorizeRoles } = require('../middleware/auth');
 const jobOfferController = require('../controller/jobOfferController');
+const jobAlertController = require('../controller/jobAlertController');
 
 // --- Rutas públicas ---
 router.get('/', jobOfferController.getActiveJobOffers);
@@ -16,6 +17,11 @@ router.get('/my/offers', protect, authorizeRoles('ORGANIZATION', 'ADMIN', 'OWNER
 // Aprobación universitaria (FACULTY/DOCENTE/ADMIN)
 router.get('/admin/pending', protect, authorizeRoles('FACULTY', 'DOCENTE', 'ADMIN', 'OWNER'), jobOfferController.getPendingApproval);
 router.get('/admin/stats', protect, authorizeRoles('FACULTY', 'DOCENTE', 'ADMIN', 'OWNER'), jobOfferController.getJobStats);
+
+// Alertas de oportunidades para estudiantes/egresados (ANTES de /:id)
+router.get('/alerts', protect, jobAlertController.getMyJobAlerts);
+router.post('/alerts', protect, jobAlertController.createJobAlert);
+router.delete('/alerts/:alertId', protect, jobAlertController.deleteJobAlert);
 
 // --- Rutas con parámetro dinámico /:id ---
 router.get('/:id', jobOfferController.getJobOfferById);

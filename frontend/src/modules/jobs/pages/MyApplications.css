@@ -240,3 +240,88 @@
     flex-direction: column;
   }
 }
+
+/* Semáforo / Línea de tiempo de postulación (Fase B - CSS plano) */
+.my-apps__showcase-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #15803d;
+  background: #dcfce7;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.my-apps__timeline {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 14px 0;
+  padding: 12px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+}
+
+.my-apps__step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+}
+
+.my-apps__step-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #cbd5e1;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 2px #cbd5e1;
+}
+
+.my-apps__step-label {
+  font-size: 0.74rem;
+  line-height: 1.25;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.my-apps__step--done .my-apps__step-dot {
+  background: #16a34a;
+  box-shadow: 0 0 0 2px #86efac;
+}
+
+.my-apps__step--done .my-apps__step-label {
+  color: #166534;
+  font-weight: 600;
+}
+
+.my-apps__step--current .my-apps__step-dot {
+  background: #2563eb;
+  box-shadow: 0 0 0 3px #bfdbfe;
+}
+
+.my-apps__step--current .my-apps__step-label {
+  color: #1e40af;
+  font-weight: 700;
+}
+
+.my-apps__step--closed .my-apps__step-dot {
+  background: #dc2626;
+  box-shadow: 0 0 0 3px #fecaca;
+}
+
+.my-apps__step--closed .my-apps__step-label {
+  color: #991b1b;
+  font-weight: 700;
+}
+
+@media (max-width: 640px) {
+  .my-apps__timeline {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

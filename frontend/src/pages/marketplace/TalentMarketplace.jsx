@@ -1,11 +1,11 @@
 import React, { useState, useEffect, useContext } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { Context } from '../../context';
 import { usePlatformConfig } from '../../context/PlatformConfigContext';
 import {
   FaSearch, FaSlidersH, FaTimes, FaGraduationCap, FaBuilding,
   FaHandshake, FaCheckCircle, FaBriefcase, FaUserGraduate, FaArrowRight,
-  FaUsers, FaBookOpen, FaLightbulb, FaExclamationTriangle, FaRedo
+  FaUsers, FaBookOpen, FaLightbulb, FaExclamationTriangle, FaRedo, FaMapMarkerAlt
 } from 'react-icons/fa';
 import axiosInstance from '../../utils/axiosInstance';
 import TalentoCard from '../../components/marketplace/TalentoCard';
@@ -15,6 +15,7 @@ import './TalentMarketplace.css';
 const TalentMarketplace = () => {
   const { user } = useContext(Context);
   const { isModuleEnabled } = usePlatformConfig();
+  const navigate = useNavigate();
   const [searchParams] = useSearchParams();
 
   const academicAndJobsEnabled = isModuleEnabled('academicAndJobsEnabled');
@@ -30,6 +31,14 @@ const TalentMarketplace = () => {
 
   const [activeTab, setActiveTab] = useState(defaultTab);
   const [searchQuery, setSearchQuery] = useState(searchParams.get('q') || '');
+  const [locationQuery, setLocationQuery] = useState('');
+  const [searchScope, setSearchScope] = useState(
+    user?.role === 'ORGANIZATION' && studentShowcaseEnabled
+      ? 'talent'
+      : academicAndJobsEnabled
+      ? 'all_jobs'
+      : 'talent'
+  );
   const [searchResults, setSearchResults] = useState([]);
   const [hasSearched, setHasSearched] = useState(false);
   const [searchLoading, setSearchLoading] = useState(false);
@@ -147,11 +156,54 @@ const TalentMarketplace = () => {
 
   const handleSearch = async (e) => {
     e?.preventDefault();
+
+    // Si el usuario eligió buscar prácticas o empleos en el buscador dual,
+    // conectamos directo con los filtros granulares de /jobs
+    if (searchScope !== 'talent' && academicAndJobsEnabled) {
+      const params = new URLSearchParams();
+      if (searchQuery.trim()) params.set('search', searchQuery.trim());
+
+      const locRaw = (locationQuery || filters.location || '').trim();
+      const locLower = locRaw.toLowerCase();
+      if (locLower === 'remoto') {
+        params.set('modality', 'remoto');
+      } else if (locLower === 'hibrido' || locLower === 'híbrido') {
+        params.set('modality', 'hibrido');
+      } else if (locLower === 'presencial') {
+        params.set('modality', 'presencial');
+      } else if (locRaw) {
+        params.set('location', locRaw);
+      }
+
+      if (searchScope === 'practica_patrocinada') {
+        params.set('type', 'practica');
+        params.set('sponsorship', 'patrocinada');
+      } else if (searchScope === 'practica_academica') {
+        params.set('type', 'practica');
+        params.set('sponsorship', 'sin_patrocinio');
+      } else if (searchScope === 'empleo') {
+        params.set('type', 'empleo');
+      } else if (filters.jobType) {
+        params.set('type', filters.jobType);
+      }
+
+      if (filters.programId) params.set('programId', filters.programId);
+
+      navigate(`/jobs${params.toString() ? `?${params.toString()}` : ''}`);
+      return;
+    }
+
+    // Búsqueda de Talento y Procesos estudiantiles en la vitrina
+    setActiveTab('talent');
+    if (locationQuery.trim() && !filters.location) {
+      setFilters((prev) => ({ ...prev, location: locationQuery.trim() }));
+    }
     await runSearch();
   };
 
   const clearSearch = () => {
     setSearchQuery('');
+    setLocationQuery('');
     setHasSearched(false);
     setSearchResults([]);
     setFilters({ programId: '', emphasis: [], location: '', jobType: '' });
@@ -202,48 +254,97 @@ const TalentMarketplace = () => {
             </Link>
           </div>
 
-          {/* Search tabs */}
+          {/* Search tabs + Buscador Dual */}
           {(studentShowcaseEnabled || academicAndJobsEnabled) && (
           <div className="mp-search">
             <div className="mp-search__tabs">
-              {studentShowcaseEnabled && (
-                <button
-                  className={`mp-search__tab ${activeTab === 'talent' ? 'active' : ''}`}
-                  onClick={() => { setActiveTab('talent'); setHasSearched(false); }}
-                >
-                  <FaUserGraduate /> Vitrina de Talento y Procesos
-                </button>
-              )}
               {academicAndJobsEnabled && (
                 <button
-                  className={`mp-search__tab ${activeTab === 'jobs' ? 'active' : ''}`}
-                  onClick={() => { setActiveTab('jobs'); setHasSearched(false); }}
+                  type="button"
+                  className={`mp-search__tab ${searchScope !== 'talent' ? 'active' : ''}`}
+                  onClick={() => { setActiveTab('jobs'); setSearchScope('all_jobs'); setHasSearched(false); }}
                 >
                   <FaBriefcase /> Prácticas y Empleos
                 </button>
               )}
+              {studentShowcaseEnabled && (
+                <button
+                  type="button"
+                  className={`mp-search__tab ${searchScope === 'talent' ? 'active' : ''}`}
+                  onClick={() => { setActiveTab('talent'); setSearchScope('talent'); setHasSearched(false); }}
+                >
+                  <FaUserGraduate /> Talento y Procesos
+                </button>
+              )}
             </div>
 
-            <form className="mp-search__bar" onSubmit={handleSearch}>
-              <div className="mp-search__input-wrap">
-                <FaSearch className="mp-search__icon" />
+            <form className="mp-dual-search" onSubmit={handleSearch}>
+              <div className="mp-dual-search__field mp-dual-search__field--query">
+                <FaSearch className="mp-dual-search__icon" />
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={e => setSearchQuery(e.target.value)}
                   placeholder={
-                    activeTab === 'talent'
-                      ? 'Busca por nombre, carrera, habilidad o ciudad...'
-                      : 'Busca por cargo, empresa, tipo de vinculación...'
+                    searchScope === 'talent'
+                      ? 'Cargo, habilidad o programa académico...'
+                      : 'Cargo, habilidad, área o programa...'
                   }
-                  className="mp-search__input"
+                  className="mp-dual-search__input"
                 />
-                {(searchQuery || hasSearched) && (
-                  <button type="button" className="mp-search__clear" onClick={clearSearch}>
+                {(searchQuery || locationQuery || hasSearched) && (
+                  <button type="button" className="mp-search__clear" onClick={clearSearch} aria-label="Limpiar búsqueda">
                     <FaTimes />
                   </button>
                 )}
               </div>
+
+              <div className="mp-dual-search__field mp-dual-search__field--location">
+                <FaMapMarkerAlt className="mp-dual-search__icon" />
+                <input
+                  type="text"
+                  value={locationQuery}
+                  onChange={e => setLocationQuery(e.target.value)}
+                  placeholder="Ciudad, Remoto o Híbrido"
+                  className="mp-dual-search__input"
+                  list="mp-location-suggestions"
+                />
+                <datalist id="mp-location-suggestions">
+                  <option value="Remoto" />
+                  <option value="Híbrido" />
+                  <option value="Presencial" />
+                  <option value="Medellín" />
+                  <option value="Bogotá" />
+                  <option value="Cali" />
+                  <option value="Barranquilla" />
+                </datalist>
+              </div>
+
+              <div className="mp-dual-search__field mp-dual-search__field--type">
+                <select
+                  value={searchScope}
+                  onChange={e => {
+                    const val = e.target.value;
+                    setSearchScope(val);
+                    setActiveTab(val === 'talent' ? 'talent' : 'jobs');
+                  }}
+                  className="mp-dual-search__select"
+                  aria-label="Tipo de oportunidad"
+                >
+                  {academicAndJobsEnabled && (
+                    <>
+                      <option value="all_jobs">Todas las prácticas y empleos</option>
+                      <option value="practica_patrocinada">Práctica con patrocinio</option>
+                      <option value="practica_academica">Práctica sin patrocinio</option>
+                      <option value="empleo">Empleo directo</option>
+                    </>
+                  )}
+                  {studentShowcaseEnabled && (
+                    <option value="talent">Talento y procesos</option>
+                  )}
+                </select>
+              </div>
+
               <button type="submit" className="mp-search__btn">
                 Buscar
               </button>
@@ -251,6 +352,7 @@ const TalentMarketplace = () => {
                 type="button"
                 className={`mp-search__filter-btn ${showFilters ? 'active' : ''}`}
                 onClick={() => setShowFilters(!showFilters)}
+                aria-label="Filtros avanzados"
               >
                 <FaSlidersH />
               </button>

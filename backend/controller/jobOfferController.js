@@ -1,5 +1,6 @@
 const JobOffer = require('../models/jobOfferModel');
 const Application = require('../models/applicationModel');
+const { notifyMatchingJobAlerts } = require('./jobAlertController');
 
 // ========================================
 // --- CRUD de Ofertas Laborales ---
@@ -41,6 +42,9 @@ const createJobOffer = async (req, res) => {
   }
 };
 
+// Utilidad para escapar caracteres especiales en regex
+const escapeRegex = (str = '') => String(str).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
 // Obtener todas las ofertas activas (público para estudiantes)
 const getActiveJobOffers = async (req, res) => {
   try {
@@ -48,36 +52,102 @@ const getActiveJobOffers = async (req, res) => {
       page = 1,
       limit = 10,
       type,
+      sponsorship,
       faculty,
       modality,
+      location,
+      publishedWithin,
+      programId,
       search,
+      q,
       sort = '-createdAt'
     } = req.query;
 
-    const filter = { status: 'activa' };
-
-    if (type) filter.type = type;
-    if (modality) filter.modality = modality;
-    if (faculty) filter.targetFaculties = { $in: [faculty] };
-    if (search) {
-      filter.$text = { $search: search };
-    }
-
-    // Solo ofertas con deadline futuro o sin deadline
-    filter.$or = [
-      { applicationDeadline: { $gte: new Date() } },
-      { applicationDeadline: null },
-      { applicationDeadline: { $exists: false } }
+    const andConditions = [
+      { status: 'activa' },
+      {
+        $or: [
+          { applicationDeadline: { $gte: new Date() } },
+          { applicationDeadline: null },
+          { applicationDeadline: { $exists: false } }
+        ]
+      }
     ];
 
-    const skip = (parseInt(page) - 1) * parseInt(limit);
+    if (type) {
+      andConditions.push({ type });
+    }
+
+    // Filtro retrocompatible de patrocinio (mapeado a compensation.type)
+    if (sponsorship === 'patrocinada') {
+      andConditions.push({ 'compensation.type': 'remunerada' });
+    } else if (sponsorship === 'sin_patrocinio') {
+      andConditions.push({
+        'compensation.type': { $in: ['no_remunerada', 'por_definir'] }
+      });
+    }
+
+    if (modality) {
+      andConditions.push({ modality });
+    }
+
+    if (faculty) {
+      andConditions.push({ targetFaculties: { $in: [faculty] } });
+    }
+
+    if (programId) {
+      andConditions.push({ targetPrograms: programId });
+    }
+
+    if (location && location.trim()) {
+      const locRegex = new RegExp(escapeRegex(location.trim()), 'i');
+      andConditions.push({
+        $or: [
+          { 'location.city': locRegex },
+          { 'location.state': locRegex },
+          { 'location.country': locRegex }
+        ]
+      });
+    }
+
+    // Fecha de publicación: 24h | 7d | 30d (o número de días)
+    if (publishedWithin) {
+      const daysMap = { '24h': 1, '1d': 1, '7d': 7, '30d': 30 };
+      const days = daysMap[publishedWithin] || parseInt(publishedWithin, 10);
+      if (!Number.isNaN(days) && days > 0) {
+        const sinceDate = new Date(Date.now() - days * 24 * 60 * 60 * 1000);
+        andConditions.push({ createdAt: { $gte: sinceDate } });
+      }
+    }
+
+    const searchTerm = (search || q || '').trim();
+    if (searchTerm) {
+      const searchRegex = new RegExp(escapeRegex(searchTerm), 'i');
+      andConditions.push({
+        $or: [
+          { title: searchRegex },
+          { description: searchRegex },
+          { tags: searchRegex },
+          { pedagogicalEmphasis: searchRegex },
+          { targetFaculties: searchRegex },
+          { 'location.city': searchRegex }
+        ]
+      });
+    }
+
+    const filter = { $and: andConditions };
+    const pageNum = Math.max(1, parseInt(page, 10) || 1);
+    const limitNum = Math.min(50, Math.max(1, parseInt(limit, 10) || 10));
+    const skip = (pageNum - 1) * limitNum;
 
     const [jobOffers, total] = await Promise.all([
       JobOffer.find(filter)
-        .populate('organization', 'name email profilePic')
+        .populate('organization', 'name email profilePic profileStatus')
+        .populate('targetPrograms', 'name')
+        .populate('university', 'name')
         .sort(sort)
         .skip(skip)
-        .limit(parseInt(limit)),
+        .limit(limitNum),
       JobOffer.countDocuments(filter)
     ]);
 
@@ -86,9 +156,9 @@ const getActiveJobOffers = async (req, res) => {
       data: jobOffers,
       pagination: {
         total,
-        page: parseInt(page),
-        pages: Math.ceil(total / parseInt(limit)),
-        limit: parseInt(limit)
+        page: pageNum,
+        pages: Math.ceil(total / limitNum),
+        limit: limitNum
       }
     });
   } catch (error) {
@@ -319,6 +389,9 @@ const approveJobOffer = async (req, res) => {
         message: 'Oferta no encontrada'
       });
     }
+
+    // Notificar a estudiantes con alertas compatibles (sin bloquear la respuesta)
+    notifyMatchingJobAlerts(jobOffer);
 
     res.json({
       success: true,

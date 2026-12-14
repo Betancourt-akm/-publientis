@@ -161,6 +161,18 @@ const jobOfferSchema = new mongoose.Schema({
     type: String,
     default: ''
   },
+  // Preguntas filtro opcionales definidas por la organización
+  screeningQuestions: [{
+    question: {
+      type: String,
+      trim: true,
+      maxlength: [300, 'La pregunta no puede superar 300 caracteres']
+    },
+    required: {
+      type: Boolean,
+      default: false
+    }
+  }],
   // Aprobación específica por programa
   programApprovals: [{
     program: {

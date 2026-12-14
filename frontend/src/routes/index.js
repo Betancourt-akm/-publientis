@@ -92,6 +92,7 @@ const MyOffers = lazy(() => import('../modules/jobs/pages/MyOffers.jsx'));
 const JobApplicants = lazy(() => import('../modules/jobs/pages/JobApplicants.jsx'));
 const JobApprovalPanel = lazy(() => import('../modules/jobs/pages/JobApprovalPanel.jsx'));
 const EditJobOffer = lazy(() => import('../modules/jobs/pages/EditJobOffer.jsx'));
+const OrganizationPublicProfile = lazy(() => import('../pages/organization/OrganizationPublicProfile.jsx'));
 
 // --- CREACIÓN DEL ROUTER ---
 
@@ -190,6 +191,9 @@ const router = createBrowserRouter([
             { path: "academic/edit-profile", element: <ModuleRouteGuard flag="studentShowcaseEnabled"><ProtectedRoute><EditProfile /></ProtectedRoute></ModuleRouteGuard> },
             { path: "academic/create-publication", element: <ModuleRouteGuard flag="studentShowcaseEnabled"><ProtectedRoute><CreatePublication /></ProtectedRoute></ModuleRouteGuard> },
             { path: "academic/publication/:pubId", element: <ModuleRouteGuard flag="studentShowcaseEnabled"><PublicationPage /></ModuleRouteGuard> },
+
+            // Ficha pública de Empresa / Entidad
+            { path: "empresa/:id", element: <ModuleRouteGuard flag="studentShowcaseEnabled"><OrganizationPublicProfile /></ModuleRouteGuard> },
 
             // Vinculación Laboral y Prácticas (Jobs Module)
             { path: "jobs", element: <ModuleRouteGuard flag="academicAndJobsEnabled"><JobBoard /></ModuleRouteGuard> },

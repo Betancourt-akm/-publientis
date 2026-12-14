@@ -5,6 +5,7 @@ import { Link, useNavigate } from "react-router-dom";
 import SummaryApi from "../../common";
 import { toast } from "react-toastify";
 import CVGenerator from "../../components/cv/CVGenerator";
+import ProfileProcessesProgress from "../../components/profile/ProfileProcessesProgress";
 
 /**
  * Página de perfil completa para mostrar todos los datos del usuario.
@@ -282,6 +283,8 @@ const Perfil = () => {
           <h1 className="text-3xl font-bold text-gray-900 mb-2">Mi Perfil</h1>
           <p className="text-gray-600">Gestiona tu información personal y configuración de cuenta</p>
         </div>
+
+        <ProfileProcessesProgress user={user} />
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Tarjeta Principal */}

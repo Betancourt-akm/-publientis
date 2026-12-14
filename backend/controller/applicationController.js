@@ -9,7 +9,7 @@ const { createNotification } = require('./notificationController');
 // Postularse a una oferta
 const applyToJob = async (req, res) => {
   try {
-    const { jobOfferId, coverLetter, resumeUrl } = req.body;
+    const { jobOfferId, coverLetter, resumeUrl, screeningAnswers } = req.body;
     const applicant = req.user;
 
     // Verificar que es estudiante
@@ -81,12 +81,80 @@ const applyToJob = async (req, res) => {
       programMatch = jobOffer.targetPrograms.some(p => p.toString() === studentProgram._id.toString());
     }
 
+    // Validar preguntas filtro obligatorias si la oferta las define
+    const offerQuestions = Array.isArray(jobOffer.screeningQuestions)
+      ? jobOffer.screeningQuestions
+      : [];
+    const normalizedAnswers = Array.isArray(screeningAnswers)
+      ? screeningAnswers
+          .filter(item => item && typeof item.question === 'string')
+          .map(item => ({
+            question: item.question.trim(),
+            answer: typeof item.answer === 'string' ? item.answer.trim() : ''
+          }))
+      : [];
+
+    for (const q of offerQuestions) {
+      if (q.required) {
+        const match = normalizedAnswers.find(a => a.question === q.question);
+        if (!match || !match.answer) {
+          return res.status(400).json({
+            success: false,
+            message: `Debes responder la pregunta obligatoria: "${q.question}"`
+          });
+        }
+      }
+    }
+
+    // Construir respaldo automático de perfil, CV y procesos/evidencias del estudiante
+    let highlightedProcesses = [];
+    let processesCount = 0;
+    let resolvedCvUrl = resumeUrl || applicant.portfolio?.cv?.url || '/api/cv/generate';
+
+    try {
+      const Publication = require('../modules/academic/models/Publication');
+      const pubs = await Publication.find({ author: applicant._id })
+        .select('_id title')
+        .sort({ createdAt: -1 })
+        .limit(5)
+        .lean();
+
+      const pubItems = pubs.map(p => ({
+        id: String(p._id),
+        title: p.title || 'Proceso académico publicado'
+      }));
+
+      const portfolioItems = [
+        ...(applicant.portfolio?.proyectos || []),
+        ...(applicant.portfolio?.planesAula || []),
+        ...(applicant.portfolio?.certificados || [])
+      ].map((item, idx) => ({
+        id: String(item._id || `portfolio-${idx}`),
+        title: item.name || item.title || 'Evidencia de portafolio'
+      }));
+
+      const combined = [...pubItems, ...portfolioItems];
+      processesCount = combined.length;
+      highlightedProcesses = combined.slice(0, 5);
+    } catch (showcaseErr) {
+      console.warn('No se pudieron adjuntar procesos automáticamente:', showcaseErr.message);
+    }
+
+    const attachedShowcase = {
+      profileUrl: `/academic/profile/${applicant._id}`,
+      cvUrl: resolvedCvUrl,
+      processesCount,
+      highlightedProcesses
+    };
+
     // Crear la postulación con trazabilidad institucional
     const application = new Application({
       applicant: applicant._id,
       jobOffer: jobOfferId,
       coverLetter: coverLetter || '',
-      resumeUrl: resumeUrl || '',
+      resumeUrl: resolvedCvUrl,
+      screeningAnswers: normalizedAnswers,
+      attachedShowcase,
       studentProgram: studentProgram?._id || null,
       institutionalTracking: {
         programMatch,
@@ -98,7 +166,7 @@ const applyToJob = async (req, res) => {
         status: 'postulado',
         changedBy: applicant._id,
         changedAt: new Date(),
-        notes: `Postulación enviada. Matching pedagógico: ${pedagogicalAlignment}%`
+        notes: `Postulación enviada con ${processesCount} proceso(s) adjunto(s). Matching pedagógico: ${pedagogicalAlignment}%`
       }]
     });
 

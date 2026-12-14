@@ -363,3 +363,222 @@
     flex-direction: column;
   }
 }
+
+/* Mejoras Fase A: buscador dual, chips rápidos y tarjetas escaneables (CSS plano) */
+.job-board__search--dual {
+  flex-wrap: wrap;
+}
+
+.job-board__search-location {
+  max-width: 240px;
+}
+
+.job-board__quick-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 18px;
+}
+
+.job-board__chip {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.job-board__chip:hover {
+  border-color: #1f3c88;
+  color: #1f3c88;
+}
+
+.job-board__chip--active {
+  background: #1f3c88;
+  border-color: #1f3c88;
+  color: #ffffff;
+}
+
+.job-board__results-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.job-board__reset-link {
+  background: none;
+  border: none;
+  color: #2563eb;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.job-card__type--sponsored {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.job-card__org-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.job-card__trust-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.job-card__trust-badge--agreement {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.job-card__trust-badge--verified {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.job-card__meta-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-bottom: 10px;
+}
+
+.job-card__program-tag {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: #eff6ff;
+  color: #1e40af;
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.job-card__published {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.78rem;
+  color: #64748b;
+}
+
+@media (max-width: 640px) {
+  .job-board__search-location {
+    max-width: 100%;
+    flex: 1 1 100%;
+  }
+}
+
+/* Alertas de oportunidades en JobBoard (Fase C - CSS plano) */
+.job-board__results-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.job-board__alert-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid #bfdbfe;
+  background: #eff6ff;
+  color: #1e40af;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.job-board__alert-btn:hover:not(:disabled) {
+  background: #dbeafe;
+}
+
+.job-board__alert-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.job-board__alert-feedback {
+  padding: 10px 14px;
+  border-radius: 10px;
+  margin: 0 0 14px;
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.job-board__alert-feedback--success {
+  background: #ecfdf5;
+  color: #065f46;
+  border: 1px solid #a7f3d0;
+}
+
+.job-board__alert-feedback--error {
+  background: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+}
+
+.job-board__alerts-panel {
+  background: #ffffff;
+  border: 1px solid #dbeafe;
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 18px;
+}
+
+.job-board__alerts-panel h4 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  font-size: 0.92rem;
+  color: #1e3a8a;
+}
+
+.job-board__alerts-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.job-board__alert-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 0.82rem;
+  color: #334155;
+}
+
+.job-board__alert-del {
+  background: none;
+  border: none;
+  color: #dc2626;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+}
