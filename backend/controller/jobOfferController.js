@@ -53,6 +53,7 @@ const getActiveJobOffers = async (req, res) => {
       limit = 10,
       type,
       sponsorship,
+      urgent,
       faculty,
       modality,
       location,
@@ -76,6 +77,10 @@ const getActiveJobOffers = async (req, res) => {
 
     if (type) {
       andConditions.push({ type });
+    }
+
+    if (urgent === 'true' || urgent === true) {
+      andConditions.push({ isUrgentReplacement: true });
     }
 
     // Filtro retrocompatible de patrocinio (mapeado a compensation.type)

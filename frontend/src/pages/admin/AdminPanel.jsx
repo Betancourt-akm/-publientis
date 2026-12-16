@@ -79,6 +79,12 @@ const AdminPanel = () => {
             description: "Interruptores de funcionalidad"
         },
         {
+            path: "verificacion",
+            label: "Verificación Docente",
+            icon: <FaCheckCircle className="mr-2" />,
+            description: "Checklist documental y Ley 1918"
+        },
+        {
             path: "all-users",
             label: "Usuarios",
             icon: <FaUsers className="mr-2" />,

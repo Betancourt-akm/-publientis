@@ -582,3 +582,31 @@
   align-items: center;
   padding: 2px;
 }
+
+/* Reemplazos Urgentes 24h en JobBoard (Bloque 3 - CSS plano) */
+.job-board__chip--urgent {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border-color: #f59e0b;
+  color: #b45309;
+  background: #fffbeb;
+}
+
+.job-board__chip--urgent.job-board__chip--active {
+  background: #d97706;
+  border-color: #d97706;
+  color: #ffffff;
+}
+
+.job-card__urgent-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #fef3c7;
+  color: #b45309;
+  font-size: 0.74rem;
+  font-weight: 800;
+}

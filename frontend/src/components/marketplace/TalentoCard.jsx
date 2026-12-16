@@ -3,9 +3,10 @@ import { useNavigate } from 'react-router-dom';
 import { Context } from '../../context';
 import {
   FaUniversity, FaStar, FaFileAlt, FaBriefcase, FaThumbsUp,
-  FaBookmark, FaCheckCircle, FaSuitcase, FaTimes
+  FaBookmark, FaCheckCircle, FaSuitcase, FaTimes, FaBolt, FaShieldAlt
 } from 'react-icons/fa';
 import axiosInstance from '../../utils/axiosInstance';
+import './TalentoCard.css';
 
 const TalentoCard = ({ talent, onAction, jobOfferId }) => {
   const navigate = useNavigate();
@@ -74,7 +75,22 @@ const TalentoCard = ({ talent, onAction, jobOfferId }) => {
   const rating = talent.evaluations?.averageRating?.toFixed(1);
   const evalCount = talent.evaluations?.count || 0;
   const emphasis = talent.emphasis || talent.pedagogicalEmphasis || talent.tags || [];
-  const isVerified = talent.profileStatus === 'verified';
+  const cl = talent.verificationChecklist || {};
+  const hasFullChecklist = Boolean(
+    cl.academicSupportVerified && cl.backgroundCheckVerified && cl.childProtectionCheckVerified
+  );
+  const isVerified = talent.profileStatus === 'verified' || hasFullChecklist;
+  const avail = talent.availability || {};
+  const availBadges = [
+    avail.availableForSubstitutions && 'Reemplazos 24h',
+    avail.availableForTutoring && 'Tutorías',
+    avail.availableForHourly && 'Horas cátedra'
+  ].filter(Boolean);
+  const verifiedItems = [
+    cl.academicSupportVerified && 'Soporte académico',
+    cl.backgroundCheckVerified && 'Antecedentes',
+    cl.childProtectionCheckVerified && 'Ley 1918'
+  ].filter(Boolean);
 
   return (
     <div
@@ -100,9 +116,32 @@ const TalentoCard = ({ talent, onAction, jobOfferId }) => {
         <div className="flex-1 min-w-0">
           <h3 className="font-semibold text-gray-900 text-sm leading-tight truncate">{talent.name}</h3>
           {isVerified && (
-            <span className="inline-flex items-center gap-1 text-xs text-green-700 font-medium mt-0.5">
-              <FaCheckCircle className="text-green-500" /> Verificado
+            <span
+              className="tc-verified-seal"
+              title={
+                verifiedItems.length > 0
+                  ? `Validado: ${verifiedItems.join(' · ')}`
+                  : 'Perfil académico verificado en Publientis'
+              }
+            >
+              <FaShieldAlt /> Perfil Verificado
             </span>
+          )}
+          {verifiedItems.length > 0 && (
+            <div className="tc-verified-checks">
+              {verifiedItems.map((item) => (
+                <span key={item} className="tc-verified-pill">{item}</span>
+              ))}
+            </div>
+          )}
+          {availBadges.length > 0 && (
+            <div className="tc-avail-row">
+              {availBadges.map((b) => (
+                <span key={b} className="tc-avail-pill">
+                  <FaBolt /> {b}
+                </span>
+              ))}
+            </div>
           )}
         </div>
 

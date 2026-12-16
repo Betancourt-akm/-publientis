@@ -7,7 +7,10 @@ import {
 } from 'react-icons/fa';
 import './VacanteCard.css';
 
-const getTypePresentation = (type, compensation) => {
+const getTypePresentation = (type, compensation, isUrgentReplacement) => {
+  if (isUrgentReplacement) {
+    return { label: '⚡ Reemplazo Urgente 24h', color: '#D97706' };
+  }
   if (type === 'practica') {
     if (compensation?.type === 'remunerada') {
       return { label: 'Práctica Patrocinada', color: '#059669' };
@@ -79,7 +82,7 @@ const VacanteCard = ({ vacancy, onAction }) => {
   if (!vacancy) return null;
 
   const type = vacancy.type || 'empleo';
-  const typeConf = getTypePresentation(type, vacancy.compensation);
+  const typeConf = getTypePresentation(type, vacancy.compensation, vacancy.isUrgentReplacement);
   const modalityConf = MODALITY_CONFIG[vacancy.modality];
   const compensation = formatCompensation(vacancy.compensation, type);
   const duration = formatDuration(vacancy.duration);

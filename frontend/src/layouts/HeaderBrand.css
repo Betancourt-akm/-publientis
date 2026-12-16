@@ -1,0 +1,55 @@
+/* Identidad ancla y botón Modo Conserje WhatsApp en Header (CSS plano) */
+.header-brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.header-brand-subtitle {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #475569;
+  line-height: 1.2;
+  max-width: 175px;
+  border-left: 1px solid #e2e8f0;
+  padding-left: 10px;
+}
+
+.header-concierge-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #16a34a;
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 7px 12px;
+  border-radius: 999px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+  margin-right: 4px;
+}
+
+.header-concierge-btn:hover {
+  background: #15803d;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 1180px) {
+  .header-brand-subtitle {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .header-concierge-btn span {
+    display: none;
+  }
+  .header-concierge-btn {
+    padding: 8px;
+  }
+}

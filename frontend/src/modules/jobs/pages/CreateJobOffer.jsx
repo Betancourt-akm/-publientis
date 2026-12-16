@@ -19,6 +19,7 @@ const CreateJobOffer = () => {
     description: '',
     type: 'practica',
     modality: 'presencial',
+    isUrgentReplacement: false,
     locationCity: '',
     locationState: '',
     requirements: [''],
@@ -85,6 +86,7 @@ const CreateJobOffer = () => {
         description: form.description.trim(),
         type: form.type,
         modality: form.modality,
+        isUrgentReplacement: Boolean(form.isUrgentReplacement),
         location: {
           city: form.locationCity.trim(),
           state: form.locationState.trim(),
@@ -162,6 +164,17 @@ const CreateJobOffer = () => {
                 <option value="hibrido">Híbrido</option>
               </select>
             </div>
+          </div>
+
+          <div className="create-job__field">
+            <label style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer', fontWeight: 600 }}>
+              <input
+                type="checkbox"
+                checked={form.isUrgentReplacement}
+                onChange={(e) => setForm((prev) => ({ ...prev, isUrgentReplacement: e.target.checked }))}
+              />
+              Marcar como Reemplazo Urgente (24h) — ideal para cubrir incapacidades o vacantes inmediatas en colegios
+            </label>
           </div>
         </section>
 

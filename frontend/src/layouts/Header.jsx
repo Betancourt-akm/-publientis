@@ -3,7 +3,7 @@ import {
   FaRegUserCircle, FaBars, FaTimes, FaUserShield, FaSignInAlt,
   FaUser, FaSearch, FaGraduationCap, FaBriefcase, FaUsers,
   FaHandshake, FaUserGraduate, FaSignOutAlt, FaChevronDown,
-  FaEdit, FaCog, FaNewspaper, FaPlus, FaBuilding,
+  FaEdit, FaCog, FaNewspaper, FaPlus, FaBuilding, FaWhatsapp,
 } from 'react-icons/fa';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { Context } from '../context';
@@ -11,6 +11,13 @@ import { usePlatformConfig } from '../context/PlatformConfigContext';
 import Logo from '../components/logo/Logo';
 import NotificationCenter from '../components/notifications/NotificationCenter';
 import FriendRequestsBadge from '../components/friends/FriendRequestsBadge';
+import './HeaderBrand.css';
+
+const WHATSAPP_CONCIERGE_URL =
+  'https://wa.me/573053550028?text=' +
+  encodeURIComponent(
+    'Hola Publientis, busco un profe o practicante urgente. Área: ___ | Ciudad: ___ | Modalidad (reemplazo / práctica / vinculación): ___'
+  );
 
 const ACCENT = {
   blue:   { active: 'border-blue-600 text-blue-600',   icon: 'bg-blue-50 text-blue-600' },
@@ -117,10 +124,13 @@ const Header = () => {
 
         <div className="flex items-center h-16 px-3 sm:px-4 lg:px-6 gap-2">
 
-          {/* ── LEFT: Logo + Desktop Search ── */}
+          {/* ── LEFT: Logo + Subtítulo Ancla + Desktop Search ── */}
           <div className="flex items-center gap-3 shrink-0">
-            <Link to="/" aria-label="Ir al inicio" className="shrink-0 flex items-center">
+            <Link to="/" aria-label="Publientis — Red de Talento Docente y Prácticas Educativas" className="header-brand-link">
               <Logo />
+              <span className="header-brand-subtitle">
+                Red de Talento Docente y Prácticas Educativas
+              </span>
             </Link>
 
             {/* Desktop search — visible ≥ lg */}
@@ -167,6 +177,17 @@ const Header = () => {
 
           {/* ── RIGHT: Actions ── */}
           <div className="flex items-center gap-1 ml-auto shrink-0">
+            {/* Modo Conserje WhatsApp para rectores y colegios */}
+            <a
+              href={WHATSAPP_CONCIERGE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="header-concierge-btn"
+              title="¿Buscas profe o practicante urgente? Pídelo por WhatsApp"
+            >
+              <FaWhatsapp />
+              <span>Profe urgente</span>
+            </a>
 
             {/* Mobile: search toggle */}
             <button

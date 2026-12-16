@@ -912,3 +912,142 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Modo Conserje WhatsApp y bloque de 2 caminos para colegios (Bloque 2 - CSS plano) */
+.mp-hero__cta--whatsapp {
+  background: #16a34a;
+  color: #ffffff;
+  box-shadow: 0 8px 22px rgba(22, 163, 74, 0.32);
+}
+
+.mp-hero__cta--whatsapp:hover {
+  background: #15803d;
+}
+
+.mp-paths {
+  margin: 0 0 36px;
+}
+
+.mp-paths__header {
+  margin-bottom: 16px;
+}
+
+.mp-paths__header h2 {
+  margin: 0 0 4px;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.mp-paths__header p {
+  margin: 0;
+  font-size: 0.94rem;
+  color: #475569;
+}
+
+.mp-paths__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 18px;
+}
+
+.mp-paths__card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-top: 4px solid #1f3c88;
+  border-radius: 14px;
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+}
+
+.mp-paths__card--fast {
+  border-top-color: #16a34a;
+}
+
+.mp-paths__card--academic {
+  border-top-color: #1f3c88;
+}
+
+.mp-paths__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #eff6ff;
+  color: #1e40af;
+}
+
+.mp-paths__card--fast .mp-paths__tag {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.mp-paths__card h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.mp-paths__card p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: #475569;
+  line-height: 1.55;
+}
+
+.mp-paths__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.mp-paths__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 15px;
+  border-radius: 9px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.mp-paths__btn--whatsapp {
+  background: #16a34a;
+  color: #ffffff;
+}
+
+.mp-paths__btn--whatsapp:hover {
+  background: #15803d;
+}
+
+.mp-paths__btn--primary {
+  background: #1f3c88;
+  color: #ffffff;
+}
+
+.mp-paths__btn--primary:hover {
+  background: #162d68;
+}
+
+.mp-paths__btn--ghost {
+  background: #f8fafc;
+  color: #1e293b;
+  border: 1px solid #cbd5e1;
+}
+
+.mp-paths__btn--ghost:hover {
+  background: #e2e8f0;
+}

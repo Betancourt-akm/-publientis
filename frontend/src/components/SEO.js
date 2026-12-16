@@ -16,13 +16,13 @@ import { Helmet } from 'react-helmet-async';
  */
 
 const SITE_NAME = 'Publientis';
-const DEFAULT_TITLE = 'Publientis | Vinculación Profesional Universitaria';
+const DEFAULT_TITLE = 'Publientis — Red de Talento Docente y Prácticas Educativas';
 const DEFAULT_DESCRIPTION =
-  'Plataforma de vinculación profesional que conecta practicantes y egresados de la Facultad de Educación de la Universidad de Antioquia con el sector educativo y empresarial.';
+  'Conecta practicantes y licenciados verificados con colegios, institutos y entidades para prácticas académicas, reemplazos urgentes y vinculación directa.';
 const DEFAULT_KEYWORDS =
-  'prácticas pedagógicas UdeA, vinculación laboral egresados educación, bolsa de empleo docentes Antioquia, red social académica, portafolio profesional universitario';
+  'talento docente Colombia, prácticas educativas, practicantes licenciados, reemplazos docentes urgentes, bolsa de empleo colegios, vinculación laboral docente, Publientis';
 const DEFAULT_IMAGE = 'https://publientis.online/logo512.png';
-const BASE_URL = 'https://publientis.online';
+const BASE_URL = 'https://publientis.online/';
 
 const SEO = ({
   title,

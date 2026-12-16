@@ -131,7 +131,22 @@ const AcademicProfilePage = () => {
   const roleInfo = ROLE_LABEL[role] || ROLE_LABEL.STUDENT;
   const RoleIcon = roleInfo.icon;
   const avatar   = profile?.photo || pUser.profilePic;
-  const isVerified = pUser?.profileStatus === 'verified';
+  const cl = pUser?.verificationChecklist || {};
+  const hasFullChecklist = Boolean(
+    cl.academicSupportVerified && cl.backgroundCheckVerified && cl.childProtectionCheckVerified
+  );
+  const isVerified = pUser?.profileStatus === 'verified' || hasFullChecklist;
+  const verifiedCriteria = [
+    cl.academicSupportVerified && 'Soporte académico verificado',
+    cl.backgroundCheckVerified && 'Antecedentes verificados',
+    cl.childProtectionCheckVerified && 'Certificado Ley 1918 de 2018'
+  ].filter(Boolean);
+  const recurrentAvail = pUser?.availability || {};
+  const recurrentAvailLabels = [
+    recurrentAvail.availableForSubstitutions && 'Reemplazos urgentes (24h)',
+    recurrentAvail.availableForTutoring && 'Tutorías / clases particulares',
+    recurrentAvail.availableForHourly && 'Horas cátedra / media jornada'
+  ].filter(Boolean);
   const emphasis   = pUser.pedagogicalEmphasis || [];
   const skills     = profile?.skills || [];
   const languages  = profile?.languages || [];
@@ -242,6 +257,32 @@ const AcademicProfilePage = () => {
 
             {/* Info principal */}
             <div className="flex-1 min-w-0">
+              {isVerified && (
+                <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '6px', marginBottom: '8px' }}>
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', background: '#dcfce7', color: '#166534', padding: '3px 10px', borderRadius: '999px', fontSize: '0.78rem', fontWeight: 700 }}>
+                    <FaCheckCircle /> Sello de Perfil Verificado
+                  </span>
+                  {verifiedCriteria.map((label) => (
+                    <span key={label} style={{ background: '#f0fdf4', color: '#15803d', border: '1px solid #bbf7d0', padding: '2px 8px', borderRadius: '6px', fontSize: '0.72rem', fontWeight: 600 }}>
+                      ✓ {label}
+                    </span>
+                  ))}
+                </div>
+              )}
+              {recurrentAvailLabels.length > 0 && (
+                <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '6px', marginBottom: '8px' }}>
+                  {recurrentAvailLabels.map((item) => (
+                    <span key={item} style={{ background: '#fef3c7', color: '#92400e', padding: '2px 9px', borderRadius: '999px', fontSize: '0.74rem', fontWeight: 700 }}>
+                      ⚡ {item}
+                    </span>
+                  ))}
+                  {recurrentAvail.scheduleNotes && (
+                    <span style={{ fontSize: '0.76rem', color: '#475569' }}>
+                      · {recurrentAvail.scheduleNotes}
+                    </span>
+                  )}
+                </div>
+              )}
               <div className="flex flex-wrap items-start gap-2 mb-1">
                 <h1 className="text-2xl font-bold text-gray-900">{pUser.name || 'Usuario'}</h1>
                 {isVerified && (

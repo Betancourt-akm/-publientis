@@ -15,7 +15,8 @@ import {
   FaCheckCircle,
   FaCalendarAlt,
   FaBell,
-  FaTrash
+  FaTrash,
+  FaBolt
 } from 'react-icons/fa';
 import axiosInstance from '../../../utils/axiosInstance';
 import jobService from '../services/jobService';
@@ -118,6 +119,7 @@ const JobBoard = () => {
   const [search, setSearch] = useState(searchParams.get('search') || searchParams.get('q') || '');
   const [type, setType] = useState(searchParams.get('type') || '');
   const [sponsorship, setSponsorship] = useState(searchParams.get('sponsorship') || '');
+  const [urgent, setUrgent] = useState(searchParams.get('urgent') === 'true');
   const [faculty, setFaculty] = useState(searchParams.get('faculty') || '');
   const [modality, setModality] = useState(searchParams.get('modality') || '');
   const [location, setLocation] = useState(searchParams.get('location') || '');
@@ -130,6 +132,7 @@ const JobBoard = () => {
       if (next.search) params.set('search', next.search);
       if (next.type) params.set('type', next.type);
       if (next.sponsorship) params.set('sponsorship', next.sponsorship);
+      if (next.urgent) params.set('urgent', 'true');
       if (next.faculty) params.set('faculty', next.faculty);
       if (next.modality) params.set('modality', next.modality);
       if (next.location) params.set('location', next.location);
@@ -149,6 +152,7 @@ const JobBoard = () => {
         if (search.trim()) params.search = search.trim();
         if (type) params.type = type;
         if (sponsorship) params.sponsorship = sponsorship;
+        if (urgent) params.urgent = 'true';
         if (faculty) params.faculty = faculty;
         if (modality) params.modality = modality;
         if (location.trim()) params.location = location.trim();
@@ -172,7 +176,7 @@ const JobBoard = () => {
         setLoading(false);
       }
     },
-    [search, type, sponsorship, faculty, modality, location, publishedWithin, programId]
+    [search, type, sponsorship, urgent, faculty, modality, location, publishedWithin, programId]
   );
 
   useEffect(() => {
@@ -257,6 +261,7 @@ const JobBoard = () => {
       search,
       type: preset.type ?? '',
       sponsorship: preset.sponsorship ?? '',
+      urgent: preset.urgent !== undefined ? preset.urgent : false,
       faculty,
       modality: preset.modality !== undefined ? preset.modality : modality,
       location,
@@ -265,6 +270,7 @@ const JobBoard = () => {
     };
     setType(next.type);
     setSponsorship(next.sponsorship);
+    setUrgent(next.urgent);
     setModality(next.modality);
     syncUrlParams(next);
   };
@@ -273,6 +279,7 @@ const JobBoard = () => {
     setSearch('');
     setType('');
     setSponsorship('');
+    setUrgent(false);
     setFaculty('');
     setModality('');
     setLocation('');
@@ -307,7 +314,7 @@ const JobBoard = () => {
     return `${days} días restantes`;
   };
 
-  const activeFilterCount = [type, sponsorship, faculty, modality, location.trim(), publishedWithin, programId].filter(Boolean).length;
+  const activeFilterCount = [type, sponsorship, urgent, faculty, modality, location.trim(), publishedWithin, programId].filter(Boolean).length;
 
   return (
     <div className="job-board">
@@ -357,40 +364,47 @@ const JobBoard = () => {
         </button>
       </form>
 
-      {/* Chips rápidos de tipo y patrocinio */}
+      {/* Chips rápidos de tipo, patrocinio y reemplazos urgentes */}
       <div className="job-board__quick-chips" role="group" aria-label="Filtros rápidos">
         <button
           type="button"
-          className={`job-board__chip ${!type && !sponsorship && !modality ? 'job-board__chip--active' : ''}`}
-          onClick={() => applyQuickFilter({ type: '', sponsorship: '', modality: '' })}
+          className={`job-board__chip ${!type && !sponsorship && !modality && !urgent ? 'job-board__chip--active' : ''}`}
+          onClick={() => applyQuickFilter({ type: '', sponsorship: '', modality: '', urgent: false })}
         >
           Todas
         </button>
         <button
           type="button"
+          className={`job-board__chip job-board__chip--urgent ${urgent ? 'job-board__chip--active' : ''}`}
+          onClick={() => applyQuickFilter({ type: '', sponsorship: '', urgent: !urgent })}
+        >
+          <FaBolt /> Reemplazos Urgentes (24h)
+        </button>
+        <button
+          type="button"
           className={`job-board__chip ${type === 'practica' && sponsorship === 'patrocinada' ? 'job-board__chip--active' : ''}`}
-          onClick={() => applyQuickFilter({ type: 'practica', sponsorship: 'patrocinada' })}
+          onClick={() => applyQuickFilter({ type: 'practica', sponsorship: 'patrocinada', urgent: false })}
         >
           Práctica Patrocinada
         </button>
         <button
           type="button"
           className={`job-board__chip ${type === 'practica' && sponsorship === 'sin_patrocinio' ? 'job-board__chip--active' : ''}`}
-          onClick={() => applyQuickFilter({ type: 'practica', sponsorship: 'sin_patrocinio' })}
+          onClick={() => applyQuickFilter({ type: 'practica', sponsorship: 'sin_patrocinio', urgent: false })}
         >
           Práctica sin patrocinio
         </button>
         <button
           type="button"
           className={`job-board__chip ${type === 'empleo' ? 'job-board__chip--active' : ''}`}
-          onClick={() => applyQuickFilter({ type: 'empleo', sponsorship: '' })}
+          onClick={() => applyQuickFilter({ type: 'empleo', sponsorship: '', urgent: false })}
         >
           Empleo Directo
         </button>
         <button
           type="button"
           className={`job-board__chip ${modality === 'remoto' ? 'job-board__chip--active' : ''}`}
-          onClick={() => applyQuickFilter({ type, sponsorship, modality: modality === 'remoto' ? '' : 'remoto' })}
+          onClick={() => applyQuickFilter({ type, sponsorship, urgent, modality: modality === 'remoto' ? '' : 'remoto' })}
         >
           Remoto
         </button>
@@ -571,6 +585,11 @@ const JobBoard = () => {
                   <span className={`job-card__type job-card__type--${badge.modifier}`}>
                     {getTypeIcon(job.type)} {badge.label}
                   </span>
+                  {job.isUrgentReplacement && (
+                    <span className="job-card__urgent-badge">
+                      <FaBolt /> Reemplazo 24h
+                    </span>
+                  )}
                   <span className="job-card__modality">
                     {getModalityIcon(job.modality)} {MODALITY_LABELS[job.modality] || job.modality}
                   </span>

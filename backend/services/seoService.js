@@ -4,36 +4,44 @@
  */
 
 const Product = require('../models/productModel');
+const JobOffer = require('../models/jobOfferModel');
+const User = require('../models/userModel');
 
 /**
- * GENERAR SITEMAP XML
+ * GENERAR SITEMAP XML (Publientis: Prácticas educativas, empleos y organizaciones)
  */
 const generateSitemap = async () => {
   try {
-    const baseUrl = process.env.FRONTEND_URL || 'https://freshface.com';
+    const baseUrl = (process.env.FRONTEND_URL || 'https://publientis.online').replace(/\/+$/, '');
     const currentDate = new Date().toISOString();
 
-    // Obtener todos los productos activos
-    const products = await Product.find({ stock: { $gt: 0 } })
-      .select('_id name updatedAt')
-      .lean();
+    const [activeJobs, organizations] = await Promise.all([
+      JobOffer.find({ status: 'activa' })
+        .select('_id updatedAt')
+        .sort('-createdAt')
+        .limit(200)
+        .lean()
+        .catch(() => []),
+      User.find({ role: 'ORGANIZATION' })
+        .select('_id updatedAt')
+        .limit(100)
+        .lean()
+        .catch(() => [])
+    ]);
 
-    // Páginas estáticas
+    // Páginas estáticas prioritarias de Publientis
     const staticPages = [
-      { url: '', changefreq: 'daily', priority: '1.0' },
-      { url: '/productos', changefreq: 'daily', priority: '0.9' },
-      { url: '/ofertas', changefreq: 'daily', priority: '0.8' },
-      { url: '/nosotros', changefreq: 'monthly', priority: '0.5' },
-      { url: '/contacto', changefreq: 'monthly', priority: '0.5' },
-      { url: '/terminos', changefreq: 'yearly', priority: '0.3' },
-      { url: '/privacidad', changefreq: 'yearly', priority: '0.3' }
+      { url: '/', changefreq: 'daily', priority: '1.0' },
+      { url: '/jobs', changefreq: 'daily', priority: '0.95' },
+      { url: '/jobs?type=practica&sponsorship=patrocinada', changefreq: 'daily', priority: '0.9' },
+      { url: '/jobs?urgent=true', changefreq: 'daily', priority: '0.9' },
+      { url: '/about', changefreq: 'monthly', priority: '0.6' },
+      { url: '/contacto', changefreq: 'monthly', priority: '0.6' }
     ];
 
-    // Construir XML
     let xml = '<?xml version="1.0" encoding="UTF-8"?>\n';
     xml += '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n';
 
-    // Agregar páginas estáticas
     staticPages.forEach(page => {
       xml += '  <url>\n';
       xml += `    <loc>${baseUrl}${page.url}</loc>\n`;
@@ -43,29 +51,23 @@ const generateSitemap = async () => {
       xml += '  </url>\n';
     });
 
-    // Agregar productos
-    products.forEach(product => {
-      const productUrl = `${baseUrl}/producto/${product._id}`;
-      const lastmod = product.updatedAt ? product.updatedAt.toISOString() : currentDate;
-      
+    activeJobs.forEach(job => {
+      const lastmod = job.updatedAt ? new Date(job.updatedAt).toISOString() : currentDate;
       xml += '  <url>\n';
-      xml += `    <loc>${productUrl}</loc>\n`;
+      xml += `    <loc>${baseUrl}/jobs/${job._id}</loc>\n`;
       xml += `    <lastmod>${lastmod}</lastmod>\n`;
-      xml += '    <changefreq>weekly</changefreq>\n';
-      xml += '    <priority>0.8</priority>\n';
+      xml += '    <changefreq>daily</changefreq>\n';
+      xml += '    <priority>0.85</priority>\n';
       xml += '  </url>\n';
     });
 
-    // Agregar categorías únicas
-    const categories = await Product.distinct('category');
-    categories.forEach(category => {
-      const categoryUrl = `${baseUrl}/productos?category=${encodeURIComponent(category)}`;
-      
+    organizations.forEach(org => {
+      const lastmod = org.updatedAt ? new Date(org.updatedAt).toISOString() : currentDate;
       xml += '  <url>\n';
-      xml += `    <loc>${categoryUrl}</loc>\n`;
-      xml += `    <lastmod>${currentDate}</lastmod>\n`;
-      xml += '    <changefreq>daily</changefreq>\n';
-      xml += '    <priority>0.7</priority>\n';
+      xml += `    <loc>${baseUrl}/empresa/${org._id}</loc>\n`;
+      xml += `    <lastmod>${lastmod}</lastmod>\n`;
+      xml += '    <changefreq>weekly</changefreq>\n';
+      xml += '    <priority>0.75</priority>\n';
       xml += '  </url>\n';
     });
 
@@ -82,9 +84,9 @@ const generateSitemap = async () => {
  * GENERAR ROBOTS.TXT
  */
 const generateRobotsTxt = () => {
-  const baseUrl = process.env.FRONTEND_URL || 'https://freshface.com';
+  const baseUrl = (process.env.FRONTEND_URL || 'https://publientis.online').replace(/\/+$/, '');
   
-  let robotsTxt = `# FreshFace E-commerce - Robots.txt
+  let robotsTxt = `# Publientis — Red de Talento Docente y Prácticas Educativas
 # Generated: ${new Date().toISOString()}
 
 # Allow all crawlers

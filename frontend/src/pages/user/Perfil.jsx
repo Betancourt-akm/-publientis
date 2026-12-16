@@ -6,6 +6,7 @@ import SummaryApi from "../../common";
 import { toast } from "react-toastify";
 import CVGenerator from "../../components/cv/CVGenerator";
 import ProfileProcessesProgress from "../../components/profile/ProfileProcessesProgress";
+import TeacherAvailabilityCard from "../../components/profile/TeacherAvailabilityCard";
 
 /**
  * Página de perfil completa para mostrar todos los datos del usuario.
@@ -285,6 +286,7 @@ const Perfil = () => {
         </div>
 
         <ProfileProcessesProgress user={user} />
+        <TeacherAvailabilityCard user={user} onUpdated={fetchUserDetails} />
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Tarjeta Principal */}

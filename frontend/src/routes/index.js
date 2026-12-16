@@ -51,6 +51,7 @@ const AdminPanel = lazy(() => import('../pages/admin/AdminPanel.jsx'));
 const AllUsers = lazy(() => import('../pages/admin/AllUsers.jsx'));
 const AdminManualData = lazy(() => import('../pages/admin/AdminManualData'));
 const PlatformModulesAdmin = lazy(() => import('../pages/admin/PlatformModulesAdmin.jsx'));
+const VerificationChecklistAdmin = lazy(() => import('../pages/admin/VerificationChecklistAdmin.jsx'));
 const MyPortfolio = lazy(() => import('../pages/profile/MyPortfolio'));
 const UpgradeToPro = lazy(() => import('../pages/subscriptions/UpgradeToPro'));
 const Notifications = lazy(() => import('../pages/notifications/Notifications'));
@@ -212,6 +213,7 @@ const router = createBrowserRouter([
                 children: [
                     { index: true, element: <PlatformModulesAdmin /> },
                     { path: "modulos", element: <PlatformModulesAdmin /> },
+                    { path: "verificacion", element: <VerificationChecklistAdmin /> },
                     { path: "productos", element: <ModuleRouteGuard flag="marketplaceEnabled"><ProductosAdmin /></ModuleRouteGuard> },
                     { path: "vendedores", element: <ModuleRouteGuard flag="marketplaceEnabled"><VendedoresAdmin /></ModuleRouteGuard> },
                     { path: "ordenes", element: <ModuleRouteGuard flag="marketplaceEnabled"><OrdenesAdmin /></ModuleRouteGuard> },

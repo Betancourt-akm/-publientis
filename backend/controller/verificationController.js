@@ -337,3 +337,145 @@ function calculateProfileCompleteness(user) {
 
   return Math.min(100, score);
 }
+
+/**
+ * GET /api/verification/candidates
+ * Listar candidatos (estudiantes/docentes) con su checklist legal/documental (Admin/Facultad)
+ */
+exports.getVerificationCandidates = async (req, res) => {
+  try {
+    if (!['ADMIN', 'OWNER', 'FACULTY', 'DOCENTE'].includes(req.user.role)) {
+      return res.status(403).json({
+        success: false,
+        message: 'No tienes permisos para auditar verificaciones'
+      });
+    }
+
+    const { q = '', status = '', page = 1, limit = 25 } = req.query;
+    const query = { role: { $in: ['STUDENT', 'USER', 'DOCENTE'] } };
+
+    if (status) {
+      query.profileStatus = status;
+    }
+
+    if (q && q.trim()) {
+      const regex = new RegExp(q.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i');
+      query.$or = [{ name: regex }, { email: regex }, { program: regex }];
+    }
+
+    const skip = (Math.max(1, parseInt(page, 10) || 1) - 1) * (parseInt(limit, 10) || 25);
+    const [candidates, total] = await Promise.all([
+      User.find(query)
+        .select('name email profilePic role program faculty profileStatus profileCompleteness verificationChecklist availability createdAt')
+        .sort({ createdAt: -1 })
+        .skip(skip)
+        .limit(parseInt(limit, 10) || 25)
+        .lean(),
+      User.countDocuments(query)
+    ]);
+
+    return res.status(200).json({
+      success: true,
+      data: candidates,
+      total
+    });
+  } catch (error) {
+    console.error('Error en getVerificationCandidates:', error);
+    return res.status(500).json({
+      success: false,
+      message: 'No se pudieron cargar los candidatos para verificación'
+    });
+  }
+};
+
+/**
+ * PUT /api/verification/checklist/:userId
+ * Actualizar checklist documental y legal (Colombia - Ley 1918 de 2018)
+ */
+exports.updateVerificationChecklist = async (req, res) => {
+  try {
+    if (!['ADMIN', 'OWNER', 'FACULTY', 'DOCENTE'].includes(req.user.role)) {
+      return res.status(403).json({
+        success: false,
+        message: 'Solo administradores o coordinadores pueden actualizar la verificación'
+      });
+    }
+
+    const { userId } = req.params;
+    const {
+      academicSupportVerified,
+      backgroundCheckVerified,
+      childProtectionCheckVerified,
+      notes = ''
+    } = req.body || {};
+
+    const targetUser = await User.findById(userId);
+    if (!targetUser) {
+      return res.status(404).json({
+        success: false,
+        message: 'Usuario no encontrado'
+      });
+    }
+
+    const current = targetUser.verificationChecklist || {};
+    const nextChecklist = {
+      academicSupportVerified:
+        typeof academicSupportVerified === 'boolean'
+          ? academicSupportVerified
+          : Boolean(current.academicSupportVerified),
+      backgroundCheckVerified:
+        typeof backgroundCheckVerified === 'boolean'
+          ? backgroundCheckVerified
+          : Boolean(current.backgroundCheckVerified),
+      childProtectionCheckVerified:
+        typeof childProtectionCheckVerified === 'boolean'
+          ? childProtectionCheckVerified
+          : Boolean(current.childProtectionCheckVerified),
+      verifiedAt: current.verifiedAt || null,
+      verifiedBy: req.user._id
+    };
+
+    const allThreeVerified =
+      nextChecklist.academicSupportVerified &&
+      nextChecklist.backgroundCheckVerified &&
+      nextChecklist.childProtectionCheckVerified;
+
+    if (allThreeVerified) {
+      nextChecklist.verifiedAt = new Date();
+      targetUser.profileStatus = 'verified';
+      targetUser.visibilityLevel = 'public';
+      targetUser.verifiedBy = {
+        facultyCoordinator: req.user._id,
+        verificationDate: new Date(),
+        verificationNotes: notes || 'Checklist documental y legal completo (incluye Ley 1918 de 2018)'
+      };
+      targetUser.verificationHistory.push({
+        action: 'approved',
+        coordinator: req.user._id,
+        date: new Date(),
+        notes: notes || 'Perfil verificado mediante checklist documental y legal'
+      });
+    }
+
+    targetUser.verificationChecklist = nextChecklist;
+    await targetUser.save();
+
+    return res.status(200).json({
+      success: true,
+      message: allThreeVerified
+        ? 'Checklist completo: Sello de Perfil Verificado activado.'
+        : 'Checklist documental actualizado correctamente.',
+      data: {
+        _id: targetUser._id,
+        profileStatus: targetUser.profileStatus,
+        verificationChecklist: targetUser.verificationChecklist
+      }
+    });
+  } catch (error) {
+    console.error('Error en updateVerificationChecklist:', error);
+    return res.status(500).json({
+      success: false,
+      message: error.message || 'No se pudo actualizar el checklist de verificación'
+    });
+  }
+};

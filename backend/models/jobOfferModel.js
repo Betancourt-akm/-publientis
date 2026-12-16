@@ -161,6 +161,12 @@ const jobOfferSchema = new mongoose.Schema({
     type: String,
     default: ''
   },
+  // Etiqueta de Reemplazo Urgente (24h) para colegios e instituciones
+  isUrgentReplacement: {
+    type: Boolean,
+    default: false,
+    index: true
+  },
   // Preguntas filtro opcionales definidas por la organización
   screeningQuestions: [{
     question: {

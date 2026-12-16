@@ -6,7 +6,9 @@ const {
   getPendingVerifications,
   approveVerification,
   rejectVerification,
-  getVerificationStats
+  getVerificationStats,
+  getVerificationCandidates,
+  updateVerificationChecklist
 } = require('../controller/verificationController');
 
 // Todas las rutas requieren autenticación
@@ -26,5 +28,11 @@ router.put('/reject/:userId', rejectVerification);
 
 // GET /api/verification/stats - Estadísticas (Dashboard)
 router.get('/stats', getVerificationStats);
+
+// GET /api/verification/candidates - Listado para auditoría documental/legal
+router.get('/candidates', getVerificationCandidates);
+
+// PUT /api/verification/checklist/:userId - Marcar checklist documental y Ley 1918
+router.put('/checklist/:userId', updateVerificationChecklist);
 
 module.exports = router;

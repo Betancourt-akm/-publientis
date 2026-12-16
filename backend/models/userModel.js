@@ -129,6 +129,22 @@ const userSchema = new mongoose.Schema({
     notes: String
   }],
   
+  // Disponibilidad docente recurrente (reemplazos, tutorías, horas cátedra)
+  availability: {
+    availableForSubstitutions: { type: Boolean, default: false },
+    availableForTutoring: { type: Boolean, default: false },
+    availableForHourly: { type: Boolean, default: false },
+    scheduleNotes: { type: String, trim: true, maxlength: 240, default: '' }
+  },
+  // Checklist documental y legal de Perfil Verificado (Colombia - Ley 1918 de 2018)
+  verificationChecklist: {
+    academicSupportVerified: { type: Boolean, default: false },
+    backgroundCheckVerified: { type: Boolean, default: false },
+    childProtectionCheckVerified: { type: Boolean, default: false },
+    verifiedAt: { type: Date, default: null },
+    verifiedBy: { type: mongoose.Schema.Types.ObjectId, ref: 'user', default: null }
+  },
+
   // Verificación Facial Biométrica (Microservicio Face Recognition Engine)
   faceVerification: {
     verified: { type: Boolean, default: false },

@@ -248,3 +248,58 @@ exports.calculatePedagogicalMatch = async (req, res) => {
     });
   }
 };
+
+// Actualizar disponibilidad docente recurrente (reemplazos, tutorías, horas cátedra)
+exports.updateAvailability = async (req, res) => {
+  try {
+    const userId = req.user._id;
+    const {
+      availableForSubstitutions,
+      availableForTutoring,
+      availableForHourly,
+      scheduleNotes
+    } = req.body || {};
+
+    const user = await User.findById(userId);
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        message: 'Usuario no encontrado'
+      });
+    }
+
+    const current = user.availability || {};
+    user.availability = {
+      availableForSubstitutions:
+        typeof availableForSubstitutions === 'boolean'
+          ? availableForSubstitutions
+          : Boolean(current.availableForSubstitutions),
+      availableForTutoring:
+        typeof availableForTutoring === 'boolean'
+          ? availableForTutoring
+          : Boolean(current.availableForTutoring),
+      availableForHourly:
+        typeof availableForHourly === 'boolean'
+          ? availableForHourly
+          : Boolean(current.availableForHourly),
+      scheduleNotes:
+        typeof scheduleNotes === 'string'
+          ? scheduleNotes.trim().slice(0, 240)
+          : current.scheduleNotes || ''
+    };
+
+    await user.save();
+
+    return res.status(200).json({
+      success: true,
+      message: 'Disponibilidad docente actualizada correctamente',
+      data: user.availability
+    });
+  } catch (error) {
+    console.error('Error en updateAvailability:', error);
+    return res.status(500).json({
+      success: false,
+      message: error.message || 'No se pudo actualizar tu disponibilidad'
+    });
+  }
+};

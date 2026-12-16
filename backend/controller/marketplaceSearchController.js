@@ -16,6 +16,7 @@ const searchTalent = async (req, res) => {
       programId,
       emphasis,
       location,
+      availability,
       page = 1,
       limit = 20
     } = req.query;
@@ -36,6 +37,14 @@ const searchTalent = async (req, res) => {
       if (emphasisArr.length > 0) filter.pedagogicalEmphasis = { $in: emphasisArr };
     }
 
+    if (availability === 'substitutions') {
+      filter['availability.availableForSubstitutions'] = true;
+    } else if (availability === 'tutoring') {
+      filter['availability.availableForTutoring'] = true;
+    } else if (availability === 'hourly') {
+      filter['availability.availableForHourly'] = true;
+    }
+
     const skip = (parseInt(page) - 1) * parseInt(limit);
 
     let users = [];
@@ -43,7 +52,7 @@ const searchTalent = async (req, res) => {
     try {
       [users, total] = await Promise.all([
         User.find(filter)
-          .select('name email profilePic pedagogicalEmphasis academicProgramRef facultyRef socialScore profileStatus profileCompleteness portfolio address createdAt')
+          .select('name email profilePic pedagogicalEmphasis academicProgramRef facultyRef socialScore profileStatus profileCompleteness portfolio address availability verificationChecklist createdAt')
           .sort({ socialScore: -1, createdAt: -1 })
           .skip(skip)
           .limit(parseInt(limit))

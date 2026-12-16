@@ -10,6 +10,12 @@ router.put(
   userProfileController.updatePedagogicalProfile
 );
 
+router.put(
+  '/availability',
+  protect,
+  userProfileController.updateAvailability
+);
+
 router.post(
   '/pedagogical/tags',
   protect,
