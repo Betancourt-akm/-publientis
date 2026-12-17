@@ -18,9 +18,9 @@ import { Helmet } from 'react-helmet-async';
 const SITE_NAME = 'Publientis';
 const DEFAULT_TITLE = 'Publientis — Red de Talento Docente y Prácticas Educativas';
 const DEFAULT_DESCRIPTION =
-  'Conecta practicantes y licenciados verificados con colegios, institutos y entidades para prácticas académicas, reemplazos urgentes y vinculación directa.';
+  'Conecta practicantes y licenciados verificados con colegios, institutos y entidades para prácticas académicas, cobertura docente inmediata y vinculación directa.';
 const DEFAULT_KEYWORDS =
-  'talento docente Colombia, prácticas educativas, practicantes licenciados, reemplazos docentes urgentes, bolsa de empleo colegios, vinculación laboral docente, Publientis';
+  'talento docente Colombia, prácticas educativas, practicantes licenciados, cobertura docente inmediata, suplencias académicas, bolsa de empleo colegios, vinculación laboral docente, Publientis';
 const DEFAULT_IMAGE = 'https://publientis.online/logo512.png';
 const BASE_URL = 'https://publientis.online/';
 

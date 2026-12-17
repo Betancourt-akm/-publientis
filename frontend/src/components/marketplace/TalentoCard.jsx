@@ -6,6 +6,7 @@ import {
   FaBookmark, FaCheckCircle, FaSuitcase, FaTimes, FaBolt, FaShieldAlt
 } from 'react-icons/fa';
 import axiosInstance from '../../utils/axiosInstance';
+import { CAREER_STAGE_SHORT, EDU_UNIVERSITY_SHORT } from '../../common/eduTaxonomy';
 import './TalentoCard.css';
 
 const TalentoCard = ({ talent, onAction, jobOfferId }) => {
@@ -82,7 +83,7 @@ const TalentoCard = ({ talent, onAction, jobOfferId }) => {
   const isVerified = talent.profileStatus === 'verified' || hasFullChecklist;
   const avail = talent.availability || {};
   const availBadges = [
-    avail.availableForSubstitutions && 'Reemplazos 24h',
+    avail.availableForSubstitutions && 'Suplencias 24h',
     avail.availableForTutoring && 'Tutorías',
     avail.availableForHourly && 'Horas cátedra'
   ].filter(Boolean);
@@ -91,6 +92,9 @@ const TalentoCard = ({ talent, onAction, jobOfferId }) => {
     cl.backgroundCheckVerified && 'Antecedentes',
     cl.childProtectionCheckVerified && 'Ley 1918'
   ].filter(Boolean);
+  const stageLabel = CAREER_STAGE_SHORT[talent.careerStage] || '';
+  const uniBadge = EDU_UNIVERSITY_SHORT[talent.originUniversity] || '';
+  const practiceHours = Number(talent.practiceHours || 0);
 
   return (
     <div
@@ -132,6 +136,15 @@ const TalentoCard = ({ talent, onAction, jobOfferId }) => {
               {verifiedItems.map((item) => (
                 <span key={item} className="tc-verified-pill">{item}</span>
               ))}
+            </div>
+          )}
+          {(uniBadge || stageLabel || practiceHours > 0) && (
+            <div className="tc-stage-row">
+              {uniBadge && <span className="tc-stage-pill">{uniBadge}</span>}
+              {stageLabel && <span className="tc-stage-pill">{stageLabel}</span>}
+              {practiceHours > 0 && (
+                <span className="tc-hours-pill">{practiceHours}h en aula</span>
+              )}
             </div>
           )}
           {availBadges.length > 0 && (

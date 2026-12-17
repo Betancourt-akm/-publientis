@@ -145,3 +145,43 @@
   color: #991b1b;
   border: 1px solid #fecaca;
 }
+
+.tac-stage-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+  margin-bottom: 12px;
+  padding: 12px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+}
+
+.tac-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.tac-field label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.83rem;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.tac-select {
+  padding: 9px 11px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #ffffff;
+  font-size: 0.88rem;
+  color: #0f172a;
+}
+
+.tac-field-hint {
+  font-size: 0.74rem;
+  color: #64748b;
+}

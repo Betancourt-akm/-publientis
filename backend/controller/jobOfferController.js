@@ -21,6 +21,7 @@ const createJobOffer = async (req, res) => {
     const jobData = {
       ...req.body,
       organization: user._id,
+      organizationType: req.body.organizationType || user.organizationType || '',
       status: 'pendiente_aprobacion',
       approvalStatus: 'pending'
     };
@@ -54,6 +55,10 @@ const getActiveJobOffers = async (req, res) => {
       type,
       sponsorship,
       urgent,
+      stage,
+      entityType,
+      institution,
+      university,
       faculty,
       modality,
       location,
@@ -81,6 +86,32 @@ const getActiveJobOffers = async (req, res) => {
 
     if (urgent === 'true' || urgent === true) {
       andConditions.push({ isUrgentReplacement: true });
+    }
+
+    if (stage && ['practicante_curso', 'tesista', 'egresado_joven'].includes(stage)) {
+      andConditions.push({ targetStage: { $in: [stage, 'cualquiera'] } });
+    }
+
+    if (entityType) {
+      andConditions.push({ organizationType: entityType });
+    }
+
+    const instFilter = (institution || university || '').trim();
+    if (instFilter) {
+      const instKeywords = {
+        udea: /udea|universidad de antioquia/i,
+        upb: /upb|pontificia bolivariana/i,
+        usb_medellin: /usb|san buenaventura/i,
+        unal_medellin: /unal|universidad nacional/i
+      };
+      const regex = instKeywords[instFilter] || new RegExp(escapeRegex(instFilter), 'i');
+      andConditions.push({
+        $or: [
+          { originUniversity: instFilter },
+          { linkedInstitution: regex },
+          { description: regex }
+        ]
+      });
     }
 
     // Filtro retrocompatible de patrocinio (mapeado a compensation.type)
@@ -147,7 +178,7 @@ const getActiveJobOffers = async (req, res) => {
 
     const [jobOffers, total] = await Promise.all([
       JobOffer.find(filter)
-        .populate('organization', 'name email profilePic profileStatus')
+        .populate('organization', 'name email profilePic profileStatus organizationType')
         .populate('targetPrograms', 'name')
         .populate('university', 'name')
         .sort(sort)

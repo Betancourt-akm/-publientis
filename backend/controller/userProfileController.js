@@ -257,7 +257,10 @@ exports.updateAvailability = async (req, res) => {
       availableForSubstitutions,
       availableForTutoring,
       availableForHourly,
-      scheduleNotes
+      scheduleNotes,
+      careerStage,
+      practiceHours,
+      originUniversity
     } = req.body || {};
 
     const user = await User.findById(userId);
@@ -288,12 +291,33 @@ exports.updateAvailability = async (req, res) => {
           : current.scheduleNotes || ''
     };
 
+    if (
+      typeof careerStage === 'string' &&
+      ['', 'practicante_curso', 'tesista', 'egresado_joven'].includes(careerStage)
+    ) {
+      user.careerStage = careerStage;
+    }
+
+    if (practiceHours !== undefined && practiceHours !== null && practiceHours !== '') {
+      const parsedHours = Math.max(0, Math.min(5000, Number(practiceHours) || 0));
+      user.practiceHours = parsedHours;
+    }
+
+    if (typeof originUniversity === 'string') {
+      user.originUniversity = originUniversity.trim().slice(0, 80);
+    }
+
     await user.save();
 
     return res.status(200).json({
       success: true,
-      message: 'Disponibilidad docente actualizada correctamente',
-      data: user.availability
+      message: 'Perfil de disponibilidad y práctica actualizado correctamente',
+      data: {
+        availability: user.availability,
+        careerStage: user.careerStage,
+        practiceHours: user.practiceHours,
+        originUniversity: user.originUniversity
+      }
     });
   } catch (error) {
     console.error('Error en updateAvailability:', error);

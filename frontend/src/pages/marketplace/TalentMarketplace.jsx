@@ -10,6 +10,11 @@ import {
 } from 'react-icons/fa';
 import axiosInstance from '../../utils/axiosInstance';
 import SEO from '../../components/SEO';
+import {
+  CAREER_STAGE_OPTIONS,
+  ENTITY_TYPE_OPTIONS,
+  EDU_UNIVERSITY_OPTIONS
+} from '../../common/eduTaxonomy';
 import TalentoCard from '../../components/marketplace/TalentoCard';
 import VacanteCard from '../../components/marketplace/VacanteCard';
 import './TalentMarketplace.css';
@@ -17,7 +22,7 @@ import './TalentMarketplace.css';
 const WHATSAPP_CONCIERGE_URL =
   'https://wa.me/573053550028?text=' +
   encodeURIComponent(
-    'Hola Publientis, busco un profe o practicante urgente para nuestra institución. Área/Materia: ___ | Ciudad: ___ | Modalidad (reemplazo 24h / práctica / vinculación directa): ___'
+    'Hola Publientis, busco un profe o practicante urgente para nuestra institución. Área/Materia: ___ | Ciudad: ___ | Modalidad (cobertura docente 24h / práctica / vinculación directa): ___'
   );
 
 const TalentMarketplace = () => {
@@ -59,7 +64,7 @@ const TalentMarketplace = () => {
 
   const [showFilters, setShowFilters] = useState(false);
   const [programs, setPrograms] = useState([]);
-  const [filters, setFilters] = useState({ programId: '', emphasis: [], location: '', jobType: '', availability: '' });
+  const [filters, setFilters] = useState({ programId: '', emphasis: [], location: '', jobType: '', availability: '', stage: '', institution: '' });
 
   const emphasisOptions = [
     'TIC', 'Investigación', 'Innovación', 'Emprendimiento',
@@ -138,7 +143,7 @@ const TalentMarketplace = () => {
 
   const runSearch = async (overrideQuery) => {
     const qValue = typeof overrideQuery === 'string' ? overrideQuery : searchQuery;
-    if (!qValue.trim() && !filters.programId && !filters.location && filters.emphasis.length === 0 && !filters.jobType && !filters.availability) return;
+    if (!qValue.trim() && !filters.programId && !filters.location && filters.emphasis.length === 0 && !filters.jobType && !filters.availability && !filters.stage && !filters.institution) return;
     setSearchLoading(true);
     setHasSearched(true);
     setLoadError('');
@@ -151,6 +156,8 @@ const TalentMarketplace = () => {
             emphasis: filters.emphasis.join(','),
             location: filters.location,
             availability: filters.availability,
+            stage: filters.stage,
+            institution: filters.institution,
             limit: 20
           }
         });
@@ -223,7 +230,7 @@ const TalentMarketplace = () => {
     setLocationQuery('');
     setHasSearched(false);
     setSearchResults([]);
-    setFilters({ programId: '', emphasis: [], location: '', jobType: '', availability: '' });
+    setFilters({ programId: '', emphasis: [], location: '', jobType: '', availability: '', stage: '', institution: '' });
     setShowFilters(false);
   };
 
@@ -246,15 +253,15 @@ const TalentMarketplace = () => {
         <div className="mp-hero__inner">
           <div className="mp-hero__badge">
             <FaHandshake />
-            <span>Publientis · Red de Talento Docente y Prácticas Educativas</span>
+            <span>Publientis · Red de Talento Docente y Prácticas Educativas (Antioquia)</span>
           </div>
           <h1 className="mp-hero__title">
-            Prácticas educativas, reemplazos y <span className="mp-hero__highlight">talento docente</span><br />
-            respaldado por procesos reales
+            Conecta tu colegio, jardín o academia con <span className="mp-hero__highlight">practicantes, tesistas y licenciados</span>
           </h1>
           <p className="mp-hero__sub">
-            Conectamos <strong>practicantes y licenciados verificados</strong> con colegios, institutos y entidades para
-            <strong> prácticas académicas (con o sin patrocinio)</strong>, <strong>reemplazos urgentes</strong> y <strong>vinculación directa</strong>.
+            Plataforma de vinculación universitaria especializada en <strong>Educación</strong>: encuentra talento
+            de <strong>UdeA, UPB, San Buenaventura y UNAL Medellín</strong> para <strong>prácticas académicas</strong>,
+            <strong> cobertura docente inmediata (24h)</strong> y <strong>contratación directa</strong>.
           </p>
 
           <div className="mp-hero__cta-row">
@@ -359,7 +366,7 @@ const TalentMarketplace = () => {
                   {academicAndJobsEnabled && (
                     <>
                       <option value="all_jobs">Todas las prácticas y empleos</option>
-                      <option value="reemplazo_urgente">Reemplazos Urgentes (24h)</option>
+                      <option value="reemplazo_urgente">Cobertura Docente Inmediata (24h)</option>
                       <option value="practica_patrocinada">Práctica con patrocinio</option>
                       <option value="practica_academica">Práctica sin patrocinio</option>
                       <option value="empleo">Empleo directo</option>
@@ -411,18 +418,44 @@ const TalentMarketplace = () => {
                     </div>
                   )}
                   {activeTab === 'talent' && (
-                    <div className="mp-filters__group">
-                      <label>Disponibilidad docente</label>
-                      <select
-                        value={filters.availability}
-                        onChange={e => setFilters({ ...filters, availability: e.target.value })}
-                      >
-                        <option value="">Cualquier disponibilidad</option>
-                        <option value="substitutions">Reemplazos por días / incapacidades</option>
-                        <option value="tutoring">Tutorías / clases particulares</option>
-                        <option value="hourly">Horas cátedra / media jornada</option>
-                      </select>
-                    </div>
+                    <>
+                      <div className="mp-filters__group">
+                        <label>Universidad de origen (Antioquia)</label>
+                        <select
+                          value={filters.institution}
+                          onChange={e => setFilters({ ...filters, institution: e.target.value })}
+                        >
+                          <option value="">Todas las universidades</option>
+                          {EDU_UNIVERSITY_OPTIONS.map(u => (
+                            <option key={u.value} value={u.value}>{u.label}</option>
+                          ))}
+                        </select>
+                      </div>
+                      <div className="mp-filters__group">
+                        <label>Etapa formativa / laboral</label>
+                        <select
+                          value={filters.stage}
+                          onChange={e => setFilters({ ...filters, stage: e.target.value })}
+                        >
+                          <option value="">Todas las etapas</option>
+                          {CAREER_STAGE_OPTIONS.map(opt => (
+                            <option key={opt.value} value={opt.value}>{opt.label}</option>
+                          ))}
+                        </select>
+                      </div>
+                      <div className="mp-filters__group">
+                        <label>Disponibilidad docente</label>
+                        <select
+                          value={filters.availability}
+                          onChange={e => setFilters({ ...filters, availability: e.target.value })}
+                        >
+                          <option value="">Cualquier disponibilidad</option>
+                          <option value="substitutions">Suplencias académicas / cobertura por días</option>
+                          <option value="tutoring">Tutorías / clases particulares</option>
+                          <option value="hourly">Horas cátedra / media jornada</option>
+                        </select>
+                      </div>
+                    </>
                   )}
                 </div>
                 {activeTab === 'talent' && (
@@ -500,9 +533,9 @@ const TalentMarketplace = () => {
           <div className="mp-paths__grid">
             <article className="mp-paths__card mp-paths__card--fast">
               <div className="mp-paths__tag"><FaBolt /> Vinculación inmediata</div>
-              <h3>1. Egresados, contratación directa o reemplazos</h3>
+              <h3>1. Egresados, contratación directa o cobertura docente</h3>
               <p>
-                Cubre incapacidades, reemplazos urgentes (24h), horas cátedra o vacantes de planta con
+                Gestiona suplencias académicas, cobertura docente inmediata (24h), horas cátedra o vacantes de planta con
                 licenciados y profesionales verificados, <strong>sin trámites universitarios previos</strong>.
               </p>
               <div className="mp-paths__actions">
@@ -516,7 +549,7 @@ const TalentMarketplace = () => {
                 </a>
                 {academicAndJobsEnabled && (
                   <Link to="/jobs?urgent=true" className="mp-paths__btn mp-paths__btn--ghost">
-                    Ver reemplazos urgentes <FaArrowRight />
+                    Ver cobertura docente (24h) <FaArrowRight />
                   </Link>
                 )}
               </div>
@@ -543,6 +576,41 @@ const TalentMarketplace = () => {
             </article>
           </div>
         </section>
+
+        {/* ECOSISTEMA PRIVADO Y NO FORMAL EDUCATIVO */}
+        {academicAndJobsEnabled && (
+          <section className="mp-ecosystem" aria-label="Sector privado y no formal educativo">
+            <div className="mp-ecosystem__head">
+              <h3>Contratación directa en el sector privado y no formal educativo</h3>
+              <p>Explora vacantes y prácticas según el tipo de institución en Antioquia y Colombia:</p>
+            </div>
+            <div className="mp-ecosystem__chips">
+              {ENTITY_TYPE_OPTIONS.map((ent) => (
+                <Link
+                  key={ent.value}
+                  to={`/jobs?entityType=${ent.value}`}
+                  className="mp-ecosystem__chip"
+                >
+                  <FaBuilding /> {ent.label}
+                </Link>
+              ))}
+            </div>
+            <div className="mp-ecosystem__head" style={{ marginTop: '14px' }}>
+              <p style={{ marginBottom: '8px' }}>Facultades de Educación en Antioquia (catálogo inicial extensible):</p>
+            </div>
+            <div className="mp-ecosystem__chips">
+              {EDU_UNIVERSITY_OPTIONS.map((uni) => (
+                <Link
+                  key={uni.value}
+                  to={`/jobs?institution=${uni.value}`}
+                  className="mp-ecosystem__chip"
+                >
+                  <FaGraduationCap /> {uni.label}
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
 
         {loadError && (
           <div className="mp-error-banner" role="alert">

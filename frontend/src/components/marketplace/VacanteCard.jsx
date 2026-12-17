@@ -5,11 +5,12 @@ import {
   FaCheckCircle, FaExternalLinkAlt, FaHandshake, FaUsers,
   FaMoneyBillWave, FaLaptopHouse
 } from 'react-icons/fa';
+import { CAREER_STAGE_SHORT, ENTITY_TYPE_LABELS } from '../../common/eduTaxonomy';
 import './VacanteCard.css';
 
 const getTypePresentation = (type, compensation, isUrgentReplacement) => {
   if (isUrgentReplacement) {
-    return { label: '⚡ Reemplazo Urgente 24h', color: '#D97706' };
+    return { label: '⚡ Cobertura Docente 24h', color: '#D97706' };
   }
   if (type === 'practica') {
     if (compensation?.type === 'remunerada') {
@@ -91,6 +92,8 @@ const VacanteCard = ({ vacancy, onAction }) => {
   const targetPrograms = vacancy.targetPrograms || [];
   const targetFaculties = vacancy.targetFaculties || [];
   const isVerifiedOrg = vacancy.organization?.profileStatus === 'verified';
+  const stageBadge = CAREER_STAGE_SHORT[vacancy.targetStage] || '';
+  const entityBadge = ENTITY_TYPE_LABELS[vacancy.organizationType || vacancy.organization?.organizationType] || '';
   const deadline = vacancy.applicationDeadline ? new Date(vacancy.applicationDeadline) : null;
   const isExpiringSoon = deadline && (deadline - new Date()) < 7 * 24 * 60 * 60 * 1000 && deadline > new Date();
 
@@ -145,6 +148,16 @@ const VacanteCard = ({ vacancy, onAction }) => {
             {modalityConf && (
               <span className="org-type-badge">
                 {modalityConf.icon} {modalityConf.label}
+              </span>
+            )}
+            {entityBadge && (
+              <span className="org-type-badge">
+                <FaBuilding /> {entityBadge}
+              </span>
+            )}
+            {stageBadge && (
+              <span className="org-type-badge">
+                {stageBadge}
               </span>
             )}
           </div>

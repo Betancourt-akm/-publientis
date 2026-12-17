@@ -167,6 +167,35 @@ const jobOfferSchema = new mongoose.Schema({
     default: false,
     index: true
   },
+  // Etapa formativa / laboral buscada
+  targetStage: {
+    type: String,
+    enum: ['', 'practicante_curso', 'tesista', 'egresado_joven', 'cualquiera'],
+    default: '',
+    index: true
+  },
+  // Universidad de origen preferida o con convenio (código extensible: udea, upb, usb_medellin, unal_medellin)
+  originUniversity: {
+    type: String,
+    trim: true,
+    default: '',
+    index: true
+  },
+  // Tipo de entidad educativa / privada que publica la oferta
+  organizationType: {
+    type: String,
+    enum: [
+      '',
+      'colegio_privado',
+      'jardin_cdi',
+      'instituto_idiomas_academia',
+      'preuniversitario',
+      'caja_compensacion_edtech',
+      'empresa'
+    ],
+    default: '',
+    index: true
+  },
   // Preguntas filtro opcionales definidas por la organización
   screeningQuestions: [{
     question: {

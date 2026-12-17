@@ -143,10 +143,17 @@ const AcademicProfilePage = () => {
   ].filter(Boolean);
   const recurrentAvail = pUser?.availability || {};
   const recurrentAvailLabels = [
-    recurrentAvail.availableForSubstitutions && 'Reemplazos urgentes (24h)',
+    recurrentAvail.availableForSubstitutions && 'Suplencias académicas (24h)',
     recurrentAvail.availableForTutoring && 'Tutorías / clases particulares',
     recurrentAvail.availableForHourly && 'Horas cátedra / media jornada'
   ].filter(Boolean);
+  const STAGE_MAP = {
+    practicante_curso: 'Practicante en curso (5.º–8.º sem.)',
+    tesista: 'Tesista (9.º–10.º sem. / trabajo de grado)',
+    egresado_joven: 'Egresado joven (0–3 años)'
+  };
+  const careerStageLabel = STAGE_MAP[pUser?.careerStage] || '';
+  const practiceHours = Number(pUser?.practiceHours || 0);
   const emphasis   = pUser.pedagogicalEmphasis || [];
   const skills     = profile?.skills || [];
   const languages  = profile?.languages || [];
@@ -267,6 +274,20 @@ const AcademicProfilePage = () => {
                       ✓ {label}
                     </span>
                   ))}
+                </div>
+              )}
+              {(careerStageLabel || practiceHours > 0) && (
+                <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '6px', marginBottom: '8px' }}>
+                  {careerStageLabel && (
+                    <span style={{ background: '#dbeafe', color: '#1e40af', padding: '3px 10px', borderRadius: '999px', fontSize: '0.76rem', fontWeight: 700 }}>
+                      {careerStageLabel}
+                    </span>
+                  )}
+                  {practiceHours > 0 && (
+                    <span style={{ background: '#f3e8ff', color: '#6b21a8', padding: '3px 10px', borderRadius: '999px', fontSize: '0.76rem', fontWeight: 700 }}>
+                      ⏱ {practiceHours} horas de práctica en aula
+                    </span>
+                  )}
                 </div>
               )}
               {recurrentAvailLabels.length > 0 && (

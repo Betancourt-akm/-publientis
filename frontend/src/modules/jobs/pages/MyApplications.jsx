@@ -129,6 +129,11 @@ const MyApplications = () => {
                       <FaCheckCircle /> {app.attachedShowcase.processesCount} proceso(s) adjunto(s)
                     </span>
                   )}
+                  {app.attachedShowcase?.practiceHours > 0 && (
+                    <span className="my-apps__showcase-tag">
+                      <FaClock /> {app.attachedShowcase.practiceHours}h de práctica en aula
+                    </span>
+                  )}
                 </div>
 
                 {/* Semáforo / Línea de tiempo visible para el candidato */}

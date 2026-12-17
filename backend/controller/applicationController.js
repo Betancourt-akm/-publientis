@@ -140,10 +140,15 @@ const applyToJob = async (req, res) => {
       console.warn('No se pudieron adjuntar procesos automáticamente:', showcaseErr.message);
     }
 
+    const practiceHours = Number(applicant.practiceHours || 0);
+    const careerStage = applicant.careerStage || '';
+
     const attachedShowcase = {
       profileUrl: `/academic/profile/${applicant._id}`,
       cvUrl: resolvedCvUrl,
       processesCount,
+      practiceHours,
+      careerStage,
       highlightedProcesses
     };
 
@@ -166,7 +171,7 @@ const applyToJob = async (req, res) => {
         status: 'postulado',
         changedBy: applicant._id,
         changedAt: new Date(),
-        notes: `Postulación enviada con ${processesCount} proceso(s) adjunto(s). Matching pedagógico: ${pedagogicalAlignment}%`
+        notes: `Postulación enviada con ${processesCount} proceso(s) y ${practiceHours}h de práctica adjuntas. Matching pedagógico: ${pedagogicalAlignment}%`
       }]
     });
 

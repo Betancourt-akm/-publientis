@@ -3,6 +3,15 @@ const User = require('../models/userModel');
 const JobOffer = require('../models/jobOfferModel');
 const PracticeEvaluation = require('../models/practiceEvaluationModel');
 
+const ENTITY_TYPE_LABELS = {
+  colegio_privado: 'Colegio Privado',
+  jardin_cdi: 'Jardín Infantil / CDI',
+  instituto_idiomas_academia: 'Instituto de Idiomas / Academia',
+  preuniversitario: 'Preuniversitario',
+  caja_compensacion_edtech: 'Caja de Compensación / EdTech',
+  empresa: 'Empresa / Entidad Aliada'
+};
+
 const getPublicOrganizationProfile = async (req, res) => {
   try {
     const { id } = req.params;
@@ -15,7 +24,7 @@ const getPublicOrganizationProfile = async (req, res) => {
     }
 
     const org = await User.findById(id)
-      .select('name profilePic role profileStatus address university organizationInfo bio website sector createdAt')
+      .select('name profilePic role profileStatus address university organizationInfo organizationType bio website sector createdAt')
       .populate('university', 'name')
       .lean();
 
@@ -85,8 +94,14 @@ const getPublicOrganizationProfile = async (req, res) => {
       description:
         org.organizationInfo?.description ||
         org.bio ||
-        'Entidad aliada en Publientis para prácticas académicas y vinculación laboral.',
-      sector: org.organizationInfo?.sector || org.sector || 'Sector productivo / institucional',
+        'Entidad del ecosistema educativo privado, no formal o empresarial vinculada a Publientis.',
+      organizationType: org.organizationType || '',
+      organizationTypeLabel:
+        ENTITY_TYPE_LABELS[org.organizationType] ||
+        org.organizationInfo?.sector ||
+        org.sector ||
+        'Institución Educativa / Sector Privado',
+      sector: org.organizationInfo?.sector || org.sector || 'Educación privada y sector productivo',
       website: org.organizationInfo?.website || org.website || '',
       location,
       isVerified: org.profileStatus === 'verified',

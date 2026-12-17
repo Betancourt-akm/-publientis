@@ -17,6 +17,9 @@ const searchTalent = async (req, res) => {
       emphasis,
       location,
       availability,
+      stage,
+      institution,
+      university,
       page = 1,
       limit = 20
     } = req.query;
@@ -45,6 +48,10 @@ const searchTalent = async (req, res) => {
       filter['availability.availableForHourly'] = true;
     }
 
+    if (stage && ['practicante_curso', 'tesista', 'egresado_joven'].includes(stage)) {
+      filter.careerStage = stage;
+    }
+
     const skip = (parseInt(page) - 1) * parseInt(limit);
 
     let users = [];
@@ -52,7 +59,7 @@ const searchTalent = async (req, res) => {
     try {
       [users, total] = await Promise.all([
         User.find(filter)
-          .select('name email profilePic pedagogicalEmphasis academicProgramRef facultyRef socialScore profileStatus profileCompleteness portfolio address availability verificationChecklist createdAt')
+          .select('name email profilePic pedagogicalEmphasis academicProgramRef facultyRef socialScore profileStatus profileCompleteness portfolio address availability verificationChecklist careerStage practiceHours originUniversity createdAt')
           .sort({ socialScore: -1, createdAt: -1 })
           .skip(skip)
           .limit(parseInt(limit))
@@ -136,6 +143,23 @@ const searchTalent = async (req, res) => {
         t.location?.city?.toLowerCase().includes(loc) ||
         t.location?.country?.toLowerCase().includes(loc) ||
         t.address?.city?.toLowerCase().includes(loc)
+      );
+    }
+
+    // Filtro retrocompatible por universidad de origen (Antioquia / extensible)
+    const instQuery = (institution || university || '').trim();
+    if (instQuery) {
+      const instPatterns = {
+        udea: /udea|universidad de antioquia/i,
+        upb: /upb|pontificia bolivariana/i,
+        usb_medellin: /usb|san buenaventura/i,
+        unal_medellin: /unal|universidad nacional/i
+      };
+      const rx = instPatterns[instQuery] || new RegExp(instQuery.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i');
+      talents = talents.filter(t =>
+        t.originUniversity === instQuery ||
+        rx.test(t.legacyUniversity || '') ||
+        rx.test(t.educationSummary?.institution || '')
       );
     }
 

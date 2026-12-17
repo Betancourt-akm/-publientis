@@ -2,6 +2,11 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { FaBriefcase, FaPlus, FaTimes, FaSave } from 'react-icons/fa';
 import jobService from '../services/jobService';
+import {
+  CAREER_STAGE_OPTIONS,
+  ENTITY_TYPE_OPTIONS,
+  EDU_UNIVERSITY_OPTIONS
+} from '../../../common/eduTaxonomy';
 import SEO from '../../../components/common/SEO';
 import './CreateJobOffer.css';
 
@@ -20,6 +25,9 @@ const CreateJobOffer = () => {
     type: 'practica',
     modality: 'presencial',
     isUrgentReplacement: false,
+    targetStage: '',
+    organizationType: '',
+    originUniversity: '',
     locationCity: '',
     locationState: '',
     requirements: [''],
@@ -87,6 +95,9 @@ const CreateJobOffer = () => {
         type: form.type,
         modality: form.modality,
         isUrgentReplacement: Boolean(form.isUrgentReplacement),
+        targetStage: form.targetStage || '',
+        organizationType: form.organizationType || '',
+        originUniversity: form.originUniversity || '',
         location: {
           city: form.locationCity.trim(),
           state: form.locationState.trim(),
@@ -166,6 +177,37 @@ const CreateJobOffer = () => {
             </div>
           </div>
 
+          <div className="create-job__row">
+            <div className="create-job__field">
+              <label htmlFor="targetStage">Etapa formativa / laboral buscada</label>
+              <select id="targetStage" name="targetStage" value={form.targetStage} onChange={handleChange}>
+                <option value="">Cualquier etapa</option>
+                {CAREER_STAGE_OPTIONS.map((opt) => (
+                  <option key={opt.value} value={opt.value}>{opt.label}</option>
+                ))}
+              </select>
+            </div>
+            <div className="create-job__field">
+              <label htmlFor="organizationType">Tipo de institución / entidad</label>
+              <select id="organizationType" name="organizationType" value={form.organizationType} onChange={handleChange}>
+                <option value="">Selecciona tipo de entidad</option>
+                {ENTITY_TYPE_OPTIONS.map((opt) => (
+                  <option key={opt.value} value={opt.value}>{opt.label}</option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          <div className="create-job__field">
+            <label htmlFor="originUniversity">Universidad de origen / convenio (opcional — Antioquia)</label>
+            <select id="originUniversity" name="originUniversity" value={form.originUniversity} onChange={handleChange}>
+              <option value="">Abierto a cualquier universidad</option>
+              {EDU_UNIVERSITY_OPTIONS.map((u) => (
+                <option key={u.value} value={u.value}>{u.label}</option>
+              ))}
+            </select>
+          </div>
+
           <div className="create-job__field">
             <label style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer', fontWeight: 600 }}>
               <input
@@ -173,7 +215,7 @@ const CreateJobOffer = () => {
                 checked={form.isUrgentReplacement}
                 onChange={(e) => setForm((prev) => ({ ...prev, isUrgentReplacement: e.target.checked }))}
               />
-              Marcar como Reemplazo Urgente (24h) — ideal para cubrir incapacidades o vacantes inmediatas en colegios
+              Marcar como Cobertura Docente Inmediata (24h) — ideal para suplencias académicas o vacantes prioritarias en colegios
             </label>
           </div>
         </section>

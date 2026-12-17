@@ -112,7 +112,7 @@ const OrganizationPublicProfile = () => {
               </span>
             )}
             <span className="org-public__badge org-public__badge--sector">
-              {organization.sector}
+              {organization.organizationTypeLabel || organization.sector}
             </span>
           </div>
 

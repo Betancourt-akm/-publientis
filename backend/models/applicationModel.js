@@ -66,6 +66,14 @@ const applicationSchema = new mongoose.Schema({
       type: Number,
       default: 0
     },
+    practiceHours: {
+      type: Number,
+      default: 0
+    },
+    careerStage: {
+      type: String,
+      default: ''
+    },
     highlightedProcesses: [{
       id: { type: String, default: '' },
       title: { type: String, default: '' }

@@ -363,6 +363,11 @@ const JobDetail = () => {
                       ? `${showcasePreview.totalProcesses} proceso(s) / evidencia(s) documentada(s)`
                       : 'Sin procesos publicados aún'}
                   </li>
+                  {Number(user?.practiceHours || 0) > 0 && (
+                    <li>
+                      <FaClock /> {user.practiceHours} horas de práctica / intervención en aula demostrables
+                    </li>
+                  )}
                 </ul>
                 {showcasePreview.processes.length > 0 ? (
                   <div className="job-detail__showcase-chips">

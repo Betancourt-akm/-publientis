@@ -16,7 +16,7 @@ import './HeaderBrand.css';
 const WHATSAPP_CONCIERGE_URL =
   'https://wa.me/573053550028?text=' +
   encodeURIComponent(
-    'Hola Publientis, busco un profe o practicante urgente. Área: ___ | Ciudad: ___ | Modalidad (reemplazo / práctica / vinculación): ___'
+    'Hola Publientis, busco un profe o practicante urgente. Área: ___ | Ciudad: ___ | Modalidad (cobertura docente / práctica / vinculación): ___'
   );
 
 const ACCENT = {

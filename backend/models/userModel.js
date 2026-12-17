@@ -82,6 +82,42 @@ const userSchema = new mongoose.Schema({
     enum: ['Activo', 'Graduado', 'Practicante', 'Egresado'],
     default: 'Activo'
   },
+  // Etapa formativa / laboral clara en Colombia (5.-8. sem., 9.-10. sem. tesista, egresado 0-3 años)
+  careerStage: {
+    type: String,
+    enum: ['', 'practicante_curso', 'tesista', 'egresado_joven'],
+    default: '',
+    index: true
+  },
+  // Universidad de origen (catálogo inicial Educación Antioquia, extensible)
+  originUniversity: {
+    type: String,
+    trim: true,
+    default: '',
+    index: true
+  },
+  // Horas demostrables de práctica / intervención en aula
+  practiceHours: {
+    type: Number,
+    default: 0,
+    min: 0,
+    max: 5000
+  },
+  // Tipo de entidad / institución (enfoque sector privado y no formal educativo)
+  organizationType: {
+    type: String,
+    enum: [
+      '',
+      'colegio_privado',
+      'jardin_cdi',
+      'instituto_idiomas_academia',
+      'preuniversitario',
+      'caja_compensacion_edtech',
+      'empresa'
+    ],
+    default: '',
+    index: true
+  },
   
   // SISTEMA DE VERIFICACIÓN ACADÉMICA (Task-Based Application)
   profileStatus: {

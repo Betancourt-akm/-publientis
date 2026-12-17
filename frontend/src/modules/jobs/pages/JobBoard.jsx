@@ -19,6 +19,13 @@ import {
   FaBolt
 } from 'react-icons/fa';
 import axiosInstance from '../../../utils/axiosInstance';
+import {
+  CAREER_STAGE_OPTIONS,
+  CAREER_STAGE_SHORT,
+  ENTITY_TYPE_OPTIONS,
+  ENTITY_TYPE_LABELS,
+  EDU_UNIVERSITY_OPTIONS
+} from '../../../common/eduTaxonomy';
 import jobService from '../services/jobService';
 import SEO from '../../../components/common/SEO';
 import './JobBoard.css';
@@ -111,7 +118,10 @@ const JobBoard = () => {
         searchParams.get('modality') ||
         searchParams.get('location') ||
         searchParams.get('publishedWithin') ||
-        searchParams.get('faculty')
+        searchParams.get('faculty') ||
+        searchParams.get('stage') ||
+        searchParams.get('entityType') ||
+        searchParams.get('institution')
     )
   );
 
@@ -120,6 +130,9 @@ const JobBoard = () => {
   const [type, setType] = useState(searchParams.get('type') || '');
   const [sponsorship, setSponsorship] = useState(searchParams.get('sponsorship') || '');
   const [urgent, setUrgent] = useState(searchParams.get('urgent') === 'true');
+  const [stage, setStage] = useState(searchParams.get('stage') || '');
+  const [entityType, setEntityType] = useState(searchParams.get('entityType') || '');
+  const [institution, setInstitution] = useState(searchParams.get('institution') || '');
   const [faculty, setFaculty] = useState(searchParams.get('faculty') || '');
   const [modality, setModality] = useState(searchParams.get('modality') || '');
   const [location, setLocation] = useState(searchParams.get('location') || '');
@@ -133,6 +146,9 @@ const JobBoard = () => {
       if (next.type) params.set('type', next.type);
       if (next.sponsorship) params.set('sponsorship', next.sponsorship);
       if (next.urgent) params.set('urgent', 'true');
+      if (next.stage) params.set('stage', next.stage);
+      if (next.entityType) params.set('entityType', next.entityType);
+      if (next.institution) params.set('institution', next.institution);
       if (next.faculty) params.set('faculty', next.faculty);
       if (next.modality) params.set('modality', next.modality);
       if (next.location) params.set('location', next.location);
@@ -153,6 +169,9 @@ const JobBoard = () => {
         if (type) params.type = type;
         if (sponsorship) params.sponsorship = sponsorship;
         if (urgent) params.urgent = 'true';
+        if (stage) params.stage = stage;
+        if (entityType) params.entityType = entityType;
+        if (institution) params.institution = institution;
         if (faculty) params.faculty = faculty;
         if (modality) params.modality = modality;
         if (location.trim()) params.location = location.trim();
@@ -176,7 +195,7 @@ const JobBoard = () => {
         setLoading(false);
       }
     },
-    [search, type, sponsorship, urgent, faculty, modality, location, publishedWithin, programId]
+    [search, type, sponsorship, urgent, stage, entityType, institution, faculty, modality, location, publishedWithin, programId]
   );
 
   useEffect(() => {
@@ -280,6 +299,9 @@ const JobBoard = () => {
     setType('');
     setSponsorship('');
     setUrgent(false);
+    setStage('');
+    setEntityType('');
+    setInstitution('');
     setFaculty('');
     setModality('');
     setLocation('');
@@ -314,7 +336,7 @@ const JobBoard = () => {
     return `${days} días restantes`;
   };
 
-  const activeFilterCount = [type, sponsorship, urgent, faculty, modality, location.trim(), publishedWithin, programId].filter(Boolean).length;
+  const activeFilterCount = [type, sponsorship, urgent, stage, entityType, institution, faculty, modality, location.trim(), publishedWithin, programId].filter(Boolean).length;
 
   return (
     <div className="job-board">
@@ -364,7 +386,7 @@ const JobBoard = () => {
         </button>
       </form>
 
-      {/* Chips rápidos de tipo, patrocinio y reemplazos urgentes */}
+      {/* Chips rápidos de tipo, patrocinio y cobertura docente */}
       <div className="job-board__quick-chips" role="group" aria-label="Filtros rápidos">
         <button
           type="button"
@@ -378,7 +400,7 @@ const JobBoard = () => {
           className={`job-board__chip job-board__chip--urgent ${urgent ? 'job-board__chip--active' : ''}`}
           onClick={() => applyQuickFilter({ type: '', sponsorship: '', urgent: !urgent })}
         >
-          <FaBolt /> Reemplazos Urgentes (24h)
+          <FaBolt /> Suplencias Académicas (24h)
         </button>
         <button
           type="button"
@@ -446,6 +468,33 @@ const JobBoard = () => {
               <option value="">Cualquier fecha</option>
               {Object.entries(PUBLISHED_LABELS).map(([key, label]) => (
                 <option key={key} value={key}>{label}</option>
+              ))}
+            </select>
+          </div>
+          <div className="job-board__filter-group">
+            <label>Etapa formativa / laboral</label>
+            <select value={stage} onChange={(e) => setStage(e.target.value)}>
+              <option value="">Todas las etapas</option>
+              {CAREER_STAGE_OPTIONS.map((opt) => (
+                <option key={opt.value} value={opt.value}>{opt.label}</option>
+              ))}
+            </select>
+          </div>
+          <div className="job-board__filter-group">
+            <label>Tipo de entidad</label>
+            <select value={entityType} onChange={(e) => setEntityType(e.target.value)}>
+              <option value="">Todas las instituciones</option>
+              {ENTITY_TYPE_OPTIONS.map((opt) => (
+                <option key={opt.value} value={opt.value}>{opt.label}</option>
+              ))}
+            </select>
+          </div>
+          <div className="job-board__filter-group">
+            <label>Universidad (Antioquia)</label>
+            <select value={institution} onChange={(e) => setInstitution(e.target.value)}>
+              <option value="">Todas las universidades</option>
+              {EDU_UNIVERSITY_OPTIONS.map((opt) => (
+                <option key={opt.value} value={opt.value}>{opt.label}</option>
               ))}
             </select>
           </div>
@@ -571,6 +620,8 @@ const JobBoard = () => {
             const relDate = formatRelativeDate(job.createdAt);
             const isVerified = job.organization?.profileStatus === 'verified';
             const programs = job.targetPrograms || [];
+            const stageTag = CAREER_STAGE_SHORT[job.targetStage] || '';
+            const entityTag = ENTITY_TYPE_LABELS[job.organizationType || job.organization?.organizationType] || '';
 
             return (
               <article
@@ -587,7 +638,7 @@ const JobBoard = () => {
                   </span>
                   {job.isUrgentReplacement && (
                     <span className="job-card__urgent-badge">
-                      <FaBolt /> Reemplazo 24h
+                      <FaBolt /> Cobertura 24h
                     </span>
                   )}
                   <span className="job-card__modality">
@@ -645,8 +696,10 @@ const JobBoard = () => {
                     : job.description}
                 </p>
 
-                {(programs.length > 0 || job.targetFaculties?.length > 0) && (
+                {(stageTag || entityTag || programs.length > 0 || job.targetFaculties?.length > 0) && (
                   <div className="job-card__faculties">
+                    {entityTag && <span className="job-card__entity-tag">{entityTag}</span>}
+                    {stageTag && <span className="job-card__stage-tag">{stageTag}</span>}
                     {programs.slice(0, 2).map((p) => (
                       <span key={p._id || p} className="job-card__program-tag">
                         {typeof p === 'object' ? p.name : p}

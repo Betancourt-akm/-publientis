@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { FaBolt, FaChalkboardTeacher, FaClock, FaCheckCircle, FaSave } from 'react-icons/fa';
+import { FaBolt, FaChalkboardTeacher, FaClock, FaCheckCircle, FaSave, FaGraduationCap } from 'react-icons/fa';
 import axiosInstance from '../../utils/axiosInstance';
+import { CAREER_STAGE_OPTIONS, EDU_UNIVERSITY_OPTIONS } from '../../common/eduTaxonomy';
 import './TeacherAvailabilityCard.css';
 
 const TeacherAvailabilityCard = ({ user, onUpdated }) => {
@@ -10,6 +11,9 @@ const TeacherAvailabilityCard = ({ user, onUpdated }) => {
     availableForHourly: Boolean(user?.availability?.availableForHourly),
     scheduleNotes: user?.availability?.scheduleNotes || ''
   });
+  const [careerStage, setCareerStage] = useState(user?.careerStage || '');
+  const [originUniversity, setOriginUniversity] = useState(user?.originUniversity || '');
+  const [practiceHours, setPracticeHours] = useState(user?.practiceHours ?? 0);
   const [saving, setSaving] = useState(false);
   const [feedback, setFeedback] = useState(null);
 
@@ -22,19 +26,29 @@ const TeacherAvailabilityCard = ({ user, onUpdated }) => {
         scheduleNotes: user.availability.scheduleNotes || ''
       });
     }
-  }, [user?.availability]);
+    if (typeof user?.careerStage === 'string') setCareerStage(user.careerStage);
+    if (typeof user?.originUniversity === 'string') setOriginUniversity(user.originUniversity);
+    if (user?.practiceHours !== undefined && user?.practiceHours !== null) {
+      setPracticeHours(user.practiceHours);
+    }
+  }, [user?.availability, user?.careerStage, user?.originUniversity, user?.practiceHours]);
 
   if (!user || !['STUDENT', 'USER', 'DOCENTE'].includes(user.role)) {
     return null;
   }
 
-  const persistAvailability = async (nextState) => {
+  const persistAvailability = async (nextState, nextStage = careerStage, nextHours = practiceHours) => {
     setSaving(true);
     setFeedback(null);
     try {
-      const { data } = await axiosInstance.put('/api/profile/availability', nextState);
+      const { data } = await axiosInstance.put('/api/profile/availability', {
+        ...nextState,
+        careerStage: nextStage,
+        originUniversity,
+        practiceHours: Number(nextHours) || 0
+      });
       if (data?.success) {
-        setFeedback({ type: 'success', text: 'Disponibilidad actualizada y visible para colegios.' });
+        setFeedback({ type: 'success', text: 'Etapa, horas de práctica y disponibilidad actualizadas.' });
         if (onUpdated) onUpdated(data.data);
       } else {
         setFeedback({ type: 'error', text: data?.message || 'No se pudo guardar.' });
@@ -68,7 +82,7 @@ const TeacherAvailabilityCard = ({ user, onUpdated }) => {
             <FaBolt className="tac-title__icon" /> Disponibilidad Docente Recurrente
           </h3>
           <p className="tac-subtitle">
-            Activa en 1 clic si puedes cubrir reemplazos por días, tutorías o horas cátedra. Los colegios podrán filtrarte en la vitrina.
+            Activa en 1 clic si estás disponible para suplencias docentes, tutorías o horas cátedra. Los colegios podrán filtrarte en la vitrina.
           </p>
         </div>
       </div>
@@ -83,8 +97,8 @@ const TeacherAvailabilityCard = ({ user, onUpdated }) => {
           />
           <FaBolt className="tac-option__icon" />
           <div>
-            <strong>Reemplazos por días / incapacidades</strong>
-            <small>Disponible para reemplazos urgentes (24h) en colegios e institutos</small>
+            <strong>Disponible para suplencias académicas / cobertura por días</strong>
+            <small>Cobertura docente inmediata (24h) en colegios e institutos</small>
           </div>
         </label>
 
@@ -117,6 +131,65 @@ const TeacherAvailabilityCard = ({ user, onUpdated }) => {
         </label>
       </div>
 
+      <div className="tac-stage-grid">
+        <div className="tac-field">
+          <label htmlFor="tac-origin-university">
+            <FaGraduationCap /> Universidad de origen (Antioquia)
+          </label>
+          <select
+            id="tac-origin-university"
+            className="tac-select"
+            value={originUniversity}
+            onChange={(e) => setOriginUniversity(e.target.value)}
+            disabled={saving}
+          >
+            <option value="">Selecciona tu universidad</option>
+            {EDU_UNIVERSITY_OPTIONS.map((u) => (
+              <option key={u.value} value={u.value}>{u.label}</option>
+            ))}
+          </select>
+        </div>
+
+        <div className="tac-field">
+          <label htmlFor="tac-career-stage">
+            <FaGraduationCap /> Etapa formativa / laboral
+          </label>
+          <select
+            id="tac-career-stage"
+            className="tac-select"
+            value={careerStage}
+            onChange={(e) => setCareerStage(e.target.value)}
+            disabled={saving}
+          >
+            <option value="">Selecciona tu etapa</option>
+            {CAREER_STAGE_OPTIONS.map((opt) => (
+              <option key={opt.value} value={opt.value}>{opt.label}</option>
+            ))}
+          </select>
+        </div>
+
+        <div className="tac-field">
+          <label htmlFor="tac-practice-hours">
+            <FaClock /> Horas de práctica / intervención en aula
+          </label>
+          <input
+            id="tac-practice-hours"
+            type="number"
+            min={0}
+            max={5000}
+            step={10}
+            className="tac-notes-input"
+            value={practiceHours}
+            onChange={(e) => setPracticeHours(e.target.value)}
+            placeholder="Ej: 180"
+            disabled={saving}
+          />
+          <small className="tac-field-hint">
+            Se adjuntan automáticamente como experiencia demostrable en tus postulaciones.
+          </small>
+        </div>
+      </div>
+
       <form className="tac-notes-form" onSubmit={handleSaveNotes}>
         <input
           type="text"
@@ -127,7 +200,7 @@ const TeacherAvailabilityCard = ({ user, onUpdated }) => {
           maxLength={240}
         />
         <button type="submit" className="tac-save-btn" disabled={saving}>
-          <FaSave /> {saving ? 'Guardando...' : 'Guardar nota'}
+          <FaSave /> {saving ? 'Guardando...' : 'Guardar etapa, horas y nota'}
         </button>
       </form>
 
