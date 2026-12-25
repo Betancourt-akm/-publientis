@@ -454,7 +454,7 @@ const JobDetail = () => {
                 type="button"
                 className="job-detail__apply-btn job-detail__apply-btn--full"
               >
-                <FaPaperPlane /> Postularme con mi perfil y procesos
+                <FaPaperPlane /> Postularme
               </button>
             </ActionGate>
           )}

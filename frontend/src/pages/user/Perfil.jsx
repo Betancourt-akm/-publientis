@@ -282,7 +282,6 @@ const Perfil = () => {
         {/* Header */}
         <div className="mb-8">
           <h1 className="text-3xl font-bold text-gray-900 mb-2">Mi perfil</h1>
-          <p className="text-gray-600">Gestiona tu información personal y configuración de cuenta</p>
         </div>
 
         <ProfileProcessesProgress user={user} />
@@ -670,10 +669,6 @@ const Perfil = () => {
               <h3 className="text-lg font-semibold text-gray-900 mb-2">
                 Genera tu CV profesional
               </h3>
-              <p className="text-gray-600 mb-4">
-                Descarga tu currículum profesional en formato PDF con toda tu información académica, 
-                experiencia profesional y portafolio en un diseño institucional.
-              </p>
               <button
                 onClick={() => setShowCVGenerator(true)}
                 className="flex items-center gap-2 px-6 py-3 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors shadow-md"

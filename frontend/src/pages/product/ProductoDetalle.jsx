@@ -132,7 +132,7 @@ const ProductoDetalle = () => {
     return (
       <div className="flex justify-center items-center min-h-screen bg-gray-50">
         <div className="text-center">
-          <div className="animate-spin rounded-full h-20 w-20 border-b-4 border-[#F2B705] mx-auto mb-4"></div>
+          <div className="animate-spin rounded-full h-20 w-20 border-b-4 border-[#1F3C88] mx-auto mb-4"></div>
           <p className="text-gray-600 font-medium">Cargando producto...</p>
         </div>
       </div>
@@ -254,8 +254,8 @@ const ProductoDetalle = () => {
                       }}
                       className={`cursor-pointer border-3 rounded-xl overflow-hidden transition-colors duration-300 transform ${
                         selectedImage === index 
-                          ? 'border-[#F2B705] shadow-lg ring-2 ring-[#F2B705]/30' 
-                          : 'border-gray-200 hover:border-[#F2B705] shadow-md hover:shadow-xl'
+                          ? 'border-[#1F3C88] shadow-lg ring-2 ring-[#1F3C88]/30' 
+                          : 'border-gray-200 hover:border-[#1F3C88] shadow-md hover:shadow-xl'
                       }`}
                     >
                       <img
@@ -274,7 +274,7 @@ const ProductoDetalle = () => {
                   <FaShieldAlt className="text-green-600 text-2xl mx-auto mb-2" />
                   <p className="text-xs font-semibold text-green-800">Compra Segura</p>
                 </div>
-                <div className="bg-[#FEF8E3] p-4 rounded-xl text-center border border-[#F2B705]/20">
+                <div className="bg-[#F6F7F9] p-4 rounded-xl text-center border border-[#1F3C88]/20">
                   <FaTruck className="text-[#1F3C88] text-2xl mx-auto mb-2" />
                   <p className="text-xs font-semibold text-[#1F3C88]">Envío Rápido</p>
                 </div>
@@ -294,7 +294,7 @@ const ProductoDetalle = () => {
                 {/* Editorial y categoría */}
                 <div className="flex items-center gap-2 mb-3">
                   {product.brand && (
-                    <span className="text-sm font-semibold text-[#1F3C88] bg-[#FEF8E3] px-3 py-1 rounded-full">
+                    <span className="text-sm font-semibold text-[#1F3C88] bg-[#F6F7F9] px-3 py-1 rounded-full">
                       {product.brand}
                     </span>
                   )}
@@ -331,7 +331,7 @@ const ProductoDetalle = () => {
               </div>
 
               {/* Precio */}
-              <div className="bg-[#FEF8E3] p-6 rounded-2xl mb-6 border border-[#F2B705]/20">
+              <div className="bg-[#F6F7F9] p-6 rounded-2xl mb-6 border border-[#1F3C88]/20">
                 {discountPercentage > 0 ? (
                   <>
                     <div className="flex items-baseline gap-3 mb-2">
@@ -391,7 +391,7 @@ const ProductoDetalle = () => {
                       type="number"
                       value={quantity}
                       onChange={(e) => setQuantity(Math.max(1, Math.min(product.stock, parseInt(e.target.value) || 1)))}
-                      className="w-24 text-center text-xl font-bold border-2 border-gray-200 rounded-xl py-3 focus:ring-4 focus:ring-[#F2B705]/20 focus:border-[#F2B705] transition-colors"
+                      className="w-24 text-center text-xl font-bold border-2 border-gray-200 rounded-xl py-3 focus:ring-4 focus:ring-[#1F3C88]/20 focus:border-[#1F3C88] transition-colors"
                       min="1"
                       max={product.stock}
                     />
@@ -436,7 +436,7 @@ const ProductoDetalle = () => {
 
               {/* Información de envío */}
               <div className="space-y-3">
-                <div className="flex items-start gap-3 p-4 bg-[#FEF8E3] rounded-xl border border-[#F2B705]/20">
+                <div className="flex items-start gap-3 p-4 bg-[#F6F7F9] rounded-xl border border-[#1F3C88]/20">
                   <FaTruck className="text-[#1F3C88] text-xl mt-1 flex-shrink-0" />
                   <div>
                     <p className="font-semibold text-[#1F3C88] mb-1">Envío gratis</p>

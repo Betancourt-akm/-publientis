@@ -93,10 +93,10 @@ const OrdenDetalle = () => {
 
   const getStatusIcon = (status) => {
     const icons = {
-      'Pendiente': <FaBox className="text-[#F2B705]" />,
+      'Pendiente': <FaBox className="text-[#1F3C88]" />,
       'Procesando': <FaClipboard className="text-[#1F3C88]" />,
       'Enviado': <FaTruck className="text-purple-600" />,
-      'En Camino': <FaTruck className="text-[#F2B705]" />,
+      'En Camino': <FaTruck className="text-[#1F3C88]" />,
       'Entregado': <FaCheckCircle className="text-green-600" />,
       'Cancelado': <FaTimesCircle className="text-red-600" />,
     };
@@ -141,7 +141,7 @@ const OrdenDetalle = () => {
       actions.push({
         text: 'Calificar compra',
         icon: <FaStar />,
-        className: 'bg-[#F2B705] hover:bg-[#D69E00]',
+        className: 'bg-[#1F3C88] hover:bg-[#4A5366]',
         action: () => toast.info('Sistema de calificación próximamente')
       });
     }
@@ -180,7 +180,7 @@ const OrdenDetalle = () => {
   if (loading) {
     return (
       <div className="flex justify-center items-center min-h-screen">
-        <div className="animate-spin rounded-full h-16 w-16 border-b-2 border-[#F2B705]"></div>
+        <div className="animate-spin rounded-full h-16 w-16 border-b-2 border-[#1F3C88]"></div>
       </div>
     );
   }
@@ -197,7 +197,7 @@ const OrdenDetalle = () => {
       <div className="mb-8">
         <button
           onClick={() => navigate('/mis-ordenes')}
-          className="text-[#1F3C88] hover:text-[#F2B705] mb-4 font-medium"
+          className="text-[#1F3C88] hover:text-[#1F3C88] mb-4 font-medium"
         >
           ← Volver a Mis Órdenes
         </button>
@@ -222,15 +222,15 @@ const OrdenDetalle = () => {
                       {/* Línea conectora */}
                       {index < 4 && (
                         <div className={`absolute top-5 left-1/2 w-full h-1 ${
-                          step.completed ? 'bg-[#F2B705]' : 'bg-gray-200'
+                          step.completed ? 'bg-[#1F3C88]' : 'bg-gray-200'
                         }`} style={{ zIndex: 0 }} />
                       )}
                       
                       {/* Icono */}
                       <div className={`w-10 h-10 rounded-full flex items-center justify-center relative z-10 ${
-                        step.completed ? 'bg-[#F2B705] text-white' : 'bg-gray-200 text-gray-500'
+                        step.completed ? 'bg-[#1F3C88] text-white' : 'bg-gray-200 text-gray-500'
                       } ${
-                        step.current ? 'ring-4 ring-[#FEF8E3]' : ''
+                        step.current ? 'ring-4 ring-[#F6F7F9]' : ''
                       }`}>
                         <Icon className="text-lg" />
                       </div>
@@ -248,7 +248,7 @@ const OrdenDetalle = () => {
             </div>
 
             {/* Estado actual destacado */}
-            <div className="bg-[#FEF8E3] border border-[#F2B705]/30 p-4 rounded-lg mb-4">
+            <div className="bg-[#F6F7F9] border border-[#1F3C88]/30 p-4 rounded-lg mb-4">
               <div className="flex items-center gap-3">
                 <div className="text-3xl">
                   {getStatusIcon(order.orderStatus)}
@@ -271,7 +271,7 @@ const OrdenDetalle = () => {
                       navigator.clipboard.writeText(order.trackingNumber);
                       toast.success('Copiado al portapapeles');
                     }}
-                    className="text-[#F2B705] hover:text-[#D69E00] text-sm font-medium"
+                    className="text-[#1F3C88] hover:text-[#4A5366] text-sm font-medium"
                   >
                     Copiar
                   </button>

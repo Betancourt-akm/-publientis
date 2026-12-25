@@ -31,15 +31,15 @@
   background: transparent;
 }
 
-/* Trazo de resaltador bajo la sección actual */
+/* Línea bajo la sección actual */
 .header-nav-link--active::after {
   content: '';
   position: absolute;
   left: 10px;
   right: 10px;
   bottom: 4px;
-  height: 4px;
-  background: var(--marker-400);
+  height: 2px;
+  background: var(--ink-600);
 }
 
 .header-concierge-btn {
@@ -62,7 +62,7 @@
 
 .header-concierge-btn svg {
   font-size: 1.0625rem;
-  color: var(--green-600);
+  color: var(--gray-600);
 }
 
 .header-concierge-btn:hover {

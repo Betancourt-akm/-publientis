@@ -72,7 +72,6 @@ const TalentoCard = ({ talent, onAction, jobOfferId }) => {
 
   const rating = talent.evaluations?.averageRating?.toFixed(1);
   const evalCount = talent.evaluations?.count || 0;
-  const emphasis = talent.emphasis || talent.pedagogicalEmphasis || talent.tags || [];
   const cl = talent.verificationChecklist || {};
   const hasFullChecklist = Boolean(
     cl.academicSupportVerified && cl.backgroundCheckVerified && cl.childProtectionCheckVerified
@@ -96,17 +95,7 @@ const TalentoCard = ({ talent, onAction, jobOfferId }) => {
   const headline = talent.headline || talent.academicProgramRef?.name || talent.educationSummary?.field ||
     talent.educationSummary?.degree || 'Programa sin especificar';
   const school = uniBadge || talent.facultyRef?.name || talent.legacyFaculty || talent.educationSummary?.institution;
-  const evidence = [
-    talent.portfolioFileCount > 0 && `${talent.portfolioFileCount} ${talent.portfolioFileCount === 1 ? 'archivo' : 'archivos'}`,
-    talent.experienceCount > 0 && `${talent.experienceCount} ${talent.experienceCount === 1 ? 'experiencia' : 'experiencias'}`
-  ].filter(Boolean).join(', ');
-  const facts = [
-    school && ['Universidad', school],
-    stageLabel && ['Etapa', stageLabel],
-    practiceHours > 0 && ['Horas en aula', practiceHours],
-    emphasis.length > 0 && ['Énfasis', emphasis.slice(0, 3).join(', ') + (emphasis.length > 3 ? ` y ${emphasis.length - 3} más` : '')],
-    evidence && ['Portafolio', evidence]
-  ].filter(Boolean);
+  const facts = [school, stageLabel, practiceHours > 0 && `${practiceHours} h en aula`].filter(Boolean);
 
   return (
     <article onClick={goToProfile} className="tc">
@@ -120,7 +109,16 @@ const TalentoCard = ({ talent, onAction, jobOfferId }) => {
           }}
         />
         <div className="min-w-0">
-          <h3 className="tc__name">{talent.name}</h3>
+          <h3 className="tc__name">
+            {talent.name}
+            {isVerified && (
+              <FaCheckCircle
+                role="img"
+                aria-label="Perfil verificado"
+                title={`Perfil verificado${verifiedItems.length > 0 ? `: ${verifiedItems.join(', ')}` : ''}`}
+              />
+            )}
+          </h3>
           <p className="tc__headline">{headline}</p>
         </div>
         {rating && (
@@ -130,27 +128,8 @@ const TalentoCard = ({ talent, onAction, jobOfferId }) => {
         )}
       </div>
 
-      {isVerified && (
-        <p className="tc__verified">
-          <FaCheckCircle aria-hidden="true" />
-          <span>Perfil verificado{verifiedItems.length > 0 && `: ${verifiedItems.join(', ').toLowerCase().replace('ley', 'Ley')}`}</span>
-        </p>
-      )}
-
-      <dl className="tc__facts">
-        {availBadges.length > 0 && (
-          <div>
-            <dt>Disponible para</dt>
-            <dd><span className="tc__avail">{availBadges.join(', ')}</span></dd>
-          </div>
-        )}
-        {facts.map(([label, value]) => (
-          <div key={label}>
-            <dt>{label}</dt>
-            <dd>{value}</dd>
-          </div>
-        ))}
-      </dl>
+      {facts.length > 0 && <p className="tc__facts">{facts.join(' · ')}</p>}
+      {availBadges.length > 0 && <p className="tc__avail">{availBadges.join(', ')}</p>}
 
       <div className="tc__foot">
         <button type="button" onClick={(e) => { e.stopPropagation(); goToProfile(); }} className="tc__view">

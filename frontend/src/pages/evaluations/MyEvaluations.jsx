@@ -138,7 +138,6 @@ const MyEvaluations = () => {
           <div className="header-content">
             <div>
               <h1>Mis evaluaciones</h1>
-              <p>Gestiona y revisa tus evaluaciones de prácticas profesionales</p>
             </div>
           </div>
 

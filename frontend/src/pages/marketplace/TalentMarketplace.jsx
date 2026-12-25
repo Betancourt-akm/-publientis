@@ -9,7 +9,6 @@ import axiosInstance from '../../utils/axiosInstance';
 import SEO from '../../components/SEO';
 import {
   CAREER_STAGE_OPTIONS,
-  ENTITY_TYPE_OPTIONS,
   EDU_UNIVERSITY_OPTIONS
 } from '../../common/eduTaxonomy';
 import TalentoCard from '../../components/marketplace/TalentoCard';
@@ -56,7 +55,6 @@ const TalentMarketplace = () => {
 
   const [featuredTalent, setFeaturedTalent] = useState([]);
   const [featuredJobs, setFeaturedJobs] = useState([]);
-  const [stats, setStats] = useState({ totalTalent: 0, totalJobs: 0, totalOrgs: 0, verifiedTalent: 0 });
   const [contentLoading, setContentLoading] = useState(true);
   const [loadError, setLoadError] = useState('');
 
@@ -80,7 +78,6 @@ const TalentMarketplace = () => {
 
   useEffect(() => {
     fetchFeaturedContent();
-    fetchStats();
     fetchPrograms();
   }, [studentShowcaseEnabled, academicAndJobsEnabled]);
 
@@ -118,15 +115,6 @@ const TalentMarketplace = () => {
       setLoadError('Ocurrió un error al cargar el contenido. Intenta nuevamente.');
     } finally {
       setContentLoading(false);
-    }
-  };
-
-  const fetchStats = async () => {
-    try {
-      const { data } = await axiosInstance.get('/api/marketplace/stats');
-      if (data.stats) setStats(data.stats);
-    } catch (error) {
-      console.error('Error cargando stats:', error);
     }
   };
 
@@ -252,12 +240,8 @@ const TalentMarketplace = () => {
           <div className="mp-hero__split">
             <div className="mp-hero__text">
               <h1 className="mp-hero__title">
-                Encuentra practicantes y licenciados en educación para tu colegio, jardín o academia
+                Profes y practicantes para tu colegio
               </h1>
-              <p className="mp-hero__sub">
-                Reunimos talento de la UdeA, la UPB, la San Buenaventura y la UNAL Medellín para prácticas
-                académicas, cobertura docente en 24 horas y contratación directa.
-              </p>
 
               <div className="mp-hero__cta-row">
                 <a
@@ -266,11 +250,11 @@ const TalentMarketplace = () => {
                   rel="noopener noreferrer"
                   className="mp-hero__cta mp-hero__cta--primary"
                 >
-                  <FaWhatsapp aria-hidden="true" /> Pedir un profe por WhatsApp
+                  <FaWhatsapp aria-hidden="true" /> Pedir un profe
                 </a>
                 {academicAndJobsEnabled && (
                   <Link to="/jobs?type=practica" className="mp-hero__cta mp-hero__cta--outline">
-                    Ver prácticas y empleos
+                    Ver empleos
                   </Link>
                 )}
               </div>
@@ -278,7 +262,7 @@ const TalentMarketplace = () => {
                 to={user?.role === 'ORGANIZATION' ? '/jobs/create' : '/sign-up?role=ORGANIZATION'}
                 className="mp-hero__textlink"
               >
-                {user?.role === 'ORGANIZATION' ? 'Publicar vacante o práctica' : 'Registrar mi colegio o entidad'}
+                {user?.role === 'ORGANIZATION' ? 'Publicar vacante' : 'Registrar mi colegio'}
               </Link>
             </div>
             <WeekTimetable />
@@ -322,8 +306,8 @@ const TalentMarketplace = () => {
                   aria-label="Qué buscas"
                   placeholder={
                     searchScope === 'talent'
-                      ? 'Área, habilidad o programa'
-                      : 'Cargo, área o programa'
+                      ? 'Área o programa'
+                      : 'Cargo o área'
                   }
                   className="mp-dual-search__input"
                 />
@@ -340,7 +324,7 @@ const TalentMarketplace = () => {
                   type="text"
                   value={locationQuery}
                   onChange={e => setLocationQuery(e.target.value)}
-                  placeholder="Ciudad o modalidad"
+                  placeholder="Ciudad"
                   aria-label="Ciudad o modalidad"
                   className="mp-dual-search__input"
                   list="mp-location-suggestions"
@@ -369,15 +353,15 @@ const TalentMarketplace = () => {
                 >
                   {academicAndJobsEnabled && (
                     <>
-                      <option value="all_jobs">Todas las prácticas y empleos</option>
-                      <option value="reemplazo_urgente">Cobertura docente en 24 horas</option>
+                      <option value="all_jobs">Todos los tipos</option>
+                      <option value="reemplazo_urgente">Suplencia en 24 horas</option>
                       <option value="practica_patrocinada">Práctica con patrocinio</option>
                       <option value="practica_academica">Práctica sin patrocinio</option>
                       <option value="empleo">Empleo directo</option>
                     </>
                   )}
                   {studentShowcaseEnabled && (
-                    <option value="talent">Talento y procesos</option>
+                    <option value="talent">Talento</option>
                   )}
                 </select>
               </div>
@@ -489,90 +473,10 @@ const TalentMarketplace = () => {
         </div>
       </section>
 
-      {/* Solo se muestran cifras reales y distintas de cero */}
-      {(stats.totalTalent > 0 || stats.totalJobs > 0 || stats.totalOrgs > 0) && (
-        <p className="mp-stats">
-          {[
-            stats.totalTalent > 0 && [stats.totalTalent, stats.totalTalent === 1 ? 'perfil docente' : 'perfiles docentes'],
-            stats.totalJobs > 0 && [stats.totalJobs, stats.totalJobs === 1 ? 'oportunidad activa' : 'oportunidades activas'],
-            stats.totalOrgs > 0 && [stats.totalOrgs, stats.totalOrgs === 1 ? 'institución' : 'instituciones']
-          ].filter(Boolean).map(([value, label]) => (
-            <span key={label}><strong>{value}</strong> {label}</span>
-          ))}
-        </p>
-      )}
 
       {/* ── MAIN CONTENT ── */}
       <div className="mp-content">
 
-        {/* BLOQUE DOS CAMINOS PARA COLEGIOS E INSTITUCIONES */}
-        <section className="mp-paths" aria-label="Dos caminos para colegios e instituciones">
-          <h2 className="mp-heading">Dos caminos para colegios y entidades</h2>
-          <div className="mp-paths__grid">
-            <article className="mp-paths__card">
-              <h3>Contratar o cubrir una clase ya</h3>
-              <p>
-                Suplencias en 24 horas, horas cátedra o vacantes de planta con licenciados y profesionales
-                verificados, sin trámites universitarios previos.
-              </p>
-              <div className="mp-paths__actions">
-                <a
-                  href={WHATSAPP_CONCIERGE_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mp-btn mp-btn--primary"
-                >
-                  <FaWhatsapp aria-hidden="true" /> Pedir por WhatsApp
-                </a>
-                {academicAndJobsEnabled && (
-                  <Link to="/jobs?urgent=true" className="mp-btn mp-btn--quiet">
-                    Ver cobertura docente
-                  </Link>
-                )}
-              </div>
-            </article>
-
-            <article className="mp-paths__card">
-              <h3>Recibir practicantes con su facultad</h3>
-              <p>
-                Revisa planes de aula y evidencias, preselecciona en Publientis y sigue la guía para formalizar la
-                carta o el convenio. Con o sin patrocinio.
-              </p>
-              <div className="mp-paths__actions">
-                {academicAndJobsEnabled && (
-                  <Link to="/jobs?type=practica" className="mp-btn mp-btn--primary">
-                    Explorar prácticas
-                  </Link>
-                )}
-                <Link to="/contacto" className="mp-btn mp-btn--quiet">
-                  Solicitar guía de convenio
-                </Link>
-              </div>
-            </article>
-          </div>
-        </section>
-
-        {/* Accesos por tipo de institución y universidad */}
-        {academicAndJobsEnabled && (
-          <section className="mp-index" aria-label="Oportunidades por institución y universidad">
-            <div>
-              <h2>Oportunidades por institución</h2>
-              <ul>
-                {ENTITY_TYPE_OPTIONS.map((ent) => (
-                  <li key={ent.value}><Link to={`/jobs?entityType=${ent.value}`}>{ent.label}</Link></li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <h2>Oportunidades por universidad</h2>
-              <ul>
-                {EDU_UNIVERSITY_OPTIONS.map((uni) => (
-                  <li key={uni.value}><Link to={`/jobs?institution=${uni.value}`}>{uni.label}</Link></li>
-                ))}
-              </ul>
-            </div>
-          </section>
-        )}
 
         {loadError && (
           <div className="mp-error-banner" role="alert">
@@ -592,11 +496,8 @@ const TalentMarketplace = () => {
           <div className="mp-section__header">
             <div>
               <h2 className="mp-section__title">
-                {hasSearched && activeTab === 'talent' ? `Talento: ${searchResults.length} ${searchResults.length === 1 ? 'resultado' : 'resultados'}` : 'Talento disponible'}
+                {hasSearched && activeTab === 'talent' ? `Talento: ${searchResults.length} ${searchResults.length === 1 ? 'resultado' : 'resultados'}` : 'Talento'}
               </h2>
-              <p className="mp-section__sub">
-                Practicantes, tesistas y egresados
-              </p>
             </div>
             {!hasSearched && (
               <Link to="/jobs" className="mp-section__link">
@@ -634,11 +535,8 @@ const TalentMarketplace = () => {
           <div className="mp-section__header">
             <div>
               <h2 className="mp-section__title">
-                {hasSearched && activeTab === 'jobs' ? `Oportunidades: ${searchResults.length} ${searchResults.length === 1 ? 'resultado' : 'resultados'}` : 'Oportunidades abiertas'}
+                {hasSearched && activeTab === 'jobs' ? `Oportunidades: ${searchResults.length} ${searchResults.length === 1 ? 'resultado' : 'resultados'}` : 'Empleos y prácticas'}
               </h2>
-              <p className="mp-section__sub">
-                Prácticas, empleos, voluntariados e investigación
-              </p>
             </div>
             {!hasSearched && (
               <Link to="/jobs" className="mp-section__link">
@@ -674,71 +572,13 @@ const TalentMarketplace = () => {
         </section>
         )}
 
-        {/* Cómo funciona */}
-        <section className="mp-how">
-          <h2 className="mp-heading">Cómo funciona</h2>
-          <ol className="mp-how__list">
-            <li>
-              <h3>Crea tu perfil</h3>
-              <p>Sube tu portafolio, certificaciones y experiencias. Tu universidad puede verificar tu perfil.</p>
-            </li>
-            <li>
-              <h3>Conecta</h3>
-              <p>Los colegios te encuentran, o tú buscas las oportunidades que encajan con tu perfil.</p>
-            </li>
-            <li>
-              <h3>Vincúlate</h3>
-              <p>Postúlate, recibe invitaciones directas y sigue cada proceso hasta la práctica o el contrato.</p>
-            </li>
-          </ol>
-        </section>
-
-        {/* Para quién */}
-        <section className="mp-forwho">
-          <h2 className="mp-heading">Qué puedes hacer aquí</h2>
-          <div className="mp-forwho__grid">
-            <div>
-              <h3>Si eres egresado</h3>
-              <ul>
-                <li>Publica tu portafolio profesional</li>
-                <li>Obtén verificación institucional</li>
-                <li>Recibe invitaciones directas</li>
-                <li>Descarga tu CV en PDF</li>
-              </ul>
-              <Link to="/sign-up?role=STUDENT" className="mp-link">Registrar mi perfil</Link>
-            </div>
-            <div>
-              <h3>Si eres practicante</h3>
-              <ul>
-                <li>Busca prácticas con o sin patrocinio</li>
-                <li>Muestra tus procesos y evidencias</li>
-                <li>Aplica con o sin convenio universitario</li>
-                <li>Recibe seguimiento y evaluación</li>
-              </ul>
-              <Link to="/jobs?type=practica" className="mp-link">Buscar práctica</Link>
-            </div>
-            <div>
-              <h3>Si representas un colegio o entidad</h3>
-              <ul>
-                <li>Revisa procesos y evidencias</li>
-                <li>Publica prácticas o empleo directo</li>
-                <li>Guarda candidatos y descarga su CV</li>
-                <li>Evalúa el desempeño al terminar</li>
-              </ul>
-              <Link to={user?.role === 'ORGANIZATION' ? '/jobs/create' : '/sign-up?role=ORGANIZATION'} className="mp-link">
-                Publicar oportunidad
-              </Link>
-            </div>
-          </div>
-        </section>
 
         {/* COMMUNITY HINT — solo visible si el módulo social está activo */}
         {socialNetworkEnabled && (
           <section className="mp-community">
             <div className="mp-community__inner">
               <div>
-                <h3>Además, una comunidad académica activa</h3>
-                <p>Comparte publicaciones, proyectos, investigaciones y conecta con colegas de tu área.</p>
+                <h3>Comunidad académica</h3>
               </div>
               <Link to={user ? '/comunidad' : '/sign-up'} className="mp-community__btn">
                 Explorar comunidad

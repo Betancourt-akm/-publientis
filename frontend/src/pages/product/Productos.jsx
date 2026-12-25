@@ -280,7 +280,7 @@ const Productos = () => {
                 <div className="flex gap-2">
                   <button
                     onClick={() => handleAddToCart(product._id)}
-                    className="flex-1 bg-[#F2B705] text-white py-2 rounded-lg hover:bg-[#D69E00] transition-colors flex items-center justify-center gap-2"
+                    className="flex-1 bg-[#1F3C88] text-white py-2 rounded-lg hover:bg-[#4A5366] transition-colors flex items-center justify-center gap-2"
                     disabled={product.stock === 0}
                   >
                     <FaShoppingCart />

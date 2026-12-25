@@ -7,11 +7,11 @@ import './MyApplications.css';
 
 const STATUS_CONFIG = {
   postulado: { label: 'Postulado', color: '#1F3C88', icon: <FaClock />, step: 1 },
-  en_revision: { label: 'Perfil y procesos revisados', color: '#D69E00', icon: <FaEye />, step: 2 },
+  en_revision: { label: 'Perfil y procesos revisados', color: '#4A5366', icon: <FaEye />, step: 2 },
   preseleccionado: { label: 'Perfil y procesos revisados', color: '#6C86C6', icon: <FaCheckCircle />, step: 2 },
   entrevista: { label: 'En entrevista / prueba', color: '#4562AE', icon: <FaBriefcase />, step: 3 },
-  aceptado: { label: 'Seleccionado / convenio', color: '#25804F', icon: <FaCheckCircle />, step: 4 },
-  rechazado: { label: 'Proceso finalizado', color: '#C8372D', icon: <FaTimesCircle />, step: 4, closed: true },
+  aceptado: { label: 'Seleccionado / convenio', color: '#1F3C88', icon: <FaCheckCircle />, step: 4 },
+  rechazado: { label: 'Proceso finalizado', color: '#A8443B', icon: <FaTimesCircle />, step: 4, closed: true },
   retirado: { label: 'Proceso finalizado (retirado)', color: '#5B6579', icon: <FaUndo />, step: 4, closed: true }
 };
 

@@ -201,9 +201,7 @@
   font-weight: 600;
 }
 
-.job-detail__info-value--deadline {
-  color: var(--marker-500);
-}
+.job-detail__info-value--deadline { font-weight: 600; }
 
 /* Apply */
 .job-detail__apply-btn {
@@ -495,7 +493,6 @@
 .job-detail__description p { max-width: 42rem; font-size: 1.0625rem; line-height: 1.65; }
 .job-detail__check { color: var(--gray-400); }
 .job-detail__info-card { border: 1px solid var(--line); box-shadow: none; }
-.job-detail__info-value--deadline { width: fit-content; padding: 0 6px; background: var(--marker-300); color: var(--gray-900); }
 
 @media (max-width: 768px) {
   .job-detail { padding: 20px 16px 64px; }

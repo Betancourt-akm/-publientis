@@ -11,11 +11,11 @@ import './JobApplicants.css';
 
 const STATUS_CONFIG = {
   postulado: { label: 'Postulado', color: '#1F3C88', next: ['en_revision', 'rechazado'] },
-  en_revision: { label: 'En revisión', color: '#D69E00', next: ['preseleccionado', 'rechazado'] },
+  en_revision: { label: 'En revisión', color: '#4A5366', next: ['preseleccionado', 'rechazado'] },
   preseleccionado: { label: 'Preseleccionado', color: '#6C86C6', next: ['entrevista', 'rechazado'] },
   entrevista: { label: 'Entrevista', color: '#4562AE', next: ['aceptado', 'rechazado'] },
-  aceptado: { label: 'Aceptado', color: '#25804F', next: [] },
-  rechazado: { label: 'Rechazado', color: '#C8372D', next: [] },
+  aceptado: { label: 'Aceptado', color: '#1F3C88', next: [] },
+  rechazado: { label: 'Rechazado', color: '#A8443B', next: [] },
   retirado: { label: 'Retirado', color: '#6E788C', next: [] }
 };
 

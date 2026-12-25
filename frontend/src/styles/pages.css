@@ -93,7 +93,7 @@
 .about-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 72px; align-items: center; }
 .about-hero .week { box-shadow: none; border: 1px solid var(--line); }
 .about-rows { margin-top: 28px; border-bottom: 1px solid var(--line); }
-.about-rows > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) 12rem; gap: 32px; align-items: baseline; padding: 22px 0; border-top: 1px solid var(--line); }
+.about-rows > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px; align-items: baseline; padding: 22px 0; border-top: 1px solid var(--line); }
 .about-rows p { margin: 0; max-width: 34rem; line-height: 1.55; color: var(--gray-600); }
 
 @media (max-width: 860px) {
@@ -108,16 +108,15 @@
 }
 
 /* Pie de página */
-.footer { background: var(--ink-900); color: var(--ink-200); }
+.footer { background: #fff; border-top: 1px solid var(--line); color: var(--gray-600); }
 .footer__inner { max-width: 1200px; margin: 0 auto; padding: 56px 24px 32px; }
 .footer__top { display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr)); gap: 40px; }
-.footer__brand { display: flex; align-items: center; gap: 10px; color: #fff; font-family: var(--font-heading); font-size: 1.375rem; font-weight: 600; }
-.footer__brand svg { color: var(--marker-400); }
-.footer__about { max-width: 22rem; margin: 14px 0 0; line-height: 1.55; }
-.footer h2 { margin: 0 0 8px; font-size: 1rem; font-weight: 600; color: #fff; }
-.footer li a { display: inline-block; padding: 6px 0; color: var(--ink-200); text-decoration: none; }
-.footer a:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
-.footer__end { margin: 48px 0 0; padding-top: 20px; border-top: 1px solid var(--ink-700); font-size: 0.875rem; color: var(--ink-300); }
+.footer__brand { display: flex; align-items: center; gap: 10px; color: var(--gray-900); font-family: var(--font-heading); font-size: 1.375rem; font-weight: 600; }
+.footer__brand svg { color: var(--ink-600); }
+.footer h2 { margin: 0 0 8px; font-size: 0.9375rem; font-weight: 600; color: var(--gray-900); }
+.footer li a { display: inline-block; padding: 6px 0; color: var(--gray-600); text-decoration: none; }
+.footer a:hover { color: var(--gray-900); text-decoration: underline; text-underline-offset: 3px; }
+.footer__end { margin: 48px 0 0; padding-top: 20px; border-top: 1px solid var(--line); font-size: 0.875rem; color: var(--gray-500); }
 
 @media (max-width: 860px) {
   .footer__inner { padding: 40px 16px 28px; }

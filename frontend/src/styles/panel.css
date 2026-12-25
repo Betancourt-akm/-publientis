@@ -80,9 +80,7 @@ main .kpi-card :is(.kpi-trend, .kpi-content > small) {
 
 /* Lo que espera una acción se resalta; el resto se queda en tinta. */
 main .admin-control-panel .kpi-card.warning .kpi-value {
-  padding: 0 0.25em;
-  margin-left: -0.25em;
-  background: var(--marker-300);
+  color: var(--ink-600);
 }
 
 main .admin-control-panel .kpi-card.danger .kpi-value {

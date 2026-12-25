@@ -1,11 +1,10 @@
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { FaCheckCircle } from 'react-icons/fa';
-import { CAREER_STAGE_SHORT, ENTITY_TYPE_LABELS } from '../../common/eduTaxonomy';
 import './VacanteCard.css';
 
 const getTypeLabel = (type, compensation, isUrgentReplacement) => {
-  if (isUrgentReplacement) return 'Cobertura docente en 24 horas';
+  if (isUrgentReplacement) return 'Suplencia en 24 horas';
   if (type === 'practica') {
     return compensation?.type === 'remunerada' ? 'Práctica con patrocinio' : 'Práctica académica';
   }
@@ -29,18 +28,18 @@ const formatTimeAgo = (date) => {
 };
 
 const formatCompensation = (compensation, type) => {
-  if (!compensation) return 'Apoyo / salario a convenir';
+  if (!compensation) return 'A convenir';
   if (compensation.type === 'no_remunerada') {
     return type === 'practica' ? 'Práctica sin patrocinio' : 'No remunerada';
   }
-  if (compensation.type === 'por_definir') return 'Apoyo / salario a convenir';
+  if (compensation.type === 'por_definir') return 'A convenir';
   if (compensation.amount > 0) {
     const formatted = new Intl.NumberFormat('es-CO', {
       style: 'currency',
       currency: compensation.currency || 'COP',
       maximumFractionDigits: 0
     }).format(compensation.amount);
-    return type === 'practica' ? `Apoyo: ${formatted}` : `Salario: ${formatted}`;
+    return formatted;
   }
   return type === 'practica' ? 'Con apoyo económico' : 'Remunerada';
 };
@@ -68,29 +67,13 @@ const VacanteCard = ({ vacancy, onAction }) => {
   const compensation = formatCompensation(vacancy.compensation, type);
   const duration = formatDuration(vacancy.duration);
   const location = formatLocation(vacancy.location);
-  const tags = vacancy.tags || [];
-  const targetPrograms = vacancy.targetPrograms || [];
-  const targetFaculties = vacancy.targetFaculties || [];
   const isVerifiedOrg = vacancy.organization?.profileStatus === 'verified';
-  const stageBadge = CAREER_STAGE_SHORT[vacancy.targetStage] || '';
-  const entityBadge = ENTITY_TYPE_LABELS[vacancy.organizationType || vacancy.organization?.organizationType] || '';
   const deadline = vacancy.applicationDeadline ? new Date(vacancy.applicationDeadline) : null;
   const isExpiringSoon = deadline && (deadline - new Date()) < 7 * 24 * 60 * 60 * 1000 && deadline > new Date();
-
-  const agreement = vacancy.university
-    ? (typeof vacancy.university === 'object' && vacancy.university.name ? `Convenio con ${vacancy.university.name}` : 'Con convenio')
-    : '';
-  const programs = targetPrograms.length > 0
-    ? targetPrograms.slice(0, 2).map((p) => (typeof p === 'string' ? p : p.name))
-    : targetFaculties.slice(0, 2);
   const facts = [
     location,
     duration,
-    vacancy.slots > 1 && `${vacancy.slots} vacantes`,
-    stageBadge,
-    agreement,
-    ...programs,
-    ...tags.slice(0, 3)
+    vacancy.slots > 1 && `${vacancy.slots} vacantes`
   ].filter(Boolean);
 
   return (
@@ -114,16 +97,7 @@ const VacanteCard = ({ vacancy, onAction }) => {
           vacancy.organization?.name || 'Institución'
         )}
         {isVerifiedOrg && <FaCheckCircle role="img" aria-label="Institución verificada" title="Institución verificada" />}
-        {entityBadge && `, ${entityBadge}`}
       </p>
-
-      {vacancy.description && (
-        <p className="vacante-card__desc">
-          {vacancy.description.length > 130
-            ? `${vacancy.description.substring(0, 130).trim()}…`
-            : vacancy.description}
-        </p>
-      )}
 
       <p className="vacante-card__pay">{compensation}</p>
       <p className="vacante-card__facts">{facts.join(' · ')}</p>
@@ -131,7 +105,6 @@ const VacanteCard = ({ vacancy, onAction }) => {
       <div className="vacante-card__foot">
         <span>
           {formatTimeAgo(vacancy.createdAt)}
-          {vacancy.applicationCount > 0 && ` · ${vacancy.applicationCount} ${vacancy.applicationCount === 1 ? 'postulación' : 'postulaciones'}`}
         </span>
         {isExpiringSoon && <span className="vacante-card__soon">Cierra pronto</span>}
       </div>

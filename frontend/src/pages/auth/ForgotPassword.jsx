@@ -58,7 +58,7 @@ const ForgotPassword = () => {
         <section id='forgot-password' className='auth'>
             <div className='auth__inner'>
                 <h1 className='auth__title'>Recupera tu contraseña</h1>
-                <p className='auth__lead'>Escribe el correo de tu cuenta y te enviaremos un enlace para crear una nueva.</p>
+                <p className='auth__lead'>Te enviaremos un enlace a tu correo.</p>
                 <form onSubmit={handleSubmit} className='auth__form'>
                     <div className='field'>
                         <label htmlFor='email'>Correo electrónico</label>

@@ -91,7 +91,6 @@ const AdminManualData = () => {
       <div className="admin-manual-data__hero">
         <div>
           <h1>Gestión manual de convenios y plazas</h1>
-          <p>Administra instituciones, vacantes pedagógicas y tags de especialidad sin depender de datos estáticos.</p>
         </div>
         <div className="admin-manual-data__summary-grid">
           <div className="admin-manual-data__summary-card">

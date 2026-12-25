@@ -51,19 +51,19 @@ const MisOrdenes = () => {
 
   const getStatusColor = (status) => {
     const colors = {
-      'Pendiente': 'bg-[#FEF8E3] text-[#D69E00] border border-[#F2B705]/20',
+      'Pendiente': 'bg-[#F6F7F9] text-[#4A5366] border border-[#1F3C88]/20',
       'Procesando': 'bg-blue-50 text-blue-700 border border-blue-200',
       'Enviado': 'bg-purple-50 text-purple-700 border border-purple-200',
       'Entregado': 'bg-green-50 text-green-700 border border-green-200',
       'Cancelado': 'bg-red-50 text-red-700 border border-red-200',
-      'En Camino': 'bg-[#FEF8E3] text-[#1F3C88] border border-[#F2B705]',
+      'En Camino': 'bg-[#F6F7F9] text-[#1F3C88] border border-[#1F3C88]',
     };
     return colors[status] || 'bg-gray-50 text-gray-700 border border-gray-200';
   };
 
   const getPaymentStatusColor = (status) => {
     const colors = {
-      'Pendiente': 'bg-[#FEF8E3] text-[#D69E00] border border-[#F2B705]/20',
+      'Pendiente': 'bg-[#F6F7F9] text-[#4A5366] border border-[#1F3C88]/20',
       'Pagado': 'bg-green-50 text-green-700 border border-green-200',
       'Fallido': 'bg-red-50 text-red-700 border border-red-200',
       'Reembolsado': 'bg-gray-50 text-gray-700 border border-gray-200',
@@ -80,7 +80,7 @@ const MisOrdenes = () => {
       return {
         text: 'Pagar ahora',
         icon: <FaCreditCard />,
-        className: 'bg-[#F2B705] text-white hover:bg-[#D69E00]',
+        className: 'bg-[#1F3C88] text-white hover:bg-[#4A5366]',
         action: () => toast.info('Redirigiendo a pago...')
       };
     }
@@ -107,7 +107,7 @@ const MisOrdenes = () => {
       return {
         text: 'Calificar',
         icon: <FaStar />,
-        className: 'bg-[#F2B705] text-white hover:bg-[#D69E00]',
+        className: 'bg-[#1F3C88] text-white hover:bg-[#4A5366]',
         action: () => toast.info('Función de calificación próximamente')
       };
     }
@@ -132,7 +132,7 @@ const MisOrdenes = () => {
   if (loading) {
     return (
       <div className="flex justify-center items-center min-h-screen">
-        <div className="animate-spin rounded-full h-16 w-16 border-b-2 border-[#F2B705]"></div>
+        <div className="animate-spin rounded-full h-16 w-16 border-b-2 border-[#1F3C88]"></div>
       </div>
     );
   }
@@ -145,7 +145,7 @@ const MisOrdenes = () => {
         <p className="text-gray-600 mb-8">¡Comienza a comprar ahora!</p>
         <Link
           to="/productos"
-          className="inline-block bg-[#F2B705] text-white px-8 py-3 rounded-lg hover:bg-[#D69E00] transition-colors font-semibold"
+          className="inline-block bg-[#1F3C88] text-white px-8 py-3 rounded-lg hover:bg-[#4A5366] transition-colors font-semibold"
         >
           Ver Productos
         </Link>

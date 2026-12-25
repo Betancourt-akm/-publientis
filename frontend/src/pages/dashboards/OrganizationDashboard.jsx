@@ -92,7 +92,6 @@ const OrganizationDashboard = () => {
             <FaPlus className="text-xl shrink-0" />
             <div>
               <p className="font-semibold">Publicar oferta</p>
-              <p className="text-xs text-blue-100">Nueva convocatoria</p>
             </div>
           </Link>
 
@@ -103,7 +102,6 @@ const OrganizationDashboard = () => {
             <FaBriefcase className="text-xl text-blue-600 shrink-0" />
             <div>
               <p className="font-semibold">Mis ofertas</p>
-              <p className="text-xs text-gray-400">Gestionar publicaciones</p>
             </div>
           </Link>
 
@@ -114,7 +112,6 @@ const OrganizationDashboard = () => {
             <FaUsers className="text-xl text-indigo-600 shrink-0" />
             <div>
               <p className="font-semibold">Explorar talento</p>
-              <p className="text-xs text-gray-400">Perfiles de candidatos</p>
             </div>
           </Link>
 
@@ -125,7 +122,6 @@ const OrganizationDashboard = () => {
             <FaBookmark className="text-xl text-yellow-500 shrink-0" />
             <div>
               <p className="font-semibold">Guardados</p>
-              <p className="text-xs text-gray-400">Candidatos favoritos</p>
             </div>
           </Link>
         </div>

@@ -8,7 +8,7 @@
   }
   
   .payment-success-container h1 {
-    color: #f6a700;
+    color: #1F3C88;
     font-size: 2.5rem;
     margin-bottom: 20px;
   }
@@ -62,7 +62,7 @@
   }
   
   .payment-success-container button {
-    background-color: #f6a700;
+    background-color: #1F3C88;
     color: white;
     border: none;
     padding: 12px 30px;
@@ -73,7 +73,7 @@
   }
   
   .payment-success-container button:hover {
-    background-color: #e5932b;
+    background-color: #4A5366;
   }
   
   @media (max-width: 600px) {

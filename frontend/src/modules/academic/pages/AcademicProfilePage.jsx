@@ -328,7 +328,6 @@ const AcademicProfilePage = () => {
             <FaEdit className="text-3xl text-blue-500 shrink-0" />
             <div className="flex-1 text-center sm:text-left">
               <h3 className="font-semibold text-blue-900">Tu perfil está vacío</h3>
-              <p className="text-blue-700 text-sm mt-0.5">Completa tu bio, prácticas y habilidades para aparecer en el marketplace y recibir invitaciones de instituciones.</p>
             </div>
             <Link to="/academic/edit-profile" className="bg-blue-600 text-white px-5 py-2 rounded-lg hover:bg-blue-700 transition-colors text-sm font-medium shrink-0">
               Completar perfil

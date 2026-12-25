@@ -99,10 +99,6 @@ const VerificationChecklistAdmin = () => {
           <h2>
             <FaShieldAlt /> Sello de perfil verificado (Checklist documental y Legal)
           </h2>
-          <p>
-            Audita los 3 criterios exigidos para colegios e instituciones en Colombia. Al marcar los 3 checks,
-            se activa automáticamente el <strong>Sello de perfil verificado</strong> sin exponer documentos privados.
-          </p>
         </div>
       </header>
 

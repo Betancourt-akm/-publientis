@@ -44,28 +44,24 @@ const AdminPanel = () => {
             path: "/admin/control-panel",
             label: "Control de vacantes",
             icon: <FaTasks className="mr-2" />,
-            description: "Aprobaciones, semáforo y convenios",
             external: true
         },
         {
             path: "/dashboard/matchmaking",
             label: "Matchmaking",
             icon: <FaHandshake className="mr-2" />,
-            description: "Conexiones egresados-organizaciones",
             external: true
         },
         {
             path: "/employability-dashboard",
             label: "Empleabilidad",
             icon: <FaChartLine className="mr-2" />,
-            description: "Métricas de vinculación laboral",
             external: true
         },
         {
             path: "/jobs/approval",
             label: "Aprobar ofertas",
             icon: <FaCheckCircle className="mr-2" />,
-            description: "Ofertas pendientes de aprobación",
             external: true
         },
     ];
@@ -76,31 +72,26 @@ const AdminPanel = () => {
             path: "modulos",
             label: "Control de módulos",
             icon: <FaSlidersH className="mr-2" />,
-            description: "Interruptores de funcionalidad"
         },
         {
             path: "verificacion",
             label: "Verificación docente",
             icon: <FaCheckCircle className="mr-2" />,
-            description: "Checklist documental y Ley 1918"
         },
         {
             path: "all-users",
             label: "Usuarios",
             icon: <FaUsers className="mr-2" />,
-            description: "Gestionar roles y cuentas"
         },
         {
             path: "manual-data",
             label: "Gestión manual",
             icon: <FaClipboardList className="mr-2" />,
-            description: "Convenios, vacantes y tags"
         },
         ...(isModuleEnabled('socialNetworkEnabled') ? [{
             path: "chat",
             label: "Mensajería",
             icon: <FaComments className="mr-2" />,
-            description: "Chat con usuarios"
         }] : []),
     ];
 
@@ -110,19 +101,16 @@ const AdminPanel = () => {
             path: "productos",
             label: "Recursos",
             icon: <FaBox className="mr-2" />,
-            description: "Publicaciones y materiales"
         },
         {
             path: "ordenes",
             label: "Transacciones",
             icon: <FaShoppingCart className="mr-2" />,
-            description: "Historial de transacciones"
         },
         {
             path: "vendedores",
             label: "Editores",
             icon: <FaGraduationCap className="mr-2" />,
-            description: "Gestionar publicadores"
         },
     ];
 
@@ -145,9 +133,6 @@ const AdminPanel = () => {
                     {link.icon}
                     <div className="flex-1">
                         <div className="font-medium text-sm">{link.label}</div>
-                        <div className={`text-xs ${isActive(link.path) ? 'text-blue-200' : 'text-gray-400'}`}>
-                            {link.description}
-                        </div>
                     </div>
                 </Link>
             ))}
@@ -240,9 +225,6 @@ const AdminPanel = () => {
         <main className='w-full h-full p-4 bg-gray-50'>
             <div className="mb-6">
                 <h1 className="text-2xl font-bold text-gray-800">Panel de administración</h1>
-                <p className="text-sm text-gray-500">
-                    Gestión académica y administrativa de Publientis
-                </p>
             </div>
             
             <Outlet/>

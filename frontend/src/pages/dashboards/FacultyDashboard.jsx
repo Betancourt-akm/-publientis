@@ -79,7 +79,6 @@ const FacultyDashboard = () => {
         <div className="header-content">
           <div className="header-info">
             <h1>{faculty.name}</h1>
-            <p>Dashboard de gestión intermedia</p>
           </div>
         </div>
       </div>

@@ -433,7 +433,6 @@ const EditProfile = () => {
             {/* ── 1. PRESENTACIÓN ── */}
             <form ref={refs.presentacion} id="presentacion" onSubmit={savePresentation} className="bg-white rounded-2xl shadow-sm p-6 space-y-5 scroll-mt-6">
                 <h2 className="font-bold text-gray-900 text-lg border-b pb-3">Presentación profesional</h2>
-                <p className="text-xs text-gray-500 -mt-2">Lo primero que verán las instituciones al visitar tu perfil.</p>
 
                 <div>
                   <label className={labelCls}>Titular profesional <span className="text-gray-400 font-normal">(máx. 120 caracteres)</span></label>
@@ -506,7 +505,6 @@ const EditProfile = () => {
             {/* ── 2. UBICACIÓN Y DISPONIBILIDAD ── */}
             <form ref={refs.ubicacion} id="ubicacion" onSubmit={saveUbicacion} className="bg-white rounded-2xl shadow-sm p-6 space-y-5 scroll-mt-6">
                 <h2 className="font-bold text-gray-900 text-lg border-b pb-3">Ubicación y disponibilidad</h2>
-                <p className="text-xs text-gray-500 -mt-2">Las instituciones filtran candidatos por ubicación y disponibilidad.</p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
@@ -555,7 +553,6 @@ const EditProfile = () => {
                 <div className="flex items-center justify-between border-b pb-3">
                   <div>
                     <h2 className="font-bold text-gray-900 text-lg">Formación académica</h2>
-                    <p className="text-xs text-gray-500 mt-0.5">Institución principal y todo tu historial académico.</p>
                   </div>
                   <button type="button" onClick={addEducation} className="flex items-center gap-2 text-sm bg-blue-50 text-blue-700 px-3 py-1.5 rounded-lg hover:bg-blue-100">
                     <FaPlus /> Añadir
@@ -619,7 +616,6 @@ const EditProfile = () => {
                 <div className="flex items-center justify-between border-b pb-3">
                   <div>
                     <h2 className="font-bold text-gray-900 text-lg">Experiencia y prácticas</h2>
-                    <p className="text-xs text-gray-500 mt-0.5">Prácticas profesionales, pasantías y experiencias laborales relevantes.</p>
                   </div>
                   <button type="button" onClick={addPractice} className="flex items-center gap-2 text-sm bg-blue-50 text-blue-700 px-3 py-1.5 rounded-lg hover:bg-blue-100">
                     <FaPlus /> Añadir
@@ -713,7 +709,6 @@ const EditProfile = () => {
                 <div className="flex items-center justify-between border-b pb-3">
                   <div>
                     <h2 className="font-bold text-gray-900 text-lg">Certificaciones y cursos</h2>
-                    <p className="text-xs text-gray-500 mt-0.5">Diplomas, talleres, especializaciones y cursos relevantes.</p>
                   </div>
                   <button type="button" onClick={addCertification} className="flex items-center gap-2 text-sm bg-blue-50 text-blue-700 px-3 py-1.5 rounded-lg hover:bg-blue-100">
                     <FaPlus /> Añadir
@@ -755,7 +750,6 @@ const EditProfile = () => {
                 <div className="flex items-center justify-between border-b pb-3">
                   <div>
                     <h2 className="font-bold text-gray-900 text-lg">Mis publicaciones</h2>
-                    <p className="text-xs text-gray-500 mt-0.5">Artículos, proyectos, recursos y aportes a tu área de conocimiento.</p>
                   </div>
                   <Link to="/academic/create-publication" className="flex items-center gap-2 text-sm bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">
                     <FaPlus /> Nueva
@@ -961,7 +955,6 @@ const EditProfile = () => {
             <div className="bg-white rounded-2xl shadow-sm p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
               <div>
                 <p className="font-semibold text-gray-800">¿Listo con todos los cambios?</p>
-                <p className="text-sm text-gray-500">Guarda todas las secciones a la vez con un solo clic.</p>
               </div>
               <button onClick={saveAll} disabled={savingSection === 'all'}
                 className="py-3 px-8 bg-blue-600 text-white rounded-xl hover:bg-blue-700 font-bold text-sm disabled:opacity-60 flex items-center gap-2 shrink-0">

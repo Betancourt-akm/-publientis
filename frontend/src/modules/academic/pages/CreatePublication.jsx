@@ -173,9 +173,6 @@ const CreatePublication = () => {
             <h1 className="text-3xl font-bold text-gray-900 mb-2">
               Nueva publicación académica
             </h1>
-            <p className="text-gray-600">
-              Comparte tus logros, investigaciones y proyectos con la comunidad académica
-            </p>
           </div>
 
           {error && (

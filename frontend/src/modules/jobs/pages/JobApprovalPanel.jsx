@@ -84,9 +84,6 @@ const JobApprovalPanel = () => {
 
       <header className="approval-panel__header">
         <h1 className="approval-panel__title">Aprobación de ofertas</h1>
-        <p className="approval-panel__subtitle">
-          Revisa y aprueba las ofertas de organizaciones antes de publicarlas a los estudiantes
-        </p>
         <div className="approval-panel__counter">
           <FaClock /> {pagination.total} oferta{pagination.total !== 1 ? 's' : ''} pendiente{pagination.total !== 1 ? 's' : ''}
         </div>

@@ -52,7 +52,7 @@
 .job-board__chip { min-height: 40px; padding: 0 14px; border: 1px solid var(--gray-300); border-radius: 8px; background: #fff; font-size: 0.9375rem; color: var(--gray-700); transition: background-color 0.15s ease; }
 .job-board__chip:hover { background: var(--gray-50); }
 .job-board__chip--active,
-.job-board__chip--active:hover { background: var(--gray-900); border-color: var(--gray-900); color: #fff; }
+.job-board__chip--active:hover { background: var(--ink-600); border-color: var(--ink-600); color: #fff; }
 
 .job-board__filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); align-items: end; gap: 16px; margin-bottom: 24px; padding: 20px; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
 .job-board__filter-group label { display: block; margin-bottom: 6px; font-size: 0.875rem; font-weight: 500; color: var(--gray-700); }
@@ -76,7 +76,7 @@
 .job-card {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 240px;
-  grid-template-areas: 'head pay' 'title pay' 'org foot' 'desc foot' 'tags foot';
+  grid-template-areas: 'head pay' 'title pay' 'org foot';
   column-gap: 32px;
   padding: 24px;
   cursor: pointer;
@@ -89,12 +89,13 @@
 
 .job-card__header { grid-area: head; display: flex; flex-wrap: wrap; gap: 4px 12px; margin-bottom: 6px; font-size: 0.875rem; color: var(--gray-600); }
 .job-card__type { font-weight: 500; color: var(--gray-800); }
-.job-card__urgent-badge { padding: 0 6px; background: var(--marker-300); font-weight: 500; color: var(--gray-900); }
+.job-card__urgent-badge { font-weight: 500; color: var(--ink-600); }
 .job-card__title { grid-area: title; margin: 0; font-size: 1.375rem; line-height: 1.2; font-weight: 600; color: var(--gray-900); }
 .job-card:hover .job-card__title { text-decoration: underline; text-decoration-color: var(--marker-400); text-decoration-thickness: 3px; text-underline-offset: 4px; }
 .job-card__org-row { grid-area: org; display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 6px; color: var(--gray-600); }
 .job-card__org { text-decoration: underline; text-decoration-color: var(--gray-300); text-underline-offset: 3px; }
 .job-card__org:hover { color: var(--gray-900); }
+.job-card__org-row { align-items: center; }
 .job-card__trust-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 0.875rem; color: var(--green-700); }
 .job-card__meta-grid { grid-area: pay; display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 2px; text-align: right; }
 .job-card__compensation { font-weight: 600; color: var(--gray-900); font-variant-numeric: tabular-nums; }

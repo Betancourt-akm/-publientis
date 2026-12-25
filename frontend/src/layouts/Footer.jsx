@@ -37,9 +37,6 @@ const Footer = () => (
       <div className="footer__top">
         <div>
           <p className="footer__brand"><LogoMark size={26} /> Publientis</p>
-          <p className="footer__about">
-            Conectamos colegios, jardines y academias de Antioquia con practicantes y licenciados en educación.
-          </p>
         </div>
         {COLUMNS.map((column) => (
           <nav key={column.title} aria-label={column.title}>

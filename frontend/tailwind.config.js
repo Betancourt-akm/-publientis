@@ -1,17 +1,17 @@
 /** @type {import('tailwindcss').Config} */
 const { fontFamily } = require('tailwindcss/defaultTheme');
 
-// Paleta de Publientis: tinta azul de la marca, amarillo de resaltador y grises
-// con un leve matiz de tinta. Los mismos valores existen como variables CSS en
+// Paleta de Publientis: blanco, grises y un solo azul. El rojo solo marca errores
+// y acciones de borrado. Los mismos valores existen como variables CSS en
 // src/styles/tokens.css; si cambias uno, cambia el otro.
 const steps = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900];
 const ramp = (values) => Object.fromEntries(values.map((value, i) => [steps[i], value]));
 
-const ink = ramp(['#F0F3FA', '#E0E7F5', '#C3CFEA', '#9AAEDB', '#6C86C6', '#4562AE', '#1F3C88', '#182F6C', '#132555', '#0E1B3F']);
+const ink = ramp(['#F3F5F9', '#E7EBF3', '#CDD5E4', '#A5B2CC', '#7288B3', '#4A6199', '#1F3C88', '#182F6C', '#132555', '#0E1B3F']);
 const neutral = ramp(['#F6F7F9', '#EDEFF3', '#DFE3EA', '#C6CCD7', '#6E788C', '#5B6579', '#4A5366', '#343C4E', '#222939', '#151B29']);
-const marker = ramp(['#FEF8E3', '#FDEFBF', '#FAE08A', '#F7CF4D', '#F2B705', '#D69E00', '#946700', '#7A5500', '#5E4200', '#433000']);
-const green = ramp(['#EDF7F1', '#D8EEE1', '#B3DCC3', '#7FC19A', '#3F9A67', '#25804F', '#1B6E42', '#165936', '#12472C', '#0D3420']);
-const red = ramp(['#FDF1F0', '#FADFDC', '#F4BDB8', '#E98F87', '#D95F55', '#C8372D', '#B42B22', '#93221B', '#751C17', '#571511']);
+const marker = ramp(['#F6F7F9', '#EDEFF3', '#DFE3EA', '#DFE3EA', '#1F3C88', '#4A5366', '#4A5366', '#343C4E', '#222939', '#151B29']);
+const green = ink;
+const red = ramp(['#FAF3F2', '#F3E3E1', '#E3C4C0', '#CF9A94', '#B9635B', '#A8443B', '#963A32', '#7C2F29', '#632621', '#4B1D19']);
 
 module.exports = {
   content: ['./src/**/*.{js,jsx,ts,tsx}'],

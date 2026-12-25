@@ -217,7 +217,7 @@ const Cart = () => {
   if (loading && !cart) {
     return (
       <div className="flex justify-center items-center min-h-screen">
-        <div className="animate-spin rounded-full h-16 w-16 border-b-2 border-[#F2B705]"></div>
+        <div className="animate-spin rounded-full h-16 w-16 border-b-2 border-[#1F3C88]"></div>
       </div>
     );
   }
@@ -340,10 +340,10 @@ const Cart = () => {
             <div className="border-t border-gray-200 pt-3 mb-3">
               <button
                 onClick={openLocationModal}
-                className="w-full flex items-center justify-between p-3 bg-[#FEF8E3] rounded-lg hover:bg-[#FDEFBF] transition-colors mb-3"
+                className="w-full flex items-center justify-between p-3 bg-[#F6F7F9] rounded-lg hover:bg-[#EDEFF3] transition-colors mb-3"
               >
                 <div className="flex items-center gap-2">
-                  <FaMapMarkerAlt className="text-[#F2B705]" />
+                  <FaMapMarkerAlt className="text-[#1F3C88]" />
                   <div className="text-left">
                     <p className="text-xs text-gray-600">Enviar a:</p>
                     <p className="font-medium text-[#1F3C88]">
@@ -385,7 +385,7 @@ const Cart = () => {
               <>
                 <button
                   onClick={() => setShowShippingModal(true)}
-                  className="w-full bg-[#F2B705] text-white py-3 rounded-lg hover:bg-[#D69E00] transition-colors font-semibold mb-4"
+                  className="w-full bg-[#1F3C88] text-white py-3 rounded-lg hover:bg-[#4A5366] transition-colors font-semibold mb-4"
                 >
                   Proceder al Pago
                 </button>

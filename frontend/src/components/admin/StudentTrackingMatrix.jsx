@@ -86,32 +86,28 @@ const StudentTrackingMatrix = () => {
       label: 'Sin práctica',
       count: studentsWithoutPractice?.length || 0,
       level: 'critical',
-      icon: <FaExclamationTriangle />,
-      description: 'Egresados sin vinculación laboral'
+      icon: <FaExclamationTriangle />
     },
     {
       id: 'expired_convenios',
       label: 'Convenios vencidos',
       count: expiredConvenios?.length || 0,
       level: 'warning',
-      icon: <FaFileContract />,
-      description: 'Instituciones que no pueden publicar vacantes'
+      icon: <FaFileContract />
     },
     {
       id: 'stuck',
       label: 'Estancados',
       count: stuckStudents?.length || 0,
       level: 'alert',
-      icon: <FaClock />,
-      description: 'Estudiantes sin respuesta hace más de 5 días'
+      icon: <FaClock />
     },
     {
       id: 'validation',
       label: 'Validaciones pendientes',
       count: pendingValidations?.length || 0,
       level: 'action',
-      icon: <FaUserGraduate />,
-      description: 'Documentos que requieren aprobación'
+      icon: <FaUserGraduate />
     }
   ];
 
@@ -152,7 +148,6 @@ const StudentTrackingMatrix = () => {
                 <div className="alert-count">{alert.count}</div>
               </div>
               <h4 className="alert-label">{alert.label}</h4>
-              <p className="alert-description">{alert.description}</p>
             </div>
           ))}
         </div>

@@ -37,7 +37,6 @@ const AdminStats = ({ vacancies }) => {
       <div className="admin-stats__header">
         <div>
           <h2>Cobertura de plazas</h2>
-          <p>Compara plazas disponibles frente a estudiantes asignados en cada vacante.</p>
         </div>
         <div className="admin-stats__kpis">
           <div>
@@ -66,7 +65,7 @@ const AdminStats = ({ vacancies }) => {
               <YAxis allowDecimals={false} />
               <Tooltip />
               <Legend />
-              <Bar dataKey="disponibles" name="Plazas disponibles" fill="#165936" radius={[8, 8, 0, 0]} />
+              <Bar dataKey="disponibles" name="Plazas disponibles" fill="#1F3C88" radius={[8, 8, 0, 0]} />
               <Bar dataKey="asignados" name="Estudiantes asignados" fill="#4562AE" radius={[8, 8, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>

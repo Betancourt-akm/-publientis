@@ -7,17 +7,17 @@ const ROLES = [
   {
     id: 'STUDENT',
     label: 'Egresado / estudiante',
-    description: 'Busco empleo, prácticas profesionales o quiero publicar mi perfil de talento',
+    description: 'Busco práctica o empleo',
   },
   {
     id: 'ORGANIZATION',
     label: 'Empresa / institución educativa',
-    description: 'Publico vacantes, busco talento universitario o centro de prácticas',
+    description: 'Busco profes o practicantes',
   },
   {
     id: 'FACULTY',
     label: 'Docente / personal de facultad',
-    description: 'Gestiono seguimiento de egresados, prácticas y matchmaking académico. Requiere aprobación de un administrador',
+    description: 'Requiere aprobación de un administrador',
   },
 ];
 
@@ -37,7 +37,6 @@ const RoleSelection = () => {
     <section className="auth">
       <div className="auth__inner auth__inner--wide">
         <h1 className="auth__title">¿Cómo vas a usar Publientis?</h1>
-        <p className="auth__lead">Tu rol define qué ves al entrar.</p>
 
         <div className="roles">
           {ROLES.map(({ id, label, description }) => (

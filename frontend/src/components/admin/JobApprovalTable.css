@@ -48,8 +48,8 @@
 
 .pending-count {
   padding: 0.25rem 0.75rem;
-  background-color: var(--marker-400);
-  color: var(--marker-800);
+  background-color: var(--ink-600);
+  color: #fff;
   border-radius: 12px;
   font-size: 0.875rem;
   font-weight: 600;

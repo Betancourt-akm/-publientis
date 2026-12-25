@@ -97,15 +97,8 @@
   animation: fade-in 0.5s ease-out;
 }
 
-/* Resaltador: la firma visual de Publientis. Marca lo único que pide atención. */
-.marker {
-  background: linear-gradient(transparent 12%, var(--marker-300) 12%, var(--marker-300) 90%, transparent 90%);
-  color: var(--gray-900);
-  padding: 0 0.2em;
-  margin: 0 -0.2em;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-}
+/* Énfasis: solo peso, sin fondo de color. */
+.marker { font-weight: 600; color: var(--gray-900); }
 
 @media (prefers-reduced-motion: reduce) {
   *,

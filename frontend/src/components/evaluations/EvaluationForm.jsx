@@ -116,9 +116,6 @@ const EvaluationForm = ({ application, evaluatorType, onClose, onSuccess }) => {
           <p className="form-subtitle">
             {application?.jobOffer?.title || 'Práctica Profesional'}
           </p>
-          <p className="evaluation-info">
-            Tu evaluación ayuda a mejorar la calidad de las prácticas pedagógicas
-          </p>
         </div>
 
         {error && (
@@ -196,9 +193,6 @@ const EvaluationForm = ({ application, evaluatorType, onClose, onSuccess }) => {
                 />
                 <span>Permitir mostrar esta evaluación en el perfil público</span>
               </label>
-              <p className="visibility-note">
-                Las evaluaciones públicas ayudan a otros a conocer tu desempeño
-              </p>
             </div>
           </div>
 

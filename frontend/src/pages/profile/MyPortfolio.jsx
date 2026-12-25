@@ -178,9 +178,6 @@ const MyPortfolio = () => {
     <div className="my-portfolio-page">
       <div className="portfolio-header">
         <h1>Mi portafolio profesional</h1>
-        <p className="portfolio-subtitle">
-          Gestiona tus documentos profesionales para destacar en postulaciones
-        </p>
       </div>
 
       <ProfileProcessesProgress user={user} portfolio={portfolio} />
@@ -233,8 +230,7 @@ const MyPortfolio = () => {
           </div>
         ) : (
           <div className="empty-state">
-            <FaFilePdf className="empty-icon" />
-            <p>Sube tu hoja de vida para que las instituciones conozcan tu perfil</p>
+            <p>Sin archivos</p>
           </div>
         )}
       </section>
@@ -292,8 +288,7 @@ const MyPortfolio = () => {
           </div>
         ) : (
           <div className="empty-state">
-            <FaFileAlt className="empty-icon" />
-            <p>Agrega tus proyectos y trabajos para demostrar tu experiencia profesional</p>
+            <p>Sin archivos</p>
           </div>
         )}
       </section>
@@ -350,8 +345,7 @@ const MyPortfolio = () => {
           </div>
         ) : (
           <div className="empty-state">
-            <FaFilePdf className="empty-icon" />
-            <p>Sube certificados que respalden tu formación profesional</p>
+            <p>Sin archivos</p>
           </div>
         )}
       </section>
@@ -408,8 +402,7 @@ const MyPortfolio = () => {
           </div>
         ) : (
           <div className="empty-state">
-            <FaFileAlt className="empty-icon" />
-            <p>Comparte proyectos o trabajos relevantes que hayas desarrollado</p>
+            <p>Sin archivos</p>
           </div>
         )}
       </section>

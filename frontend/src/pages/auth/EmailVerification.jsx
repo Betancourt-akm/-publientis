@@ -81,7 +81,7 @@ const EmailVerification = () => {
         {/* Mensaje principal */}
         <div className="mb-6">
           <p className="text-gray-700 mb-4 text-lg">
-            Tu registro fue exitoso. Para completar el proceso y activar tu cuenta, hemos enviado un email de verificación a:
+            Enviamos un enlace de verificación a:
           </p>
           <div className="bg-indigo-50 rounded-lg p-4 mb-4 border border-indigo-200">
             <p className="font-semibold text-indigo-700 break-all text-lg">
@@ -96,7 +96,7 @@ const EmailVerification = () => {
               <p className="font-semibold text-yellow-800">Importante:</p>
             </div>
             <p className="text-yellow-700 text-sm">
-              Tu cuenta no estará activa hasta que verifiques tu correo electrónico. No podrás iniciar sesión hasta completar este paso.
+              Ábrelo para activar tu cuenta.
             </p>
           </div>
         </div>

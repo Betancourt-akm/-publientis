@@ -81,9 +81,6 @@ const TeacherAvailabilityCard = ({ user, onUpdated }) => {
           <h3 className="tac-title">
             <FaBolt className="tac-title__icon" /> Disponibilidad docente recurrente
           </h3>
-          <p className="tac-subtitle">
-            Activa en 1 clic si estás disponible para suplencias docentes, tutorías o horas cátedra. Los colegios podrán filtrarte en la vitrina.
-          </p>
         </div>
       </div>
 
@@ -97,8 +94,8 @@ const TeacherAvailabilityCard = ({ user, onUpdated }) => {
           />
           <FaBolt className="tac-option__icon" />
           <div>
-            <strong>Disponible para suplencias académicas / cobertura por días</strong>
-            <small>Cobertura docente inmediata (24h) en colegios e institutos</small>
+            <strong>Suplencias</strong>
+            <small>En 24 horas</small>
           </div>
         </label>
 
@@ -185,7 +182,7 @@ const TeacherAvailabilityCard = ({ user, onUpdated }) => {
             disabled={saving}
           />
           <small className="tac-field-hint">
-            Se adjuntan automáticamente como experiencia demostrable en tus postulaciones.
+            Se adjuntan a tus postulaciones.
           </small>
         </div>
       </div>

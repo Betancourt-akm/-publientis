@@ -5,9 +5,8 @@
 
 /* Hero */
 .mp-hero {
-  background: var(--ink-600);
-  color: #fff;
-  padding: 64px 24px 104px;
+  color: var(--gray-900);
+  padding: 72px 24px 48px;
 }
 
 .mp-hero__inner,
@@ -24,19 +23,13 @@
 }
 
 .mp-hero__title {
-  margin: 0 0 20px;
-  font-size: clamp(2.125rem, 3.6vw, 3.125rem);
+  margin: 0 0 32px;
+  max-width: 11em;
+  text-wrap: balance;
+  font-size: clamp(2.5rem, 5vw, 4rem);
   line-height: 1.08;
   font-weight: 600;
   letter-spacing: -0.02em;
-}
-
-.mp-hero__sub {
-  max-width: 34rem;
-  margin: 0 0 28px;
-  font-size: 1.125rem;
-  line-height: 1.55;
-  color: var(--ink-100);
 }
 
 .mp-hero__cta-row {
@@ -58,28 +51,26 @@
   transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
-.mp-hero__cta--primary { background: var(--marker-400); color: var(--gray-900); }
-.mp-hero__cta--primary:hover { background: var(--marker-300); }
-.mp-hero__cta--outline { border: 1px solid var(--ink-300); color: #fff; }
-.mp-hero__cta--outline:hover { background: var(--ink-700); border-color: #fff; }
+.mp-hero__cta--primary { background: var(--ink-600); color: #fff; }
+.mp-hero__cta--primary:hover { background: var(--ink-700); }
+.mp-hero__cta--outline { border: 1px solid var(--gray-300); color: var(--gray-800); }
+.mp-hero__cta--outline:hover { background: var(--gray-50); }
 
 .mp-hero__textlink {
   display: inline-block;
   margin-top: 12px;
   padding: 8px 0;
-  color: #fff;
+  color: var(--gray-600);
   text-decoration: underline;
-  text-decoration-color: var(--ink-300);
+  text-decoration-color: var(--gray-300);
   text-underline-offset: 4px;
 }
 
-.mp-hero__textlink:hover { text-decoration-color: #fff; }
-.mp-hero a:focus-visible { outline-color: #fff; }
+.mp-hero__textlink:hover { color: var(--gray-900); }
 
 /* Buscador: se apoya sobre el borde inferior del hero */
 .mp-finder {
   padding: 0 24px;
-  margin-top: -52px;
 }
 
 .mp-search {
@@ -87,7 +78,6 @@
   background: #fff;
   border: 1px solid var(--line);
   border-radius: 12px;
-  box-shadow: 0 8px 24px rgba(21, 27, 41, 0.08);
 }
 
 .mp-search__tabs {
@@ -100,7 +90,7 @@
   min-height: 44px;
   font-weight: 500;
   color: var(--gray-500);
-  border-bottom: 3px solid transparent;
+  border-bottom: 2px solid transparent;
   transition: color 0.15s ease;
 }
 
@@ -236,19 +226,6 @@
 
 .mp-filters__apply:hover { background: var(--ink-700); }
 
-/* Cifras */
-.mp-stats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 32px;
-  max-width: 1248px;
-  margin: 0 auto;
-  padding: 24px 24px 0;
-  color: var(--gray-600);
-}
-
-.mp-stats strong { font-weight: 600; color: var(--gray-900); }
-
 /* Contenido */
 .mp-content {
   display: flex;
@@ -269,24 +246,6 @@
 }
 
 .mp-heading { margin-bottom: 24px; }
-
-.mp-paths__grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  border: 1px solid var(--line);
-  border-radius: 12px;
-}
-
-.mp-paths__card {
-  display: flex;
-  flex-direction: column;
-  padding: 28px;
-}
-
-.mp-paths__card + .mp-paths__card { border-left: 1px solid var(--line); }
-.mp-paths__card h3 { margin: 0 0 8px; font-size: 1.25rem; font-weight: 600; color: var(--gray-900); }
-.mp-paths__card p { max-width: 34rem; margin: 0 0 24px; line-height: 1.6; color: var(--gray-600); }
-.mp-paths__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
 
 .mp-btn,
 .mp-empty__cta,
@@ -309,25 +268,6 @@
 .mp-btn--quiet { color: var(--ink-600); }
 .mp-btn--quiet:hover { background: var(--ink-50); }
 
-/* Índice por institución y universidad */
-.mp-index {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 32px 56px;
-}
-
-.mp-index h2 { margin: 0 0 8px; font-size: 1.125rem; font-weight: 600; }
-.mp-index ul { margin: 0; padding: 0; list-style: none; }
-.mp-index li { border-top: 1px solid var(--line); }
-
-.mp-index a {
-  display: block;
-  padding: 11px 0;
-  color: var(--gray-700);
-  text-decoration: none;
-}
-
-.mp-index a:hover,
 .mp-link:hover,
 .mp-section__link:hover { text-decoration: underline; text-decoration-color: var(--marker-400); text-decoration-thickness: 3px; text-underline-offset: 4px; }
 
@@ -401,36 +341,6 @@
 .mp-error-banner__btn { min-height: 40px; padding: 0 12px; font-weight: 500; border-radius: 8px; }
 .mp-error-banner__btn:hover { background: var(--red-100); }
 
-/* Cómo funciona */
-.mp-how__list {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 32px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  counter-reset: paso;
-}
-
-.mp-how__list li { counter-increment: paso; padding-top: 16px; border-top: 2px solid var(--gray-900); }
-
-.mp-how__list h3::before { content: counter(paso) '. '; }
-
-.mp-how__list h3,
-.mp-forwho h3 { margin: 0 0 8px; font-size: 1.125rem; font-weight: 600; color: var(--gray-900); }
-.mp-how__list p { margin: 0; line-height: 1.6; color: var(--gray-600); }
-
-/* Qué puedes hacer */
-.mp-forwho {
-  padding: 40px;
-  background: var(--gray-50);
-  border-radius: 12px;
-}
-
-.mp-forwho__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
-.mp-forwho ul { margin: 0 0 12px; padding: 0; list-style: none; }
-.mp-forwho li { padding: 6px 0; color: var(--gray-700); }
-
 /* Comunidad */
 .mp-community__inner {
   display: flex;
@@ -446,7 +356,7 @@
 .mp-community__btn:hover { background: var(--gray-50); }
 
 @media (max-width: 960px) {
-  .mp-hero { padding: 48px 24px 88px; }
+  .mp-hero { padding: 48px 24px 40px; }
   .mp-hero__split { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .mp-dual-search { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .mp-dual-search__field--query { grid-column: 1 / -1; }
@@ -455,20 +365,12 @@
 }
 
 @media (max-width: 760px) {
-  .mp-hero { padding: 40px 16px 80px; }
+  .mp-hero { padding: 40px 16px 32px; }
   .mp-finder { padding: 0 16px; }
-  .mp-stats { padding: 24px 16px 0; }
   .mp-content { gap: 56px; padding: 48px 16px 64px; }
   .mp-hero__cta { width: 100%; }
   .mp-dual-search { grid-template-columns: minmax(0, 1fr) 48px; }
   .mp-dual-search__field { grid-column: 1 / -1; }
-  .mp-paths__grid,
-  .mp-index,
-  .mp-how__list,
-  .mp-forwho__grid { grid-template-columns: minmax(0, 1fr); }
-  .mp-paths__card { padding: 20px; }
-  .mp-paths__card + .mp-paths__card { border-left: 0; border-top: 1px solid var(--line); }
-  .mp-forwho { padding: 24px 20px; }
   .mp-heading,
   .mp-section__title { font-size: 1.5rem; }
 }

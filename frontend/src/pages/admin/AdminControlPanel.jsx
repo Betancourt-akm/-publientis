@@ -42,9 +42,6 @@ const AdminControlPanel = () => {
       <div className="panel-header">
         <div className="header-content">
           <h1>Control de vacantes</h1>
-          <p className="header-subtitle">
-            Aprobaciones, tiempos de respuesta y convenios
-          </p>
         </div>
       </div>
 
@@ -55,7 +52,6 @@ const AdminControlPanel = () => {
             <div className="kpi-content">
               <span className="kpi-value">{kpis.vinculadosEsteMes}</span>
               <span className="kpi-label">Vinculados este mes</span>
-              <span className="kpi-trend positive">Con práctica o empleo</span>
             </div>
           </div>
 
@@ -63,7 +59,6 @@ const AdminControlPanel = () => {
             <div className="kpi-content">
               <span className="kpi-value">{kpis.plazasDisponibles}</span>
               <span className="kpi-label">Plazas disponibles</span>
-              <span className="kpi-trend">Activas aprobadas</span>
             </div>
           </div>
 
@@ -71,7 +66,6 @@ const AdminControlPanel = () => {
             <div className="kpi-content">
               <span className="kpi-value">{kpis.ofertasPendientes}</span>
               <span className="kpi-label">Requieren aprobación</span>
-              <span className="kpi-trend">Acción necesaria</span>
             </div>
           </div>
 
@@ -173,14 +167,6 @@ const AdminControlPanel = () => {
             <ConvenioValidator />
           </div>
         )}
-      </div>
-
-      {/* Footer Note */}
-      <div className="panel-footer">
-        <p>
-          <strong>Tip:</strong> Este panel te permite gestionar el ciclo completo de vinculación laboral. 
-          Las métricas se actualizan en tiempo real para garantizar la atención oportuna a los egresados.
-        </p>
       </div>
     </div>
   );

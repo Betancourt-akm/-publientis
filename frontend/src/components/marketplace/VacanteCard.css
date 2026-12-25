@@ -23,7 +23,7 @@
 }
 
 .vacante-card__type { font-weight: 500; color: var(--gray-800); }
-.vacante-card__type--urgent { padding: 0 6px; margin-left: -6px; background: var(--marker-300); color: var(--gray-900); }
+.vacante-card__type--urgent { color: var(--ink-600); }
 
 .vacante-card__title {
   margin: 0;
@@ -39,8 +39,6 @@
 .vacante-card__org a { color: inherit; }
 .vacante-card__org a:hover { color: var(--gray-900); }
 .vacante-card__org svg { display: inline; margin-left: 4px; font-size: 0.8125rem; color: var(--green-600); }
-
-.vacante-card__desc { margin: 12px 0 0; font-size: 0.9375rem; line-height: 1.5; color: var(--gray-600); }
 
 .vacante-card__pay { margin: 16px 0 0; font-weight: 600; color: var(--gray-900); font-variant-numeric: tabular-nums; }
 .vacante-card__facts { margin: 4px 0 16px; font-size: 0.875rem; line-height: 1.5; color: var(--gray-600); }

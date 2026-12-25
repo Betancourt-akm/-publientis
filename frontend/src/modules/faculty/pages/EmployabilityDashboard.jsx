@@ -107,7 +107,6 @@ const EmployabilityDashboard = () => {
         <div className="header-content">
           <div>
             <h1>Empleabilidad</h1>
-            <p>Cifras de vinculación para los procesos de acreditación</p>
           </div>
         </div>
         <button className="export-button" onClick={handleExportPDF}>
@@ -250,21 +249,6 @@ const EmployabilityDashboard = () => {
           </div>
         </div>
       )}
-
-      {/* Nota para acreditación */}
-      <div className="accreditation-note">
-        <h4>Uso para acreditación</h4>
-        <p>
-          Estos datos proporcionan evidencia cuantitativa del seguimiento a egresados y la
-          pertinencia de los programas académicos, requisitos clave para procesos de acreditación
-          de alta calidad ante el CNA (Consejo Nacional de Acreditación).
-        </p>
-        <ul>
-          <li>Tasa de empleabilidad: indicador de pertinencia del programa</li>
-          <li>Tiempo de vinculación: efectividad de la formación pedagógica</li>
-          <li>Seguimiento continuo: demostración de acompañamiento institucional</li>
-        </ul>
-      </div>
     </div>
   );
 };

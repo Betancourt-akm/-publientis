@@ -330,8 +330,8 @@
 }
 
 .renew-btn {
-  background-color: var(--marker-400);
-  color: var(--marker-800);
+  background-color: var(--ink-600);
+  color: #fff;
 }
 
 .renew-btn:hover {

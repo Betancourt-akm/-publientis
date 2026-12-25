@@ -7,11 +7,11 @@ import './MyOffers.css';
 
 const STATUS_CONFIG = {
   borrador: { label: 'Borrador', color: '#6E788C', icon: <FaEdit /> },
-  pendiente_aprobacion: { label: 'Pendiente', color: '#D69E00', icon: <FaClock /> },
-  activa: { label: 'Activa', color: '#25804F', icon: <FaCheckCircle /> },
+  pendiente_aprobacion: { label: 'Pendiente', color: '#4A5366', icon: <FaClock /> },
+  activa: { label: 'Activa', color: '#1F3C88', icon: <FaCheckCircle /> },
   pausada: { label: 'Pausada', color: '#5B6579', icon: <FaPause /> },
   cerrada: { label: 'Cerrada', color: '#343C4E', icon: <FaBan /> },
-  rechazada: { label: 'Rechazada', color: '#C8372D', icon: <FaBan /> }
+  rechazada: { label: 'Rechazada', color: '#A8443B', icon: <FaBan /> }
 };
 
 const MyOffers = () => {
@@ -88,7 +88,6 @@ const MyOffers = () => {
         <div className="my-offers__empty">
           <FaBriefcase className="my-offers__empty-icon" />
           <h3>No tienes ofertas publicadas</h3>
-          <p>Crea tu primera oferta para atraer talento universitario</p>
           <button onClick={() => navigate('/jobs/create')} className="my-offers__create-btn">
             <FaPlus /> Crear oferta
           </button>
