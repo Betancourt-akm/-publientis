@@ -1,6 +1,7 @@
 const passport = require('passport');
 const GoogleStrategy = require('passport-google-oauth20').Strategy;
 const User = require('../models/userModel');
+const { resolveSignupRole } = require('../utils/signupRole');
 
 // --- Estrategia de Google ---
 passport.use(new GoogleStrategy({
@@ -27,9 +28,9 @@ passport.use(new GoogleStrategy({
 
       if (user) {
         // Si el usuario existe, actualiza la foto si no tiene
-        if (!user.profilePic && profile.photos && profile.photos[0].value) {
+        if (!user.profilePic && profile.photos && profile.photos[0]?.value) {
           console.log('📸 Capturando foto de perfil de Google para usuario existente');
-          user.profilePic = profile.photos[0].value;
+          user.profilePic = profile.photos[0]?.value;
           await user.save();
           console.log('✅ Foto de Google guardada:', user.profilePic);
         }
@@ -49,9 +50,9 @@ passport.use(new GoogleStrategy({
         user.isVerified = true; // El email de Google se considera verificado
         
         // Si no tiene foto de perfil, tomar la de Google
-        if (!user.profilePic && profile.photos && profile.photos[0].value) {
+        if (!user.profilePic && profile.photos && profile.photos[0]?.value) {
           console.log('📸 Capturando foto de perfil de Google para cuenta vinculada');
-          user.profilePic = profile.photos[0].value;
+          user.profilePic = profile.photos[0]?.value;
           console.log('✅ Foto de Google guardada:', user.profilePic);
         }
         
@@ -60,17 +61,17 @@ passport.use(new GoogleStrategy({
         return done(null, user);
       } else {
         // Si el usuario no existe en absoluto, crea uno nuevo
-        const selectedRole = ['STUDENT','ORGANIZATION','FACULTY','DOCENTE','ADMIN'].includes(req.query.state)
-          ? req.query.state
-          : 'STUDENT';
+        // El parámetro state llega desde el navegador: nunca puede otorgar permisos
+        const { role: selectedRole, pendingRole } = resolveSignupRole(req.query.state);
         console.log('🆕 Creando nuevo usuario con Google OAuth, rol:', selectedRole);
         const newUser = new User({
           googleId: profile.id,
           provider: 'google',
           name: profile.displayName,
           email: profile.emails[0].value,
-          profilePic: profile.photos && profile.photos[0].value ? profile.photos[0].value : null,
+          profilePic: profile.photos && profile.photos[0]?.value ? profile.photos[0]?.value : null,
           role: selectedRole,
+          ...(pendingRole && { metadata: { requestedRole: pendingRole } }),
           isVerified: true
         });
         if (newUser.profilePic) {

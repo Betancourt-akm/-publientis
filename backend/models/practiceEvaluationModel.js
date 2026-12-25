@@ -18,13 +18,13 @@ const practiceEvaluationSchema = new mongoose.Schema({
   // Quién evalúa y quién es evaluado
   evaluator: {
     type: mongoose.Schema.Types.ObjectId,
-    ref: 'User',
+    ref: 'user',
     required: true
   },
 
   evaluated: {
     type: mongoose.Schema.Types.ObjectId,
-    ref: 'User',
+    ref: 'user',
     required: true
   },
 

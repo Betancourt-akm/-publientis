@@ -129,7 +129,7 @@ const userSchema = new mongoose.Schema({
   verifiedBy: {
     facultyCoordinator: {
       type: mongoose.Schema.Types.ObjectId,
-      ref: 'User'
+      ref: 'user'
     },
     verificationDate: Date,
     verificationNotes: String
@@ -159,7 +159,7 @@ const userSchema = new mongoose.Schema({
     },
     coordinator: {
       type: mongoose.Schema.Types.ObjectId,
-      ref: 'User'
+      ref: 'user'
     },
     date: Date,
     notes: String
@@ -293,7 +293,7 @@ const userSchema = new mongoose.Schema({
   savedCandidates: [{
     candidate: {
       type: mongoose.Schema.Types.ObjectId,
-      ref: 'User',
+      ref: 'user',
       required: true
     },
     savedAt: {

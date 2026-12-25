@@ -257,10 +257,24 @@ const updateJobOffer = async (req, res) => {
       });
     }
 
-    // Si se edita una oferta activa, vuelve a pendiente de aprobación
+    // Si cambia el contenido de una oferta, vuelve a pendiente de aprobación
     const updateData = { ...req.body };
-    if (jobOffer.status === 'activa' && (req.body.title || req.body.description || req.body.requirements)) {
+    if (!['ADMIN', 'OWNER'].includes(req.user.role)) {
+      // La organización no puede aprobarse a sí misma ni cambiar datos de control
+      for (const field of [
+        'organization', 'approvalStatus', 'approvedBy', 'approvedAt', 'rejectionReason',
+        'programApprovals', 'viewCount', 'applicationCount'
+      ]) {
+        delete updateData[field];
+      }
+      const canSetStatus =
+        ['pausada', 'cerrada', 'borrador'].includes(updateData.status) ||
+        (updateData.status === 'activa' && jobOffer.approvalStatus === 'approved');
+      if (!canSetStatus) delete updateData.status;
+    }
+    if (req.body.title || req.body.description || req.body.requirements) {
       updateData.status = 'pendiente_aprobacion';
+      updateData.approvalStatus = 'pending';
     }
 
     const updated = await JobOffer.findByIdAndUpdate(req.params.id, updateData, {
@@ -413,6 +427,7 @@ const approveJobOffer = async (req, res) => {
       req.params.id,
       {
         status: 'activa',
+        approvalStatus: 'approved',
         approvedBy: req.user._id,
         approvedAt: new Date()
       },
@@ -459,6 +474,7 @@ const rejectJobOffer = async (req, res) => {
       req.params.id,
       {
         status: 'rechazada',
+        approvalStatus: 'rejected',
         rejectionReason: reason || 'No cumple con los requisitos de la institución'
       },
       { new: true }

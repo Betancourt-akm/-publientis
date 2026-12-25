@@ -62,7 +62,7 @@ exports.getTrackingMatrix = async (req, res) => {
 
     // 3. ALERTA DE SEGUIMIENTO: Estudiantes estancados (>5 días sin respuesta)
     const stuckApplications = await Application.find({
-      status: 'pendiente',
+      status: 'postulado',
       createdAt: { $lt: fiveDaysAgo }
     })
       .populate('applicant', 'name email')

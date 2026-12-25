@@ -510,3 +510,7 @@
 .tracking-matrix-container .alert-card.active { border-color: var(--ink-600); background: var(--ink-50); }
 .tracking-matrix-container .alert-card.critical .alert-count { color: var(--red-600); }
 .tracking-matrix-container .overview-text { margin: 0; }
+
+@media (max-width: 860px) {
+  .tracking-matrix-container .stat-card + .stat-card { border-left: 0; border-top: 1px solid var(--line); }
+}

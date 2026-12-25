@@ -117,6 +117,7 @@ app.all('*', (req, res, next) => {
   const err = new Error(`No se puede encontrar ${req.originalUrl} en este servidor!`);
   err.status = 'fail';
   err.statusCode = 404;
+  err.isOperational = true;
   
   // Log de seguridad para rutas no encontradas
   logger.warn('ROUTE_NOT_FOUND', {

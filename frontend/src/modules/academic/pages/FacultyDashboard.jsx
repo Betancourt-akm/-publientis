@@ -196,7 +196,7 @@ const FacultyDashboard = () => {
 
         <div className="bg-white rounded-lg shadow">
           <div className="border-b border-gray-200">
-            <nav className="flex -mb-px">
+            <nav className="flex -mb-px overflow-x-auto">
               <button
                 onClick={() => setActiveTab('pending')}
                 className={`px-6 py-4 text-sm font-medium ${

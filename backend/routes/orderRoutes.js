@@ -30,12 +30,10 @@ router.put('/orders/:id/order-status', authToken, isAdmin, updateOrderStatus);
 router.get('/admin/test', authToken, (req, res) => {
   console.log('🧪 TEST ADMIN - Usuario:', req.user ? req.user.email : 'NO USER');
   console.log('🧪 TEST ADMIN - Rol:', req.user ? req.user.role : 'NO ROLE');
-  console.log('🧪 TEST ADMIN - Cookies:', req.cookies);
   res.json({
     success: true,
     message: 'Test de autenticación',
-    user: req.user ? { email: req.user.email, role: req.user.role } : null,
-    cookies: req.cookies
+    user: req.user ? { email: req.user.email, role: req.user.role } : null
   });
 });
 

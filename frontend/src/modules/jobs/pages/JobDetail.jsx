@@ -101,7 +101,7 @@ const JobDetail = () => {
       const combined = [...pubTitles, ...portfolioItems];
       setShowcasePreview({
         loading: false,
-        hasCv: Boolean(portfolio?.cv?.url),
+        hasCv: Boolean(portfolio?.cv),
         processes: combined.slice(0, 3),
         totalProcesses: combined.length
       });

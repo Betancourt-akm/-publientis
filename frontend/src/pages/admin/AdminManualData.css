@@ -171,3 +171,7 @@
     padding: 18px;
   }
 }
+
+@media (max-width: 700px) {
+  .admin-manual-data__summary-card + .admin-manual-data__summary-card { border-left: 0; border-top: 1px solid var(--line); }
+}

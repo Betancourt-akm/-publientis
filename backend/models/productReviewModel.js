@@ -9,7 +9,7 @@ const mongoose = require('mongoose');
 const sellerResponseSchema = new mongoose.Schema({
   userId: {
     type: mongoose.Schema.Types.ObjectId,
-    ref: 'User',
+    ref: 'user',
     required: true
   },
   userName: String,
@@ -35,7 +35,7 @@ const productReviewSchema = new mongoose.Schema({
   },
   userId: {
     type: mongoose.Schema.Types.ObjectId,
-    ref: 'User',
+    ref: 'user',
     required: true,
     index: true
   },
@@ -100,7 +100,7 @@ const productReviewSchema = new mongoose.Schema({
   votedBy: [{
     userId: {
       type: mongoose.Schema.Types.ObjectId,
-      ref: 'User'
+      ref: 'user'
     },
     vote: {
       type: String,
@@ -123,7 +123,7 @@ const productReviewSchema = new mongoose.Schema({
   },
   moderatedBy: {
     type: mongoose.Schema.Types.ObjectId,
-    ref: 'User',
+    ref: 'user',
     default: null
   },
   moderatedAt: {
@@ -139,7 +139,7 @@ const productReviewSchema = new mongoose.Schema({
   flaggedBy: [{
     userId: {
       type: mongoose.Schema.Types.ObjectId,
-      ref: 'User'
+      ref: 'user'
     },
     reason: {
       type: String,

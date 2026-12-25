@@ -50,7 +50,7 @@ echo "   ✓ Build completado"
 # 4. Reiniciar procesos PM2
 echo ""
 echo "🔄 [4/4] Reiniciando PM2..."
-pm2 restart all
+pm2 restart publientis-api
 pm2 save
 
 echo ""

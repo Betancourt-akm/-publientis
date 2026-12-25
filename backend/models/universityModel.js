@@ -53,7 +53,7 @@ const universitySchema = new mongoose.Schema({
   // Super Admin de la Universidad
   superAdmin: {
     type: mongoose.Schema.Types.ObjectId,
-    ref: 'User',
+    ref: 'user',
     required: true
   },
   

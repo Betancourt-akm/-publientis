@@ -9,7 +9,7 @@ const friendshipSchema = new mongoose.Schema({
   // Usuario que envía la solicitud
   requester: {
     type: mongoose.Schema.Types.ObjectId,
-    ref: 'User',
+    ref: 'user',
     required: true,
     index: true
   },
@@ -17,7 +17,7 @@ const friendshipSchema = new mongoose.Schema({
   // Usuario que recibe la solicitud
   recipient: {
     type: mongoose.Schema.Types.ObjectId,
-    ref: 'User',
+    ref: 'user',
     required: true,
     index: true
   },

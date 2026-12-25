@@ -13,7 +13,8 @@ const ROLE_LABELS = {
   DOCENTE: 'Docente',
   ADMIN: 'Administrador',
   OWNER: 'Propietario',
-  GENERAL: 'General'
+  GENERAL: 'General',
+  VISITOR: 'Visitante'
 };
 
 const AllUsers = () => {
@@ -81,7 +82,12 @@ const AllUsers = () => {
                                 <td>{el?.name}</td>
                                 <td>{el?.email}</td>
                                 <td>{el?.tel}</td>
-                                <td>{ROLE_LABELS[el?.role] || el?.role}</td>
+                                <td>
+                                    {ROLE_LABELS[el?.role] || el?.role}
+                                    {el?.role === 'VISITOR' && el?.metadata?.requestedRole && (
+                                        <span className='block text-xs text-amber-700'>Solicita {ROLE_LABELS[el.metadata.requestedRole] || el.metadata.requestedRole}</span>
+                                    )}
+                                </td>
                                 <td>{moment(el?.createdAt).format('DD/MM/YYYY')}</td>
                                 <td>
                                     <button

@@ -3,6 +3,8 @@ const JobOffer = require('../models/jobOfferModel');
 const AcademicProgram = require('../models/academicProgramModel');
 const AcademicProfile = require('../modules/academic/models/AcademicProfile');
 
+const escapeRegex = (value) => String(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
 /**
  * MarketplaceSearchController
  * Endpoints públicos de búsqueda para el Marketplace de Talento
@@ -212,7 +214,7 @@ const searchJobs = async (req, res) => {
       limit = 20
     } = req.query;
 
-    const filter = { status: { $in: ['activa', 'pendiente_aprobacion'] } };
+    const filter = { status: 'activa' };
 
     // Solo ofertas con deadline futuro o sin deadline
     filter.$or = [
@@ -224,14 +226,18 @@ const searchJobs = async (req, res) => {
       filter.$and = filter.$and || [];
       filter.$and.push({
         $or: [
-          { title: { $regex: q, $options: 'i' } },
-          { description: { $regex: q, $options: 'i' } }
+          { title: { $regex: escapeRegex(q), $options: 'i' } },
+          { description: { $regex: escapeRegex(q), $options: 'i' } }
         ]
       });
     }
 
     if (jobType) filter.type = jobType;
-    if (location) filter.location = { $regex: location, $options: 'i' };
+    if (location) {
+      const place = { $regex: escapeRegex(location), $options: 'i' };
+      filter.$and = filter.$and || [];
+      filter.$and.push({ $or: [{ 'location.city': place }, { 'location.state': place }] });
+    }
     if (programId) filter.targetPrograms = { $in: [programId] };
 
     const skip = (parseInt(page) - 1) * parseInt(limit);

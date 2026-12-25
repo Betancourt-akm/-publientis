@@ -37,6 +37,9 @@ const CascadingSelect = ({
     programs: false
   });
 
+  // Si el catálogo está vacío no se puede elegir nada: no debe bloquear el registro
+  const [catalogLoaded, setCatalogLoaded] = useState(false);
+
   // Cargar universidades al montar
   useEffect(() => {
     fetchUniversities();
@@ -92,6 +95,7 @@ const CascadingSelect = ({
       console.error('Error al cargar universidades:', error);
     } finally {
       setLoading(prev => ({ ...prev, universities: false }));
+      setCatalogLoaded(true);
     }
   };
 
@@ -130,6 +134,8 @@ const CascadingSelect = ({
   const handleProgramChange = (e) => {
     setSelectedProgram(e.target.value);
   };
+
+  if (catalogLoaded && universities.length === 0) return null;
 
   return (
     <div className="cascading-select-container">

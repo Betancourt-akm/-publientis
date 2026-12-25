@@ -4,6 +4,7 @@
  * Integrado con Bot de IA
  */
 
+const jwt = require('jsonwebtoken');
 const Chat = require('../models/chatModel');
 const Message = require('../models/messageModel');
 const User = require('../models/userModel');
@@ -12,25 +13,45 @@ const aiChatbot = require('../services/aiChatbotService');
 // Store de usuarios conectados
 const connectedUsers = new Map();
 
+// El token viaja en la cookie httpOnly de la sesión (o en auth.token)
+const getHandshakeToken = (handshake) => {
+  if (typeof handshake.auth?.token === 'string') return handshake.auth.token;
+  const match = /(?:^|;\s*)token=([^;]+)/.exec(handshake.headers?.cookie || '');
+  return match ? decodeURIComponent(match[1]) : null;
+};
+
+const canAccessChat = (socket, chat) =>
+  socket.userRole === 'admin' ||
+  [chat.userId, chat.assignedTo, ...(chat.participants || [])]
+    .some((id) => id && id.toString() === socket.userId);
+
 const initializeChatSocket = (io) => {
   console.log('🔌 Inicializando Socket.io para chat...');
 
   // Middleware de autenticación
   io.use(async (socket, next) => {
     try {
-      const userId = socket.handshake.auth.userId;
-      const userRole = socket.handshake.auth.userRole;
-      
-      if (!userId) {
+      // La identidad y el rol salen de la sesión, nunca de lo que declare el navegador
+      const token = getHandshakeToken(socket.handshake);
+      if (!token) {
         return next(new Error('Usuario no autenticado'));
       }
 
-      socket.userId = userId;
-      // Normalizar rol a lowercase para consistencia
-      socket.userRole = (userRole || 'user').toLowerCase();
+      const decoded = jwt.verify(token, process.env.JWT_SECRET_KEY);
+      const user = await User.findById(decoded.id).select('role');
+      if (!user) {
+        return next(new Error('Usuario no autenticado'));
+      }
+
+      socket.userId = user._id.toString();
+      // Los mensajes solo distinguen entre administración y usuarios
+      socket.userRole = ['ADMIN', 'OWNER'].includes(user.role) ? 'admin' : 'user';
       
       next();
     } catch (error) {
+      if (error instanceof jwt.JsonWebTokenError) {
+        return next(new Error('Usuario no autenticado'));
+      }
       console.error('Error en autenticación socket:', error);
       next(new Error('Error de autenticación'));
     }
@@ -159,10 +180,14 @@ const initializeChatSocket = (io) => {
     // ==========================================
     // EVENTOS: Unirse a sala de chat existente
     // ==========================================
-    socket.on('join:chat', ({ chatId }) => {
-      if (chatId) {
-        socket.join(`chat:${chatId}`);
-        console.log(`🔗 Usuario ${socket.userId} unido a sala chat:${chatId}`);
+    socket.on('join:chat', async ({ chatId } = {}) => {
+      try {
+        const chat = chatId && (await Chat.findById(chatId));
+        if (chat && canAccessChat(socket, chat)) {
+          socket.join(`chat:${chatId}`);
+        }
+      } catch (error) {
+        console.error('Error uniéndose al chat:', error.message);
       }
     });
 
@@ -186,7 +211,7 @@ const initializeChatSocket = (io) => {
         // Si se proporciona chatId (admin seleccionando un chat específico)
         if (chatId) {
           chat = await Chat.findById(chatId);
-          if (!chat) {
+          if (!chat || !canAccessChat(socket, chat)) {
             return callback({ success: false, error: 'Chat no encontrado' });
           }
         } else {
@@ -255,7 +280,7 @@ const initializeChatSocket = (io) => {
 
         // Verificar que el chat existe
         const chat = await Chat.findById(chatId);
-        if (!chat) {
+        if (!chat || !canAccessChat(socket, chat)) {
           return callback({ success: false, error: 'Chat no encontrado' });
         }
 
@@ -348,7 +373,7 @@ const initializeChatSocket = (io) => {
     socket.on('messages:read', async ({ chatId }, callback) => {
       try {
         const chat = await Chat.findById(chatId);
-        if (!chat) {
+        if (!chat || !canAccessChat(socket, chat)) {
           return callback({ success: false, error: 'Chat no encontrado' });
         }
 
