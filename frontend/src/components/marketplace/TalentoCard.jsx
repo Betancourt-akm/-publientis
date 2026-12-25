@@ -33,7 +33,7 @@ const TalentoCard = ({ talent, onAction, jobOfferId }) => {
   const loadMyOffers = async () => {
     if (offersLoaded) return;
     try {
-      const { data } = await axiosInstance.get('/api/jobs/my-offers', { params: { limit: 50 } });
+      const { data } = await axiosInstance.get('/api/jobs/my/offers', { params: { limit: 50 } });
       const offers = data.offers || data.data || [];
       setMyOffers(offers.filter(o => o.status === 'activa'));
       setOffersLoaded(true);

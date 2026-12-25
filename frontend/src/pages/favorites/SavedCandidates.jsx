@@ -48,7 +48,7 @@ const SavedCandidates = () => {
 
   const fetchMyOffers = async () => {
     try {
-      const { data } = await axiosInstance.get('/api/jobs/my-offers', { params: { limit: 50 } });
+      const { data } = await axiosInstance.get('/api/jobs/my/offers', { params: { limit: 50 } });
       const offers = data.offers || data.data || [];
       setMyOffers(offers);
       setOffersLoaded(true);
