@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useContext } from 'react';
 import { Context } from '../../context';
 import axiosInstance from '../../utils/axiosInstance';
-import uploadImage from '../../helpers/uploadImage';
+import SummaryApi from '../../common';
 import { FaFileAlt, FaFilePdf, FaTrash, FaUpload, FaEye, FaPlus } from 'react-icons/fa';
 import ProfileProcessesProgress from '../../components/profile/ProfileProcessesProgress';
 import './MyPortfolio.css';
@@ -57,7 +57,7 @@ const MyPortfolio = () => {
     if (!file) return;
 
     // Validar que sea PDF
-    if (!file.name.endsWith('.pdf')) {
+    if (!file.name.toLowerCase().endsWith('.pdf')) {
       alert('Solo se permiten archivos PDF');
       return;
     }
@@ -80,12 +80,16 @@ const MyPortfolio = () => {
 
     try {
       // Subir a Cloudinary
-      const uploadedUrl = await uploadImage(file);
+      const body = new FormData();
+      body.append('document', file);
+      const { data: uploaded } = await axiosInstance.post(SummaryApi.uploadDocument.url, body, {
+        headers: { 'Content-Type': 'multipart/form-data' }
+      });
 
       // Guardar en backend
       await axiosInstance.post('/api/portfolio/upload', {
         type,
-        url: uploadedUrl,
+        url: uploaded.data.url,
         ...metadata
       });
 
@@ -108,7 +112,7 @@ const MyPortfolio = () => {
       window.tempFile = null;
     } catch (error) {
       console.error('Error al subir documento:', error);
-      alert('Error al subir documento. Intenta de nuevo.');
+      alert(error.response?.data?.message || 'Error al subir documento. Intenta de nuevo.');
     } finally {
       setUploading(false);
       setUploadType('');

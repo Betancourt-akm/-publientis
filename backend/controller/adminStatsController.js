@@ -10,7 +10,7 @@ exports.getResponseTrafficLight = async (req, res) => {
 
     // Postulaciones sin respuesta en más de 5 días
     const stuckApplications = await Application.find({
-      status: 'pendiente',
+      status: 'postulado',
       createdAt: { $lt: fiveDaysAgo }
     })
       .populate('applicant', 'name email faculty program')
@@ -25,7 +25,7 @@ exports.getResponseTrafficLight = async (req, res) => {
 
     // Tiempo promedio de primera respuesta por institución
     const allApplications = await Application.find({
-      status: { $ne: 'pendiente' }
+      status: { $ne: 'postulado' }
     })
       .populate({
         path: 'jobOffer',
@@ -38,7 +38,7 @@ exports.getResponseTrafficLight = async (req, res) => {
       if (!app.jobOffer || !app.jobOffer.organization) return;
 
       const orgId = app.jobOffer.organization.toString();
-      const firstResponse = app.statusHistory.find(h => h.status !== 'pendiente');
+      const firstResponse = app.statusHistory.find(h => h.status !== 'postulado');
 
       if (firstResponse) {
         const responseTime = Math.floor(
@@ -223,9 +223,9 @@ exports.approveJobOffer = async (req, res) => {
     jobOffer.approvedBy = req.user._id;
     jobOffer.approvedAt = new Date();
 
-    if (action === 'reject' && rejectionReason) {
-      jobOffer.rejectionReason = rejectionReason;
-      jobOffer.status = 'pausada'; // Pausar si se rechaza
+    if (action === 'reject') {
+      jobOffer.rejectionReason = rejectionReason || 'No cumple con los requisitos de la institución';
+      jobOffer.status = 'rechazada';
     } else if (action === 'approve') {
       jobOffer.status = 'activa'; // Activar si se aprueba
     }
@@ -329,7 +329,7 @@ exports.getAdminKPIs = async (req, res) => {
     // Estudiantes estancados (sin respuesta en >5 días)
     const fiveDaysAgo = new Date(now - 5 * 24 * 60 * 60 * 1000);
     const estudiantesEstancados = await Application.countDocuments({
-      status: 'pendiente',
+      status: 'postulado',
       createdAt: { $lt: fiveDaysAgo }
     });
 

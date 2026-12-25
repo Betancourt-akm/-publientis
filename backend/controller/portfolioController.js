@@ -1,4 +1,14 @@
 const User = require('../models/userModel');
+const { serializePortfolio } = require('../utils/portfolio');
+
+// Solo enlaces web: evita guardar direcciones que ejecuten código al abrirlas
+const isWebUrl = (value) => {
+  try {
+    return typeof value === 'string' && ['http:', 'https:'].includes(new URL(value).protocol);
+  } catch {
+    return false;
+  }
+};
 
 // Obtener mi portafolio
 exports.getMyPortfolio = async (req, res) => {
@@ -16,12 +26,7 @@ exports.getMyPortfolio = async (req, res) => {
     
     return res.status(200).json({
       success: true,
-      data: user.portfolio || {
-        cv: null,
-        planesAula: [],
-        certificados: [],
-        proyectos: []
-      }
+      data: serializePortfolio(user.portfolio)
     });
   } catch (error) {
     console.error('Error en getMyPortfolio:', error);
@@ -38,10 +43,10 @@ exports.uploadDocument = async (req, res) => {
     const userId = req.user._id;
     const { type, name, subject, gradeLevel, institution, issueDate, description, category, url } = req.body;
     
-    if (!url) {
+    if (!isWebUrl(url)) {
       return res.status(400).json({
         success: false,
-        message: 'URL del documento es requerida'
+        message: 'El enlace del documento no es válido'
       });
     }
     
@@ -53,19 +58,9 @@ exports.uploadDocument = async (req, res) => {
       });
     }
     
-    // Inicializar portfolio si no existe
-    if (!user.portfolio) {
-      user.portfolio = {
-        cv: null,
-        planesAula: [],
-        certificados: [],
-        proyectos: []
-      };
-    }
-    
     switch (type) {
       case 'cv':
-        user.portfolio.cv = url;
+        user.portfolio.cv = [{ url, name: name || 'Hoja de vida', uploadedAt: new Date() }];
         break;
         
       case 'planAula':
@@ -75,7 +70,7 @@ exports.uploadDocument = async (req, res) => {
             message: 'El nombre del plan de aula es requerido'
           });
         }
-        user.portfolio.planesAula.push({
+        user.portfolio.lessonPlans.push({
           name,
           subject: subject || '',
           gradeLevel: gradeLevel || '',
@@ -91,10 +86,10 @@ exports.uploadDocument = async (req, res) => {
             message: 'El nombre del certificado es requerido'
           });
         }
-        user.portfolio.certificados.push({
+        user.portfolio.certificates.push({
           name,
-          institution: institution || '',
-          issueDate: issueDate ? new Date(issueDate) : null,
+          issuingOrganization: institution || '',
+          dateIssued: issueDate ? new Date(issueDate) : null,
           url,
           uploadedAt: new Date()
         });
@@ -107,7 +102,7 @@ exports.uploadDocument = async (req, res) => {
             message: 'El nombre del proyecto es requerido'
           });
         }
-        user.portfolio.proyectos.push({
+        user.portfolio.projects.push({
           name,
           description: description || '',
           category: category || '',
@@ -128,7 +123,7 @@ exports.uploadDocument = async (req, res) => {
     return res.status(200).json({
       success: true,
       message: 'Documento agregado al portafolio exitosamente',
-      data: user.portfolio
+      data: serializePortfolio(user.portfolio)
     });
   } catch (error) {
     console.error('Error en uploadDocument:', error);
@@ -155,7 +150,7 @@ exports.deleteDocument = async (req, res) => {
     
     switch (type) {
       case 'cv':
-        user.portfolio.cv = null;
+        user.portfolio.cv = [];
         break;
         
       case 'planAula':
@@ -165,7 +160,7 @@ exports.deleteDocument = async (req, res) => {
             message: 'ID del documento es requerido'
           });
         }
-        user.portfolio.planesAula = user.portfolio.planesAula.filter(
+        user.portfolio.lessonPlans = user.portfolio.lessonPlans.filter(
           doc => doc._id.toString() !== documentId
         );
         break;
@@ -177,7 +172,7 @@ exports.deleteDocument = async (req, res) => {
             message: 'ID del documento es requerido'
           });
         }
-        user.portfolio.certificados = user.portfolio.certificados.filter(
+        user.portfolio.certificates = user.portfolio.certificates.filter(
           doc => doc._id.toString() !== documentId
         );
         break;
@@ -189,7 +184,7 @@ exports.deleteDocument = async (req, res) => {
             message: 'ID del documento es requerido'
           });
         }
-        user.portfolio.proyectos = user.portfolio.proyectos.filter(
+        user.portfolio.projects = user.portfolio.projects.filter(
           doc => doc._id.toString() !== documentId
         );
         break;
@@ -206,7 +201,7 @@ exports.deleteDocument = async (req, res) => {
     return res.status(200).json({
       success: true,
       message: 'Documento eliminado exitosamente',
-      data: user.portfolio
+      data: serializePortfolio(user.portfolio)
     });
   } catch (error) {
     console.error('Error en deleteDocument:', error);
@@ -243,12 +238,7 @@ exports.getUserPortfolio = async (req, res) => {
           academicLevel: user.academicLevel,
           profilePic: user.profilePic
         },
-        portfolio: user.portfolio || {
-          cv: null,
-          planesAula: [],
-          certificados: [],
-          proyectos: []
-        }
+        portfolio: serializePortfolio(user.portfolio)
       }
     });
   } catch (error) {

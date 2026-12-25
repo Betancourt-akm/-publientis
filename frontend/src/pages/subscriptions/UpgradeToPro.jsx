@@ -1,15 +1,12 @@
-import React, { useState, useContext } from 'react';
+import React, { useContext } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Context } from '../../context';
-import axiosInstance from '../../utils/axiosInstance';
 import { FaCheck, FaStar, FaChartLine, FaFilter, FaHeadset, FaCheckCircle } from 'react-icons/fa';
 import './UpgradeToPro.css';
 
 const UpgradeToPro = () => {
   const { user } = useContext(Context);
   const navigate = useNavigate();
-  const [loading, setLoading] = useState(false);
-  const [paymentMethod, setPaymentMethod] = useState('wompi'); // wompi o paypal
 
   if (!user || user.role !== 'ORGANIZATION') {
     return (
@@ -24,30 +21,6 @@ const UpgradeToPro = () => {
       </div>
     );
   }
-
-  const handleUpgrade = async () => {
-    setLoading(true);
-    try {
-      // Simular proceso de pago
-      // En producción, aquí iría la integración real con Wompi/PayPal
-      
-      // Por ahora, activar directamente
-      const response = await axiosInstance.post('/api/subscriptions/upgrade-to-pro', {
-        transactionId: `DEMO-${Date.now()}`,
-        frequency: 'monthly'
-      });
-
-      if (response.data.success) {
-        alert('¡Plan PRO activado exitosamente! 🎉');
-        navigate('/jobs/my-offers');
-      }
-    } catch (error) {
-      console.error('Error al activar PRO:', error);
-      alert('Error al procesar el pago. Intenta de nuevo.');
-    } finally {
-      setLoading(false);
-    }
-  };
 
   return (
     <div className="upgrade-pro-page">
@@ -155,39 +128,11 @@ const UpgradeToPro = () => {
 
         {/* Sección de Pago Discreta */}
         <div className="payment-section">
-          <h3>Activa Plan PRO por solo $1 USD/mes</h3>
+          <h3>Plan PRO por $1 USD/mes, próximamente</h3>
           
-          <div className="payment-methods">
-            <button
-              className={`payment-method ${paymentMethod === 'wompi' ? 'active' : ''}`}
-              onClick={() => setPaymentMethod('wompi')}
-            >
-              💳 Wompi (Tarjeta Colombia)
-            </button>
-            <button
-              className={`payment-method ${paymentMethod === 'paypal' ? 'active' : ''}`}
-              onClick={() => setPaymentMethod('paypal')}
-            >
-              💰 PayPal (Internacional)
-            </button>
-          </div>
-
-          <div className="payment-info">
-            <p>✅ Cancela cuando quieras</p>
-            <p>✅ Sin permanencia mínima</p>
-            <p>✅ Primer mes completo garantizado</p>
-          </div>
-
-          <button
-            onClick={handleUpgrade}
-            disabled={loading}
-            className="btn-upgrade"
-          >
-            {loading ? 'Procesando...' : 'Activar Plan PRO - $1 USD/mes'}
-          </button>
-
           <p className="cancel-note">
-            Al continuar, tu plan PRO se activará. Puedes cancelar en cualquier momento desde tu panel.
+            El pago en línea aún no está disponible. Mientras tanto, tu plan gratuito sigue activo y puedes
+            publicar ofertas sin límite.
           </p>
         </div>
 

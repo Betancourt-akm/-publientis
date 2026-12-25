@@ -2,9 +2,9 @@ const userModel = require("../../models/userModel")
 
 async function allUsers(req,res){
     try{
-        console.log("userid all Users",req.userId)
-
         const allUsers = await userModel.find()
+            .select('name email tel role profilePic isVerified provider metadata createdAt')
+            .sort({ createdAt: -1 })
         
         res.json({
             message : "All User ",

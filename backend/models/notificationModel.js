@@ -3,7 +3,7 @@ const mongoose = require('mongoose');
 const notificationSchema = new mongoose.Schema({
   recipient: {
     type: mongoose.Schema.Types.ObjectId,
-    ref: 'User',
+    ref: 'user',
     required: true,
     index: true
   },
@@ -21,7 +21,14 @@ const notificationSchema = new mongoose.Schema({
       'job_offer_approved',
       'job_offer_rejected',
       'friend_request',
-      'friend_request_accepted'
+      'friend_request_accepted',
+      'job_offer_status',
+      'match_interest',
+      'verification_request',
+      'verification_approved',
+      'verification_rejected',
+      'document_validated',
+      'urgent_response_needed'
     ],
     required: true
   },
@@ -37,7 +44,7 @@ const notificationSchema = new mongoose.Schema({
   relatedEntity: {
     entityType: {
       type: String,
-      enum: ['User', 'Application', 'JobOffer', 'Evaluation', 'Chat', 'Friendship']
+      enum: ['User', 'Application', 'JobOffer', 'Evaluation', 'PracticeEvaluation', 'MatchEvent', 'Document', 'Chat', 'Friendship']
     },
     entityId: {
       type: mongoose.Schema.Types.ObjectId

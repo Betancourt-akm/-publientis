@@ -461,9 +461,9 @@ const Perfil = () => {
                   <input
                     type="email"
                     value={editForm.email}
-                    onChange={(e) => setEditForm({...editForm, email: e.target.value})}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                    placeholder="tu@email.com"
+                    readOnly
+                    title="Tu correo identifica tu cuenta. Para cambiarlo, contacta al administrador."
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg bg-gray-100 text-gray-600"
                   />
                 ) : (
                   <p className="text-gray-900 font-medium">{user.email || "No especificado"}</p>

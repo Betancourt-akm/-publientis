@@ -63,6 +63,9 @@ router.use('/platform', platformConfigRoutes); // Ruta final: /api/platform/conf
 router.use('/auth', authRoutes); // Ruta final: /api/auth
 router.use('/users', userRoutes); // Ruta final: /api/users
 router.use('/admin/vendors', adminVendorRoutes); // Ruta final: /api/admin/vendors
+// Las rutas de coordinación van antes de /admin, que solo admite administradores
+router.use('/admin/stats', adminStatsRoutes); // Ruta final: /api/admin/stats
+router.use('/admin/tracking-matrix', trackingMatrixRoutes); // Ruta final: /api/admin/tracking-matrix
 router.use('/admin', adminRoutes); // Ruta final: /api/admin
 
 // E-commerce Routes (controlado por marketplaceEnabled)
@@ -134,12 +137,6 @@ router.use('/cv', requireAcademicAndJobs, cvRoutes); // Ruta final: /api/cv
 
 // Sistema de Evaluaciones Post-Práctica
 router.use('/evaluations', requireAcademicAndJobs, evaluationRoutes); // Ruta final: /api/evaluations
-
-// Estadísticas y Gestión del Admin Panel
-router.use('/admin/stats', adminStatsRoutes); // Ruta final: /api/admin/stats
-
-// Matriz de Seguimiento (Dashboard Reactivo)
-router.use('/admin/tracking-matrix', trackingMatrixRoutes); // Ruta final: /api/admin/tracking-matrix
 
 // Jerarquía Académica (Universidad → Facultad → Programa)
 router.use('/hierarchy', hierarchyRoutes); // Ruta final: /api/hierarchy

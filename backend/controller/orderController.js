@@ -462,8 +462,6 @@ const getAllOrders = async (req, res) => {
     console.log('📦 getAllOrders - Iniciando consulta...');
     console.log('👤 Usuario autenticado:', req.user ? req.user.email : 'NO AUTENTICADO');
     console.log('🔑 Rol del usuario:', req.user ? req.user.role : 'NO ROLE');
-    console.log('🍪 Cookies recibidas:', req.cookies);
-    console.log('🔐 Headers Authorization:', req.headers.authorization);
     console.log('Query params:', req.query);
     
     // Verificar autenticación

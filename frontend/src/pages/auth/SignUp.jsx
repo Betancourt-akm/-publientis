@@ -120,7 +120,6 @@ export default function SignUp() {
 
   const handleSubmit = async e => {
     e.preventDefault();
-    setLoading(true);
 
     const formData = {
       name: data.name,
@@ -128,7 +127,9 @@ export default function SignUp() {
       tel: data.tel,
       role: data.role,
       password: data.password,
-      profilePic: data.profilePic,
+      ...(data.role !== 'ORGANIZATION' && academicHierarchy.programId && {
+        programId: academicHierarchy.programId,
+      }),
     };
 
     if (data.password !== data.confirmPassword) {
@@ -142,8 +143,7 @@ export default function SignUp() {
     }
 
     try {
-      console.log('=== INICIO REGISTRO ===');
-      console.log('Datos a enviar:', formData);
+      setLoading(true);
       
       const response = await axiosInstance.post(SummaryApi.signUP.url, formData);
       
@@ -249,6 +249,11 @@ export default function SignUp() {
                 <option value="FACULTY">👨‍🏫 Docente / Facultad</option>
                 <option value="ORGANIZATION">🏢 Empresa / Institución</option>
               </select>
+              {data.role === 'FACULTY' && (
+                <p className="mt-2 text-sm text-gray-600">
+                  Un administrador debe aprobar tu acceso como docente o coordinador.
+                </p>
+              )}
             </div>
 
             {/* Nombre */}

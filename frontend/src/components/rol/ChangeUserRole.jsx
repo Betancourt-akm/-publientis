@@ -92,6 +92,7 @@ const ChangeUserRole = ({
             >
               <option value="USER">USER</option>
               <option value="ADMIN">ADMIN</option>
+              <option value="ORGANIZATION">ORGANIZATION</option>
               <option value="DOCENTE">DOCENTE</option>
               <option value="STUDENT">STUDENT</option>
               <option value="FACULTY">FACULTY</option>

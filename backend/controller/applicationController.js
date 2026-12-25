@@ -1,6 +1,7 @@
 const Application = require('../models/applicationModel');
 const JobOffer = require('../models/jobOfferModel');
 const { createNotification } = require('./notificationController');
+const { serializePortfolio } = require('../utils/portfolio');
 
 // ========================================
 // --- Postulaciones de Estudiantes ---
@@ -109,7 +110,7 @@ const applyToJob = async (req, res) => {
     // Construir respaldo automático de perfil, CV y procesos/evidencias del estudiante
     let highlightedProcesses = [];
     let processesCount = 0;
-    let resolvedCvUrl = resumeUrl || applicant.portfolio?.cv?.url || '/api/cv/generate';
+    let resolvedCvUrl = resumeUrl || applicant.portfolio?.cv?.at(-1)?.url || '/api/cv/generate';
 
     try {
       const Publication = require('../modules/academic/models/Publication');
@@ -125,9 +126,9 @@ const applyToJob = async (req, res) => {
       }));
 
       const portfolioItems = [
-        ...(applicant.portfolio?.proyectos || []),
-        ...(applicant.portfolio?.planesAula || []),
-        ...(applicant.portfolio?.certificados || [])
+        ...(applicant.portfolio?.projects || []),
+        ...(applicant.portfolio?.lessonPlans || []),
+        ...(applicant.portfolio?.certificates || [])
       ].map((item, idx) => ({
         id: String(item._id || `portfolio-${idx}`),
         title: item.name || item.title || 'Evidencia de portafolio'
@@ -284,16 +285,27 @@ const getApplicationsForJob = async (req, res) => {
 
     const [applications, total] = await Promise.all([
       Application.find(filter)
-        .populate('applicant', 'name email profilePic faculty tel')
+        .populate('applicant', 'name email profilePic faculty tel portfolio')
         .sort(sort)
         .skip(skip)
         .limit(parseInt(limit)),
       Application.countDocuments(filter)
     ]);
 
+    const data = applications.map(item => {
+      const application = item.toObject();
+      if (application.applicant) {
+        const portfolio = serializePortfolio(application.applicant.portfolio);
+        // Sin CV en el portafolio, vale el enlace que adjuntó al postularse
+        if (!portfolio.cv && /^https?:/.test(application.resumeUrl || '')) portfolio.cv = application.resumeUrl;
+        application.applicant.portfolio = portfolio;
+      }
+      return application;
+    });
+
     res.json({
       success: true,
-      data: applications,
+      data,
       pagination: {
         total,
         page: parseInt(page),
@@ -346,10 +358,17 @@ const updateApplicationStatus = async (req, res) => {
         changedAt: new Date(),
         notes: notes || ''
       });
+    }
 
-      await application.save();
+    if (interviewDate) application.interviewDate = interviewDate;
+    if (interviewLocation) application.interviewLocation = interviewLocation;
+    if (internalNotes !== undefined) application.internalNotes = internalNotes;
+    if (score !== undefined) application.score = score;
 
-      // Notificar al estudiante sobre cambio de estado
+    await application.save();
+
+    // Notificar al estudiante sobre cambio de estado
+    if (status) {
       const statusMessages = {
         'en_revision': 'Tu postulación está en revisión',
         'preseleccionado': '¡Felicidades! Has sido preseleccionado',
@@ -359,31 +378,17 @@ const updateApplicationStatus = async (req, res) => {
         'retirado': 'Tu postulación ha sido retirada'
       };
 
-      if (statusMessages[newStatus]) {
-        const jobOffer = await JobOffer.findById(application.jobOffer);
+      if (statusMessages[status]) {
         await createNotification(
           application.applicant,
           'application_status',
           'Estado de Postulación Actualizado',
-          `${statusMessages[newStatus]}: ${jobOffer?.title || 'Oferta laboral'}`,
+          `${statusMessages[status]}: ${application.jobOffer?.title || 'Oferta laboral'}`,
           { entityType: 'Application', entityId: application._id },
-          `/perfil/postulaciones`
+          '/jobs/my-applications'
         );
       }
-
-      res.json({
-        success: true,
-        message: `Estado actualizado a: ${newStatus}`,
-        data: application
-      });
     }
-
-    if (interviewDate) application.interviewDate = interviewDate;
-    if (interviewLocation) application.interviewLocation = interviewLocation;
-    if (internalNotes !== undefined) application.internalNotes = internalNotes;
-    if (score !== undefined) application.score = score;
-
-    await application.save();
 
     res.json({
       success: true,

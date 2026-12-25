@@ -546,6 +546,11 @@ categories: {
   },
 
   // --- Rutas de Upload de Imágenes ---
+  uploadDocument: {
+    url: `${backendDomain}/api/upload/document`,
+    method: 'POST',
+    credentials: 'include',
+  },
   uploadImage: {
     url: `${backendDomain}/api/upload/image`,
     method: 'POST',

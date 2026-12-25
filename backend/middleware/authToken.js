@@ -2,9 +2,6 @@ const jwt = require('jsonwebtoken');
 const userModel = require('../models/userModel');
 
 async function authToken(req, res, next) {
-  console.log(`🔐 Middleware authToken aplicado en ruta: ${req.originalUrl}`);
-  console.log('🍪 Cookies recibidas:', req.cookies);
-  console.log('🔐 Headers Authorization:', req.headers.authorization);
   try {
     let token = null;
 
@@ -12,12 +9,10 @@ async function authToken(req, res, next) {
     // 1. Intentamos obtener el token de la cabecera 'Authorization' (para OAuth)
     if (req.headers.authorization && req.headers.authorization.startsWith('Bearer')) {
       token = req.headers.authorization.split(' ')[1];
-      console.log('✅ Token encontrado en la cabecera Authorization.');
     } 
     // 2. Si no está en la cabecera, lo buscamos en las cookies (para login normal)
     else if (req.cookies?.token) {
       token = req.cookies.token;
-      console.log('✅ Token encontrado en las cookies.');
     }
     // *** FIN DE LA CORRECCIÓN ***
 
@@ -31,7 +26,6 @@ async function authToken(req, res, next) {
 
     // jwt.verify lanza si es inválido o expirado
     const decoded = jwt.verify(token, process.env.JWT_SECRET_KEY);
-    console.log('Token decodificado:', decoded);
     
     if (!decoded.id) {
       throw new Error("Token malformado - falta ID de usuario");

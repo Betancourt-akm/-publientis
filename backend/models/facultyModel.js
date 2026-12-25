@@ -44,7 +44,7 @@ const facultySchema = new mongoose.Schema({
   // Admin de la Facultad
   dean: {
     type: mongoose.Schema.Types.ObjectId,
-    ref: 'User'
+    ref: 'user'
     // Rol: FACULTY o ADMIN
   },
   

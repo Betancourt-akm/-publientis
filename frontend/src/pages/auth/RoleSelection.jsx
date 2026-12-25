@@ -21,7 +21,7 @@ const ROLES = [
   {
     id: 'FACULTY',
     label: 'Docente / Personal de Facultad',
-    description: 'Gestiono seguimiento de egresados, prácticas y matchmaking académico',
+    description: 'Gestiono seguimiento de egresados, prácticas y matchmaking académico. Requiere aprobación de un administrador',
     icon: FaChalkboardTeacher,
     accent: 'purple',
   },

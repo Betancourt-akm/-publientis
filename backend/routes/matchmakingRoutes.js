@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const authToken = require('../middleware/authToken');
+const { authorizeRoles } = require('../middleware/auth');
 const {
   registerMatchInterest,
   getMatchmakingDashboard,
@@ -26,10 +27,10 @@ router.get('/alerts', getMatchAlerts);
 
 // PUT /api/matchmaking/follow-up/:matchId
 // Actualizar seguimiento de match
-router.put('/follow-up/:matchId', updateFollowUp);
+router.put('/follow-up/:matchId', authorizeRoles('ADMIN', 'OWNER', 'FACULTY', 'DOCENTE'), updateFollowUp);
 
 // GET /api/matchmaking/stats/program/:programId
 // Estadísticas por programa
-router.get('/stats/program/:programId', getProgramStats);
+router.get('/stats/program/:programId', authorizeRoles('ADMIN', 'OWNER', 'FACULTY', 'DOCENTE'), getProgramStats);
 
 module.exports = router;

@@ -354,7 +354,7 @@ exports.getProgramStats = async (req, res) => {
     const { months = 3 } = req.query;
 
     // Verificar autorización
-    if (req.user.role === 'DOCENTE' && req.user.academicProgramRef.toString() !== programId) {
+    if (req.user.role === 'DOCENTE' && req.user.academicProgramRef?.toString() !== programId) {
       return res.status(403).json({
         success: false,
         message: 'No autorizado para ver estadísticas de este programa'

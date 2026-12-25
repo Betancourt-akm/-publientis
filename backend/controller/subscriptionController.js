@@ -49,91 +49,15 @@ exports.getMySubscription = async (req, res) => {
   }
 };
 
-// Crear/Actualizar suscripción PRO (después de pago)
+// Activar el plan PRO.
+// Todavía no hay un cobro conectado que el servidor pueda comprobar, así que no se
+// activa ningún plan: el identificador que envía el navegador no demuestra un pago.
 exports.upgradeToPro = async (req, res) => {
-  try {
-    const userId = req.user._id;
-    const { transactionId, frequency = 'monthly' } = req.body;
-    
-    if (req.user.role !== 'ORGANIZATION') {
-      return res.status(403).json({
-        success: false,
-        message: 'Solo las organizaciones pueden actualizar a PRO'
-      });
-    }
-    
-    let subscription = await Subscription.findOne({
-      organization: userId
-    });
-    
-    const newPlan = 'pro';
-    const planFeatures = Subscription.getPlanFeatures(newPlan);
-    
-    if (subscription) {
-      // Actualizar existente
-      const previousPlan = subscription.plan;
-      
-      subscription.plan = newPlan;
-      subscription.status = 'active';
-      subscription.features = planFeatures;
-      subscription.startDate = new Date();
-      subscription.endDate = subscription.calculateEndDate(frequency);
-      subscription.payment = {
-        amount: 1.00,
-        currency: 'USD',
-        frequency,
-        lastPaymentDate: new Date(),
-        nextPaymentDate: subscription.calculateEndDate(frequency),
-        transactionId
-      };
-      
-      subscription.history.push({
-        action: previousPlan === 'free' ? 'upgraded' : 'renewed',
-        previousPlan,
-        newPlan,
-        date: new Date(),
-        notes: `Actualización a ${newPlan.toUpperCase()} - $1 USD/${frequency}`
-      });
-      
-      await subscription.save();
-    } else {
-      // Crear nueva
-      subscription = await Subscription.create({
-        organization: userId,
-        plan: newPlan,
-        status: 'active',
-        features: planFeatures,
-        startDate: new Date(),
-        endDate: subscription.calculateEndDate(frequency),
-        payment: {
-          amount: 1.00,
-          currency: 'USD',
-          frequency,
-          lastPaymentDate: new Date(),
-          nextPaymentDate: subscription.calculateEndDate(frequency),
-          transactionId
-        },
-        history: [{
-          action: 'created',
-          newPlan,
-          date: new Date(),
-          notes: `Suscripción ${newPlan.toUpperCase()} activada - $1 USD/${frequency}`
-        }]
-      });
-    }
-    
-    return res.status(200).json({
-      success: true,
-      message: 'Suscripción PRO activada exitosamente',
-      data: subscription
-    });
-  } catch (error) {
-    console.error('Error en upgradeToPro:', error);
-    return res.status(500).json({
-      success: false,
-      message: error.message || 'Error al actualizar suscripción'
-    });
-  }
+  return res.status(503).json({
+    success: false,
+    code: 'PAYMENT_NOT_AVAILABLE',
+    message: 'El pago en línea del plan PRO aún no está disponible. Tu plan gratuito sigue activo.'
+  });
 };
 
 // Cancelar suscripción (volver a FREE)

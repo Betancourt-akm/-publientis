@@ -1,6 +1,7 @@
 const cloudinary = require('../../config/cloudinary');
 const multer = require('multer');
 const { Readable } = require('stream');
+const { randomUUID } = require('crypto');
 
 // Configurar multer para manejar archivos en memoria
 const storage = multer.memoryStorage();
@@ -18,6 +19,59 @@ const upload = multer({
     }
   }
 });
+
+// Documentos del portafolio (solo PDF)
+const uploadPdf = multer({
+  storage: storage,
+  limits: {
+    fileSize: 10 * 1024 * 1024,
+  },
+  fileFilter: (req, file, cb) => {
+    if (file.mimetype === 'application/pdf') {
+      cb(null, true);
+    } else {
+      cb(new Error('Solo se permiten archivos PDF'), false);
+    }
+  }
+}).single('document');
+
+/**
+ * Subir un documento PDF a Cloudinary
+ */
+const uploadDocument = (req, res) => {
+  uploadPdf(req, res, async (err) => {
+    if (err) {
+      const message = err.code === 'LIMIT_FILE_SIZE' ? 'El PDF supera el máximo de 10 MB' : err.message;
+      return res.status(400).json({ success: false, message });
+    }
+    if (!req.file || req.file.buffer.subarray(0, 5).toString() !== '%PDF-') {
+      return res.status(400).json({ success: false, message: 'El archivo no es un PDF válido' });
+    }
+
+    try {
+      const result = await new Promise((resolve, reject) => {
+        const uploadStream = cloudinary.uploader.upload_stream(
+          {
+            folder: 'portfolio',
+            resource_type: 'raw',
+            public_id: `${randomUUID()}.pdf`
+          },
+          (error, uploaded) => (error ? reject(error) : resolve(uploaded))
+        );
+        Readable.from(req.file.buffer).pipe(uploadStream);
+      });
+
+      return res.json({
+        success: true,
+        message: 'Documento subido exitosamente',
+        data: { url: result.secure_url, public_id: result.public_id }
+      });
+    } catch (error) {
+      console.error('Error subiendo documento:', error.message);
+      return res.status(500).json({ success: false, message: 'Error al subir el documento' });
+    }
+  });
+};
 
 /**
  * Subir una imagen a Cloudinary
@@ -211,6 +265,7 @@ const deleteImage = async (req, res) => {
 module.exports = {
   upload,
   uploadImage,
+  uploadDocument,
   uploadMultipleImages,
   deleteImage
 };

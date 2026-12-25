@@ -16,7 +16,7 @@ const chatSchema = new mongoose.Schema({
   // Participantes de la conversación (para chats directos)
   participants: [{
     type: mongoose.Schema.Types.ObjectId,
-    ref: 'User',
+    ref: 'user',
     required: true
   }],
   
@@ -32,7 +32,7 @@ const chatSchema = new mongoose.Schema({
   // Legacy fields (mantener compatibilidad con chat de soporte)
   userId: {
     type: mongoose.Schema.Types.ObjectId,
-    ref: 'User',
+    ref: 'user',
     index: true
   },
   userName: String,
@@ -40,7 +40,7 @@ const chatSchema = new mongoose.Schema({
   userAvatar: String,
   assignedTo: {
     type: mongoose.Schema.Types.ObjectId,
-    ref: 'User'
+    ref: 'user'
   },
   assignedToName: String,
   

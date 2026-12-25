@@ -5,6 +5,8 @@ const sendEmail = require('../utils/sendEmail');
 const catchAsync = require('../utils/catchAsync');
 const AppError = require('../utils/appError');
 const { generateToken, verifyToken } = require('../utils/jwt');
+const { resolveSignupRole } = require('../utils/signupRole');
+const AcademicProgram = require('../models/academicProgramModel');
 
 /**
  * @desc    Registrar un nuevo usuario
@@ -12,7 +14,7 @@ const { generateToken, verifyToken } = require('../utils/jwt');
  * @access  Public
  */
 exports.register = catchAsync(async (req, res, next) => {
-  const { name, email, password } = req.body;
+  const { name, email, password, tel, role, programId } = req.body;
 
   const existingUser = await User.findOne({ email });
   if (existingUser) {
@@ -22,10 +24,29 @@ exports.register = catchAsync(async (req, res, next) => {
     return next(new AppError('El correo electrónico ya está en uso.', 400));
   }
 
+  const { role: assignedRole, pendingRole } = resolveSignupRole(role);
+
+  // Universidad y facultad se toman del programa elegido para que siempre coincidan
+  let hierarchy = {};
+  if (assignedRole !== 'ORGANIZATION' && typeof programId === 'string' && /^[a-f\d]{24}$/i.test(programId)) {
+    const program = await AcademicProgram.findById(programId).select('university faculty');
+    if (program) {
+      hierarchy = {
+        university: program.university,
+        facultyRef: program.faculty,
+        academicProgramRef: program._id
+      };
+    }
+  }
+
   const newUser = new User({
     name,
     email,
     password,
+    ...(typeof tel === 'string' && tel.trim() && { tel: tel.trim().slice(0, 30) }),
+    role: assignedRole,
+    ...(pendingRole && { metadata: { requestedRole: pendingRole } }),
+    ...hierarchy,
     provider: 'local',
   });
 
@@ -36,21 +57,24 @@ exports.register = catchAsync(async (req, res, next) => {
   await newUser.save();
 
   const verificationUrl = `${process.env.FRONTEND_URL}/verify-email/${verificationToken}`;
-  const message = `¡Gracias por registrarte en MachTAI! Por favor, haz clic en el siguiente enlace para verificar tu cuenta. El enlace es válido por 1 hora:\n\n${verificationUrl}`;
+  const message = `¡Gracias por registrarte en Publientis! Por favor, haz clic en el siguiente enlace para verificar tu cuenta. El enlace es válido por 1 hora:\n\n${verificationUrl}`;
 
   await sendEmail({
     email: newUser.email,
-    subject: 'Verificación de cuenta de MachTAI',
+    subject: 'Verificación de cuenta de Publientis',
     message,
   });
 
   res.status(201).json({
     success: true,
-    message: 'Registro exitoso. Hemos enviado un email de verificación a tu correo electrónico. Tu cuenta no estará activa hasta que completes la verificación.',
+    message: 'Registro exitoso. Hemos enviado un email de verificación a tu correo electrónico. Tu cuenta no estará activa hasta que completes la verificación.' + (pendingRole
+      ? ' Un administrador debe aprobar tu acceso como docente o coordinador.'
+      : ''),
     data: {
       email: newUser.email,
       name: newUser.name,
-      requiresVerification: true
+      requiresVerification: true,
+      pendingRole
     }
   });
 });
@@ -180,12 +204,12 @@ exports.forgotPassword = catchAsync(async (req, res, next) => {
 
     // Enviar el email
     const resetURL = `${process.env.FRONTEND_URL}/reset-password/${resetToken}`;
-    const message = `Recibimos una solicitud para restablecer la contraseña de tu cuenta de MachTAI. Por favor, haz clic en el siguiente enlace para continuar. El enlace es válido por 10 minutos:\n\n${resetURL}`;
+    const message = `Recibimos una solicitud para restablecer la contraseña de tu cuenta de Publientis. Por favor, haz clic en el siguiente enlace para continuar. El enlace es válido por 10 minutos:\n\n${resetURL}`;
 
     try {
       await sendEmail({
         email: user.email,
-        subject: 'Restablecimiento de contraseña de MachTAI',
+        subject: 'Restablecimiento de contraseña de Publientis',
         message,
       });
 
@@ -424,11 +448,11 @@ exports.resendVerification = catchAsync(async (req, res, next) => {
   // Enviar email
   try {
     const verificationUrl = `${process.env.FRONTEND_URL}/verify-email/${verificationToken}`;
-    const message = `¡Hola ${user.name}!\n\nHas solicitado un nuevo enlace de verificación para tu cuenta en MachTAI.\n\nPor favor, haz clic en el siguiente enlace para verificar tu cuenta. El enlace es válido por 1 hora:\n\n${verificationUrl}\n\nSi no solicitaste esto, puedes ignorar este correo.\n\n¡Gracias por unirte a MachTAI!`;
+    const message = `¡Hola ${user.name}!\n\nHas solicitado un nuevo enlace de verificación para tu cuenta en Publientis.\n\nPor favor, haz clic en el siguiente enlace para verificar tu cuenta. El enlace es válido por 1 hora:\n\n${verificationUrl}\n\nSi no solicitaste esto, puedes ignorar este correo.\n\n¡Gracias por unirte a Publientis!`;
 
     await sendEmail({
       email: user.email,
-      subject: 'Nuevo enlace de verificación - MachTAI',
+      subject: 'Nuevo enlace de verificación - Publientis',
       message,
     });
 

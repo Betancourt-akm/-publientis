@@ -71,7 +71,12 @@ const AllUsers = () => {
                                 <td>{el?.name}</td>
                                 <td>{el?.email}</td>
                                 <td>{el?.tel}</td>
-                                <td>{el?.role}</td>
+                                <td>
+                                    {el?.role}
+                                    {el?.role === 'VISITOR' && el?.metadata?.requestedRole && (
+                                        <span className='block text-xs text-amber-700'>Solicita {el.metadata.requestedRole}</span>
+                                    )}
+                                </td>
                                 <td>{moment(el?.createdAt).format('LL')}</td>
                                 <td>
                                     <button

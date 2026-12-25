@@ -94,7 +94,7 @@ const orderSchema = new mongoose.Schema({
   },
   userId: {
     type: mongoose.Schema.Types.ObjectId,
-    ref: 'User',
+    ref: 'user',
     required: false, // Opcional para guest checkout
     default: null,
   },

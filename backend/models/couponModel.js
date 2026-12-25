@@ -97,7 +97,7 @@ const couponSchema = new mongoose.Schema({
   usedBy: [{
     userId: {
       type: mongoose.Schema.Types.ObjectId,
-      ref: 'User'
+      ref: 'user'
     },
     orderId: {
       type: mongoose.Schema.Types.ObjectId,
@@ -113,7 +113,7 @@ const couponSchema = new mongoose.Schema({
   // Metadatos
   createdBy: {
     type: mongoose.Schema.Types.ObjectId,
-    ref: 'User'
+    ref: 'user'
   }
 }, {
   timestamps: true
