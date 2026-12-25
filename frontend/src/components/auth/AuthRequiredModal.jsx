@@ -28,7 +28,7 @@ const AuthRequiredModal = ({ isOpen, onClose, action = 'esta acción' }) => {
               </div>
               <div>
                 <h3 className="text-xl font-bold text-gray-900">
-                  Autenticación Requerida
+                  Autenticación requerida
                 </h3>
                 <p className="text-sm text-gray-500">
                   Necesitas una cuenta
@@ -52,13 +52,13 @@ const AuthRequiredModal = ({ isOpen, onClose, action = 'esta acción' }) => {
               onClick={handleLogin}
               className="w-full px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-medium transition-colors"
             >
-              Iniciar Sesión
+              Iniciar sesión
             </button>
             <button
               onClick={handleSignUp}
               className="w-full px-6 py-3 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 font-medium transition-colors"
             >
-              Crear Cuenta
+              Crear cuenta
             </button>
           </div>
         </div>

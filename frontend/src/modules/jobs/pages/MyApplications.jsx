@@ -6,20 +6,20 @@ import SEO from '../../../components/common/SEO';
 import './MyApplications.css';
 
 const STATUS_CONFIG = {
-  postulado: { label: 'Postulado', color: '#6366f1', icon: <FaClock />, step: 1 },
-  en_revision: { label: 'Perfil y procesos revisados', color: '#f59e0b', icon: <FaEye />, step: 2 },
-  preseleccionado: { label: 'Perfil y procesos revisados', color: '#8b5cf6', icon: <FaCheckCircle />, step: 2 },
-  entrevista: { label: 'En entrevista / prueba', color: '#3b82f6', icon: <FaBriefcase />, step: 3 },
-  aceptado: { label: 'Seleccionado / Convenio', color: '#10b981', icon: <FaCheckCircle />, step: 4 },
-  rechazado: { label: 'Proceso finalizado', color: '#ef4444', icon: <FaTimesCircle />, step: 4, closed: true },
-  retirado: { label: 'Proceso finalizado (retirado)', color: '#64748b', icon: <FaUndo />, step: 4, closed: true }
+  postulado: { label: 'Postulado', color: '#1F3C88', icon: <FaClock />, step: 1 },
+  en_revision: { label: 'Perfil y procesos revisados', color: '#D69E00', icon: <FaEye />, step: 2 },
+  preseleccionado: { label: 'Perfil y procesos revisados', color: '#6C86C6', icon: <FaCheckCircle />, step: 2 },
+  entrevista: { label: 'En entrevista / prueba', color: '#4562AE', icon: <FaBriefcase />, step: 3 },
+  aceptado: { label: 'Seleccionado / convenio', color: '#25804F', icon: <FaCheckCircle />, step: 4 },
+  rechazado: { label: 'Proceso finalizado', color: '#C8372D', icon: <FaTimesCircle />, step: 4, closed: true },
+  retirado: { label: 'Proceso finalizado (retirado)', color: '#5B6579', icon: <FaUndo />, step: 4, closed: true }
 };
 
 const TIMELINE_STAGES = [
   { step: 1, label: 'Postulado' },
   { step: 2, label: 'Perfil y procesos revisados' },
   { step: 3, label: 'En entrevista / prueba' },
-  { step: 4, label: 'Seleccionado / Convenio' }
+  { step: 4, label: 'Seleccionado / convenio' }
 ];
 
 const MyApplications = () => {
@@ -72,9 +72,9 @@ const MyApplications = () => {
 
   return (
     <div className="my-apps">
-      <SEO title="Mis Postulaciones" description="Seguimiento de tus postulaciones a ofertas laborales" />
+      <SEO title="Mis postulaciones" description="Seguimiento de tus postulaciones a ofertas laborales" />
 
-      <h1 className="my-apps__title"><FaBriefcase /> Mis Postulaciones</h1>
+      <h1 className="my-apps__title">Mis postulaciones</h1>
 
       <div className="my-apps__filters">
         <button className={`my-apps__filter ${!filter ? 'my-apps__filter--active' : ''}`} onClick={() => setFilter('')}>Todas</button>

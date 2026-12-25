@@ -2,7 +2,7 @@
 
 .university-dashboard {
   min-height: 100vh;
-  background: linear-gradient(135deg, #f8fafc 0%, #e0e7ff 100%);
+  background: var(--gray-50);
   padding: 2rem;
 }
 
@@ -16,240 +16,95 @@
 }
 
 /* Header */
-.dashboard-header.level-0 {
-  background: linear-gradient(135deg, #1F3C88 0%, #2563eb 100%);
-  border-radius: 1rem;
-  padding: 2rem;
-  margin-bottom: 2rem;
-  box-shadow: 0 8px 24px rgba(31, 60, 136, 0.25);
-}
-
-.header-content {
-  display: flex;
-  align-items: center;
-  gap: 1.5rem;
-  color: white;
-}
-
-.header-icon {
-  font-size: 4rem;
-  opacity: 0.9;
-}
-
-.header-info h1 {
-  font-size: 2rem;
-  font-weight: 700;
-  margin: 0.5rem 0;
-  color: white;
-}
-
-.header-info p {
-  font-size: 1rem;
-  opacity: 0.9;
-  margin: 0;
-}
-
-.level-badge {
-  display: inline-block;
-  padding: 0.375rem 0.875rem;
-  background: rgba(255, 255, 255, 0.2);
-  border-radius: 0.5rem;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
 
 /* KPIs Grid */
-.kpis-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 1.5rem;
-  margin-bottom: 2rem;
-}
-
-.kpi-card {
-  background: white;
-  border-radius: 1rem;
-  padding: 1.5rem;
-  display: flex;
-  align-items: center;
-  gap: 1.5rem;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
-  border: 3px solid;
-  transition: transform 0.2s;
-}
-
-.kpi-card:hover {
-  transform: translateY(-4px);
-}
-
-.kpi-card.primary {
-  border-color: #1F3C88;
-}
-
-.kpi-card.purple {
-  border-color: #7c3aed;
-}
-
-.kpi-card.success {
-  border-color: #10b981;
-}
-
-.kpi-card.warning {
-  border-color: #f59e0b;
-}
-
-.kpi-card.info {
-  border-color: #0ea5e9;
-}
-
-.kpi-icon {
-  width: 4rem;
-  height: 4rem;
-  border-radius: 1rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 2rem;
-  color: white;
-  flex-shrink: 0;
-}
-
-.kpi-card.primary .kpi-icon {
-  background: linear-gradient(135deg, #1F3C88 0%, #2563eb 100%);
-}
-
-.kpi-card.purple .kpi-icon {
-  background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);
-}
-
-.kpi-card.success .kpi-icon {
-  background: linear-gradient(135deg, #059669 0%, #10b981 100%);
-}
-
-.kpi-card.warning .kpi-icon {
-  background: linear-gradient(135deg, #d97706 0%, #f59e0b 100%);
-}
-
-.kpi-card.info .kpi-icon {
-  background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 100%);
-}
-
-.kpi-content {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-}
-
-.kpi-value {
-  font-size: 2.5rem;
-  font-weight: 700;
-  color: #1e293b;
-  line-height: 1;
-}
-
-.kpi-label {
-  font-size: 0.9375rem;
-  font-weight: 600;
-  color: #475569;
-  margin-top: 0.5rem;
-}
-
-.kpi-trend {
-  font-size: 0.8125rem;
-  color: #64748b;
-  margin-top: 0.25rem;
-}
 
 /* Charts Grid */
-.charts-grid {
+.university-dashboard .charts-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
   gap: 1.5rem;
   margin-bottom: 2rem;
 }
 
-.chart-card {
-  background: white;
-  border-radius: 1rem;
+.university-dashboard .chart-card {
+  background: #fff;
+  border-radius: 12px;
   padding: 1.5rem;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  box-shadow: var(--shadow-card);
 }
 
-.chart-card h3 {
+.university-dashboard .chart-card h3 {
   font-size: 1.125rem;
-  font-weight: 700;
-  color: #1e293b;
+  font-weight: 600;
+  color: var(--gray-800);
   margin: 0 0 1.5rem 0;
 }
 
 /* Tabla de Facultades */
-.faculties-table-section {
-  background: white;
-  border-radius: 1rem;
+.university-dashboard .faculties-table-section {
+  background: #fff;
+  border-radius: 12px;
   padding: 1.5rem;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  box-shadow: var(--shadow-card);
   margin-bottom: 2rem;
 }
 
-.faculties-table-section h3 {
+.university-dashboard .faculties-table-section h3 {
   font-size: 1.25rem;
-  font-weight: 700;
-  color: #1e293b;
+  font-weight: 600;
+  color: var(--gray-800);
   margin: 0 0 1.5rem 0;
 }
 
-.table-container {
+.university-dashboard .table-container {
   overflow-x: auto;
 }
 
-.faculties-table {
+.university-dashboard .faculties-table {
   width: 100%;
   border-collapse: collapse;
 }
 
-.faculties-table thead {
-  background: #f8fafc;
+.university-dashboard .faculties-table thead {
+  background: var(--gray-50);
 }
 
-.faculties-table th {
+.university-dashboard .faculties-table th {
   padding: 1rem;
   text-align: left;
   font-size: 0.875rem;
   font-weight: 600;
-  color: #475569;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  border-bottom: 2px solid #e2e8f0;
+  color: var(--gray-600);
+  border-bottom: 2px solid var(--gray-200);
 }
 
-.faculties-table td {
+.university-dashboard .faculties-table td {
   padding: 1rem;
   font-size: 0.9375rem;
-  color: #1e293b;
-  border-bottom: 1px solid #e2e8f0;
+  color: var(--gray-800);
+  border-bottom: 1px solid var(--gray-200);
 }
 
-.faculties-table tbody tr:hover {
-  background: #f8fafc;
+.university-dashboard .faculties-table tbody tr:hover {
+  background: var(--gray-50);
 }
 
-.faculty-name {
+.university-dashboard .faculty-name {
   font-weight: 600;
 }
 
-.code-badge {
+.university-dashboard .code-badge {
   display: inline-block;
   padding: 0.25rem 0.75rem;
-  background: #e0e7ff;
-  color: #3730a3;
+  background: var(--ink-100);
+  color: var(--ink-700);
   border-radius: 0.375rem;
   font-size: 0.8125rem;
   font-weight: 600;
 }
 
-.placement-badge {
+.university-dashboard .placement-badge {
   display: inline-block;
   padding: 0.375rem 0.875rem;
   border-radius: 0.5rem;
@@ -257,127 +112,126 @@
   font-size: 0.875rem;
 }
 
-.placement-badge.high {
-  background: #d1fae5;
-  color: #065f46;
+.university-dashboard .placement-badge.high {
+  background: var(--green-100);
+  color: var(--green-800);
 }
 
-.placement-badge.medium {
-  background: #fef3c7;
-  color: #92400e;
+.university-dashboard .placement-badge.medium {
+  background: var(--marker-100);
+  color: var(--marker-700);
 }
 
-.placement-badge.low {
-  background: #fee2e2;
-  color: #991b1b;
+.university-dashboard .placement-badge.low {
+  background: var(--red-100);
+  color: var(--red-800);
 }
 
-.text-center {
+.university-dashboard .text-center {
   text-align: center;
 }
 
-.action-btn-small {
+.university-dashboard .action-btn-small {
   padding: 0.5rem 1rem;
-  background: #1F3C88;
-  color: white;
+  background: var(--ink-600);
+  color: #fff;
   border: none;
   border-radius: 0.375rem;
   font-size: 0.8125rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
 }
 
-.action-btn-small:hover {
-  background: #162d6b;
+.university-dashboard .action-btn-small:hover {
+  background: var(--ink-900);
 }
 
 /* Programas Overview */
-.programs-overview {
-  background: white;
-  border-radius: 1rem;
+.university-dashboard .programs-overview {
+  background: #fff;
+  border-radius: 12px;
   padding: 1.5rem;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  box-shadow: var(--shadow-card);
 }
 
-.programs-overview h3 {
+.university-dashboard .programs-overview h3 {
   font-size: 1.25rem;
-  font-weight: 700;
-  color: #1e293b;
+  font-weight: 600;
+  color: var(--gray-800);
   margin: 0 0 1.5rem 0;
 }
 
-.programs-grid {
+.university-dashboard .programs-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: 1.5rem;
 }
 
-.faculty-programs-card {
-  border: 2px solid #e2e8f0;
+.university-dashboard .faculty-programs-card {
+  border: 1px solid var(--gray-200);
   border-radius: 0.75rem;
   overflow: hidden;
 }
 
-.faculty-header {
-  background: linear-gradient(135deg, #1F3C88 0%, #2563eb 100%);
-  color: white;
+.university-dashboard .faculty-header {
+  background: var(--ink-600);
+  color: #fff;
   padding: 1rem 1.25rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 
-.faculty-header h4 {
+.university-dashboard .faculty-header h4 {
   font-size: 1rem;
-  font-weight: 700;
+  font-weight: 600;
   margin: 0;
 }
 
-.programs-count {
+.university-dashboard .programs-count {
   font-size: 0.8125rem;
   opacity: 0.9;
 }
 
-.programs-list {
+.university-dashboard .programs-list {
   padding: 1rem;
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
 }
 
-.program-item {
+.university-dashboard .program-item {
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: 0.75rem;
-  background: #f8fafc;
+  background: var(--gray-50);
   border-radius: 0.5rem;
-  border-left: 3px solid #7c3aed;
 }
 
-.program-info {
+.university-dashboard .program-info {
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
 }
 
-.program-name {
+.university-dashboard .program-name {
   font-size: 0.875rem;
   font-weight: 600;
-  color: #1e293b;
+  color: var(--gray-800);
 }
 
-.program-level {
+.university-dashboard .program-level {
   font-size: 0.75rem;
-  color: #64748b;
+  color: var(--gray-500);
 }
 
-.stat-badge {
+.university-dashboard .stat-badge {
   font-size: 0.75rem;
   padding: 0.25rem 0.625rem;
-  background: #e0f2fe;
-  color: #075985;
+  background: var(--ink-100);
+  color: var(--ink-900);
   border-radius: 0.375rem;
   font-weight: 600;
 }
@@ -388,20 +242,14 @@
     padding: 1rem;
   }
 
-  .header-content {
-    flex-direction: column;
-    text-align: center;
-  }
-
-  .kpis-grid {
+  .university-dashboard .charts-grid {
     grid-template-columns: 1fr;
   }
 
-  .charts-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .programs-grid {
+  .university-dashboard .programs-grid {
     grid-template-columns: 1fr;
   }
 }
+
+.university-dashboard .faculty-header { background: none; border-bottom: 1px solid var(--line); color: var(--gray-900); }
+.university-dashboard .faculty-header :is(h4, span) { color: inherit; background: none; }

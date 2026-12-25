@@ -2,11 +2,7 @@ import React, { useState, useEffect, useContext, useRef } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { Context } from '../../../context';
 import academicApi from '../services/academicApi';
-import {
-  FaPlus, FaTrash, FaEye, FaArrowLeft, FaSave,
-  FaUserEdit, FaBriefcase, FaAward, FaNewspaper, FaCheckCircle,
-  FaGraduationCap, FaLanguage, FaMapMarkerAlt, FaChalkboard, FaFlask, FaBook
-} from 'react-icons/fa';
+import { FaPlus, FaTrash, FaEye, FaArrowLeft, FaSave, FaUserEdit, FaBriefcase, FaAward, FaNewspaper, FaGraduationCap, FaLanguage, FaMapMarkerAlt, FaChalkboard, FaFlask } from 'react-icons/fa';
 
 const EditProfile = () => {
   const navigate = useNavigate();
@@ -380,14 +376,16 @@ const EditProfile = () => {
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Header */}
-      <div className="bg-gradient-to-r from-blue-600 to-indigo-700 py-6 px-4">
-        <div className="max-w-5xl mx-auto flex items-center justify-between">
-          <button onClick={() => navigate(`/academic/profile/${user._id}`)} className="flex items-center gap-2 text-white/80 hover:text-white text-sm">
-            <FaArrowLeft /> Ver mi perfil
-          </button>
-          <h1 className="text-white font-bold text-lg">Editar Perfil profesional</h1>
+      <div className="px-4 pt-8">
+        <div className="max-w-5xl mx-auto flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <button onClick={() => navigate(`/academic/profile/${user._id}`)} className="flex items-center gap-2 py-2 text-ink-600 hover:underline text-sm">
+              <FaArrowLeft /> Ver mi perfil
+            </button>
+            <h1 className="text-gray-900 font-semibold text-3xl">Editar perfil profesional</h1>
+          </div>
           <button onClick={saveAll} disabled={savingSection === 'all'}
-            className="flex items-center gap-2 bg-white/20 hover:bg-white/30 text-white text-sm px-4 py-2 rounded-lg font-semibold disabled:opacity-60">
+            className="flex items-center gap-2 bg-ink-600 hover:bg-ink-700 text-white text-sm px-4 h-11 rounded-lg font-semibold disabled:opacity-60">
             {savingSection === 'all' ? 'Guardando...' : <><FaSave /> Guardar todo</>}
           </button>
         </div>
@@ -402,7 +400,7 @@ const EditProfile = () => {
 
         <div className="flex flex-col md:flex-row gap-6 items-start">
           {/* Sidebar sticky */}
-          <div className="md:w-52 shrink-0 sticky top-6 self-start">
+          <div className="w-full md:w-52 shrink-0 md:sticky md:top-20 self-start">
             <div className="bg-white rounded-2xl shadow-sm overflow-hidden">
               {navItems.map(item => {
                 const Icon = item.icon;
@@ -410,10 +408,10 @@ const EditProfile = () => {
                   <button
                     key={item.id}
                     onClick={() => scrollTo(item.id)}
-                    className={`w-full flex items-center gap-3 px-4 py-3 text-sm font-medium transition-colors text-left border-l-4 ${
+                    className={`w-full flex items-center gap-3 px-4 py-3 text-sm font-medium transition-colors text-left ${
                       activeSection === item.id
-                        ? 'border-blue-600 bg-blue-50 text-blue-700'
-                        : 'border-transparent text-gray-600 hover:bg-gray-50'
+                        ? 'bg-blue-50 text-blue-700'
+                        : 'text-gray-600 hover:bg-gray-50'
                     }`}
                   >
                     <Icon className="shrink-0" /> {item.label}
@@ -430,7 +428,7 @@ const EditProfile = () => {
           </div>
 
           {/* Main content — all sections visible */}
-          <div className="flex-1 min-w-0 space-y-6">
+          <div className="flex-1 w-full min-w-0 space-y-6">
 
             {/* ── 1. PRESENTACIÓN ── */}
             <form ref={refs.presentacion} id="presentacion" onSubmit={savePresentation} className="bg-white rounded-2xl shadow-sm p-6 space-y-5 scroll-mt-6">
@@ -459,7 +457,7 @@ const EditProfile = () => {
                 </div>
 
                 <div>
-                  <label className={labelCls}>Línea de investigación / Área de énfasis</label>
+                  <label className={labelCls}>Línea de investigación / área de énfasis</label>
                   <input type="text" name="researchLine" value={formData.researchLine} onChange={handleChange}
                     placeholder="Inteligencia Artificial, Derecho Ambiental, Finanzas Corporativas, Educación Inclusiva..." className={inputCls} />
                 </div>
@@ -566,16 +564,16 @@ const EditProfile = () => {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 bg-blue-50 rounded-xl">
                   <div>
-                    <label className={labelCls}>Universidad / Institución principal</label>
+                    <label className={labelCls}>Universidad / institución principal</label>
                     <input type="text" name="university" value={formData.university} onChange={handleChange} placeholder="Universidad Nacional de Colombia" className={inputCls} />
                   </div>
                   <div>
-                    <label className={labelCls}>Facultad / Departamento</label>
+                    <label className={labelCls}>Facultad / departamento</label>
                     <input type="text" name="faculty" value={formData.faculty} onChange={handleChange} placeholder="Facultad de Ciencias de la Educación" className={inputCls} />
                   </div>
                 </div>
 
-                <p className="text-xs text-gray-500 font-medium uppercase tracking-wide">Historial completo</p>
+                <p className="text-xs text-gray-500 font-medium ">Historial completo</p>
 
                 {formData.educationHistory.map((edu, i) => (
                   <div key={i} className="border border-gray-100 rounded-xl p-4 space-y-3">
@@ -638,11 +636,11 @@ const EditProfile = () => {
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
-                        <label className={labelCls}>Institución / Centro</label>
+                        <label className={labelCls}>Institución / centro</label>
                         <input type="text" value={p.company} onChange={e => handlePracticeChange(i, 'company', e.target.value)} placeholder="Colegio, institución o empresa" className={inputCls} />
                       </div>
                       <div>
-                        <label className={labelCls}>Cargo / Rol</label>
+                        <label className={labelCls}>Cargo / rol</label>
                         <input type="text" value={p.position} onChange={e => handlePracticeChange(i, 'position', e.target.value)} placeholder="Practicante docente, tutor, coordinador..." className={inputCls} />
                       </div>
                       <div>
@@ -674,7 +672,7 @@ const EditProfile = () => {
                 <div>
                   <label className={labelCls}>Habilidades profesionales <span className="text-gray-400 font-normal">(separadas por coma)</span></label>
                   <input type="text" name="skills" value={formData.skills} onChange={handleChange}
-                    placeholder="Python, Gestión de proyectos, Análisis financiero, Derecho laboral, Investigación..." className={inputCls} />
+                    placeholder="Python, gestión de proyectos, Análisis financiero, Derecho laboral, investigación..." className={inputCls} />
                   <p className="text-xs text-gray-400 mt-1">Separa cada habilidad con una coma. Las organizaciones buscan por estas palabras.</p>
                 </div>
 

@@ -1,7 +1,7 @@
 .job-approval-container {
-  background: white;
+  background: #fff;
   border-radius: 0.75rem;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-card);
   overflow: hidden;
 }
 
@@ -17,8 +17,8 @@
 .spinner {
   width: 2rem;
   height: 2rem;
-  border: 3px solid #f1f5f9;
-  border-top-color: #1F3C88;
+  border: 3px solid var(--gray-100);
+  border-top-color: var(--ink-600);
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
 }
@@ -29,8 +29,8 @@
   justify-content: space-between;
   align-items: center;
   padding: 1.5rem;
-  border-bottom: 2px solid #f1f5f9;
-  background-color: #f8fafc;
+  border-bottom: 2px solid var(--gray-100);
+  background-color: var(--gray-50);
 }
 
 .header-info {
@@ -41,16 +41,16 @@
 
 .header-info h3 {
   font-size: 1.25rem;
-  font-weight: 700;
-  color: #1e293b;
+  font-weight: 600;
+  color: var(--gray-800);
   margin: 0;
 }
 
 .pending-count {
   padding: 0.25rem 0.75rem;
-  background-color: #fbbf24;
-  color: #78350f;
-  border-radius: 1rem;
+  background-color: var(--marker-400);
+  color: var(--marker-800);
+  border-radius: 12px;
   font-size: 0.875rem;
   font-weight: 600;
 }
@@ -65,23 +65,23 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.5rem 0.75rem;
-  background-color: white;
-  border: 1px solid #e2e8f0;
+  background-color: #fff;
+  border: 1px solid var(--gray-200);
   border-radius: 0.5rem;
 }
 
 .filter-icon {
-  color: #64748b;
+  color: var(--gray-500);
   font-size: 0.875rem;
 }
 
 .approval-controls select {
   padding: 0.5rem 0.75rem;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--gray-200);
   border-radius: 0.5rem;
   font-size: 0.875rem;
-  color: #475569;
-  background-color: white;
+  color: var(--gray-600);
+  background-color: #fff;
   cursor: pointer;
 }
 
@@ -97,8 +97,8 @@
 }
 
 .approval-table thead {
-  background-color: #1e293b;
-  color: white;
+  background-color: var(--gray-800);
+  color: #fff;
 }
 
 .approval-table th {
@@ -106,17 +106,15 @@
   text-align: left;
   font-weight: 600;
   font-size: 0.8125rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
 }
 
 .approval-table tbody tr {
-  border-bottom: 1px solid #f1f5f9;
+  border-bottom: 1px solid var(--gray-100);
   transition: background-color 0.15s;
 }
 
 .approval-table tbody tr:hover {
-  background-color: #f8fafc;
+  background-color: var(--gray-50);
 }
 
 .approval-table td {
@@ -125,11 +123,11 @@
 
 /* Urgency indicators */
 .offer-row.urgent {
-  background-color: #fef2f2;
+  background-color: var(--red-50);
 }
 
 .offer-row.warning {
-  background-color: #fefce8;
+  background-color: var(--marker-50);
 }
 
 .urgency-badge {
@@ -144,7 +142,7 @@
 
 .title-cell strong {
   display: block;
-  color: #1e293b;
+  color: var(--gray-800);
   margin-bottom: 0.25rem;
 }
 
@@ -153,8 +151,8 @@
   align-items: center;
   gap: 0.25rem;
   padding: 0.25rem 0.5rem;
-  background-color: #fef2f2;
-  color: #dc2626;
+  background-color: var(--red-50);
+  color: var(--red-600);
   border-radius: 0.25rem;
   font-size: 0.75rem;
   font-weight: 500;
@@ -166,27 +164,26 @@
   border-radius: 0.375rem;
   font-size: 0.75rem;
   font-weight: 600;
-  text-transform: uppercase;
 }
 
 .type-badge.practica {
-  background-color: #dbeafe;
-  color: #1e40af;
+  background-color: var(--ink-100);
+  color: var(--ink-700);
 }
 
 .type-badge.empleo {
-  background-color: #d1fae5;
-  color: #065f46;
+  background-color: var(--green-100);
+  color: var(--green-800);
 }
 
 .type-badge.voluntariado {
-  background-color: #fef3c7;
-  color: #92400e;
+  background-color: var(--marker-100);
+  color: var(--marker-700);
 }
 
 .type-badge.investigacion {
-  background-color: #e0e7ff;
-  color: #4338ca;
+  background-color: var(--ink-100);
+  color: var(--ink-600);
 }
 
 /* Organization cell */
@@ -201,12 +198,12 @@
   height: 2rem;
   border-radius: 0.375rem;
   object-fit: cover;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--gray-200);
 }
 
 .slots-cell {
   font-weight: 600;
-  color: #1F3C88;
+  color: var(--ink-600);
 }
 
 /* Action buttons */
@@ -229,7 +226,7 @@
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
   font-size: 0.875rem;
 }
 
@@ -239,32 +236,32 @@
 }
 
 .action-btn.view {
-  background-color: #f1f5f9;
-  color: #475569;
+  background-color: var(--gray-100);
+  color: var(--gray-600);
 }
 
 .action-btn.view:hover:not(:disabled) {
-  background-color: #e2e8f0;
+  background-color: var(--gray-200);
 }
 
 .action-btn.approve {
-  background-color: #d1fae5;
-  color: #065f46;
+  background-color: var(--green-100);
+  color: var(--green-800);
 }
 
 .action-btn.approve:hover:not(:disabled) {
-  background-color: #10b981;
-  color: white;
+  background-color: var(--green-500);
+  color: #fff;
 }
 
 .action-btn.reject {
-  background-color: #fee2e2;
-  color: #991b1b;
+  background-color: var(--red-100);
+  color: var(--red-800);
 }
 
 .action-btn.reject:hover:not(:disabled) {
-  background-color: #dc2626;
-  color: white;
+  background-color: var(--red-600);
+  color: #fff;
 }
 
 /* Empty state */
@@ -275,19 +272,19 @@
 
 .empty-icon {
   font-size: 3rem;
-  color: #10b981;
+  color: var(--green-500);
   margin-bottom: 1rem;
 }
 
 .empty-state h4 {
   font-size: 1.125rem;
   font-weight: 600;
-  color: #1e293b;
+  color: var(--gray-800);
   margin: 0 0 0.5rem 0;
 }
 
 .empty-state p {
-  color: #64748b;
+  color: var(--gray-500);
   margin: 0;
 }
 
@@ -306,23 +303,23 @@
 }
 
 .rejection-modal {
-  background: white;
+  background: #fff;
   border-radius: 0.75rem;
   padding: 2rem;
   max-width: 500px;
   width: 90%;
-  box-shadow: 0 20px 25px rgba(0, 0, 0, 0.15);
+  box-shadow: var(--shadow-float);
 }
 
 .rejection-modal h3 {
   font-size: 1.25rem;
-  font-weight: 700;
-  color: #1e293b;
+  font-weight: 600;
+  color: var(--gray-800);
   margin: 0 0 0.5rem 0;
 }
 
 .modal-subtitle {
-  color: #64748b;
+  color: var(--gray-500);
   font-size: 0.875rem;
   margin: 0 0 1.5rem 0;
 }
@@ -330,14 +327,14 @@
 .rejection-modal label {
   display: block;
   font-weight: 500;
-  color: #475569;
+  color: var(--gray-600);
   margin-bottom: 0.5rem;
 }
 
 .rejection-modal textarea {
   width: 100%;
   padding: 0.75rem;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--gray-200);
   border-radius: 0.5rem;
   font-family: inherit;
   font-size: 0.9375rem;
@@ -346,8 +343,7 @@
 }
 
 .rejection-modal textarea:focus {
-  outline: none;
-  border-color: #1F3C88;
+  border-color: var(--ink-600);
 }
 
 .modal-actions {
@@ -364,25 +360,25 @@
   font-size: 0.9375rem;
   font-weight: 500;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .cancel-btn {
-  background-color: #f1f5f9;
-  color: #475569;
+  background-color: var(--gray-100);
+  color: var(--gray-600);
 }
 
 .cancel-btn:hover:not(:disabled) {
-  background-color: #e2e8f0;
+  background-color: var(--gray-200);
 }
 
 .submit-reject-btn {
-  background-color: #dc2626;
-  color: white;
+  background-color: var(--red-600);
+  color: #fff;
 }
 
 .submit-reject-btn:hover:not(:disabled) {
-  background-color: #b91c1c;
+  background-color: var(--red-700);
 }
 
 .cancel-btn:disabled,

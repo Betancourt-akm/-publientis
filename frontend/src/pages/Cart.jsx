@@ -231,7 +231,7 @@ const Cart = () => {
         <p className="text-gray-600 mb-8">¡Agrega productos para comenzar a comprar!</p>
         <Link
           to="/productos"
-          className="inline-block bg-[#1F3C88] text-white px-8 py-3 rounded-lg hover:bg-[#162D66] transition-colors font-semibold"
+          className="inline-block bg-[#1F3C88] text-white px-8 py-3 rounded-lg hover:bg-[#0E1B3F] transition-colors font-semibold"
         >
           Ver Productos
         </Link>
@@ -340,7 +340,7 @@ const Cart = () => {
             <div className="border-t border-gray-200 pt-3 mb-3">
               <button
                 onClick={openLocationModal}
-                className="w-full flex items-center justify-between p-3 bg-[#FFF9E6] rounded-lg hover:bg-[#FFF5CC] transition-colors mb-3"
+                className="w-full flex items-center justify-between p-3 bg-[#FEF8E3] rounded-lg hover:bg-[#FDEFBF] transition-colors mb-3"
               >
                 <div className="flex items-center gap-2">
                   <FaMapMarkerAlt className="text-[#F2B705]" />
@@ -369,7 +369,7 @@ const Cart = () => {
               </div>
               {cart.totalPrice < 100000 && (
                 <p className="text-xs text-gray-500 mt-2">
-                  💡 Agrega {formatPrice(100000 - cart.totalPrice)} más para envío gratis
+                  Agrega {formatPrice(100000 - cart.totalPrice)} más para envío gratis
                 </p>
               )}
             </div>
@@ -385,7 +385,7 @@ const Cart = () => {
               <>
                 <button
                   onClick={() => setShowShippingModal(true)}
-                  className="w-full bg-[#F2B705] text-white py-3 rounded-lg hover:bg-[#d9a305] transition-colors font-semibold mb-4"
+                  className="w-full bg-[#F2B705] text-white py-3 rounded-lg hover:bg-[#D69E00] transition-colors font-semibold mb-4"
                 >
                   Proceder al Pago
                 </button>
@@ -429,7 +429,7 @@ const Cart = () => {
 
             <Link
               to="/productos"
-              className="block text-center text-[#1F3C88] hover:text-[#162D66] font-semibold"
+              className="block text-center text-[#1F3C88] hover:text-[#0E1B3F] font-semibold"
             >
               Continuar Comprando
             </Link>
@@ -544,7 +544,7 @@ const Cart = () => {
                       type="button"
                       onClick={handleWompiCheckout}
                       disabled={processingWompi}
-                      className="w-full flex items-center justify-center gap-3 bg-gradient-to-r from-purple-600 to-pink-600 text-white py-3 px-4 rounded-lg hover:from-purple-700 hover:to-pink-700 transition-colors font-semibold disabled:opacity-50"
+                      className="w-full flex items-center justify-center gap-3 bg-purple-600 text-white py-3 px-4 rounded-lg hover:from-purple-700 hover:to-pink-700 transition-colors font-semibold disabled:opacity-50"
                     >
                       <FaCreditCard />
                       {processingWompi ? 'Procesando...' : 'Wompi - Tarjeta/PSE/Nequi (COP)'}
@@ -554,7 +554,7 @@ const Cart = () => {
                     <button
                       type="button"
                       onClick={handlePayPalCheckout}
-                      className="w-full flex items-center justify-center gap-3 bg-[#1F3C88] text-white py-3 px-4 rounded-lg hover:bg-[#162D66] transition-colors font-semibold"
+                      className="w-full flex items-center justify-center gap-3 bg-[#1F3C88] text-white py-3 px-4 rounded-lg hover:bg-[#0E1B3F] transition-colors font-semibold"
                     >
                       <FaTruck />
                       PayPal - Tarjeta Internacional (USD)
@@ -573,7 +573,7 @@ const Cart = () => {
                   
                   <div className="mt-4 p-3 bg-purple-50 border border-purple-200 rounded-lg">
                     <p className="text-xs text-purple-800">
-                      💳 <strong>Wompi (Recomendado para Colombia):</strong> Paga en pesos colombianos con tarjeta, PSE, Nequi o Bancolombia QR.
+                      <strong>Wompi (Recomendado para Colombia):</strong> Paga en pesos colombianos con tarjeta, PSE, Nequi o Bancolombia QR.
                     </p>
                   </div>
                 </div>

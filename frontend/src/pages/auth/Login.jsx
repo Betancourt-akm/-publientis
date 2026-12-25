@@ -126,83 +126,53 @@ const Login = () => {
     };
 
     return (
-        <section id='login' className='min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center py-12 px-4'>
+        <section id='login' className='auth'>
             <SEO
-                title="Iniciar Sesión"
+                title="Iniciar sesión"
                 description="Accede a tu cuenta en Publientis. Conecta con la comunidad académica de la Facultad de Educación UdeA."
                 url="https://publientis.online/login"
             />
-            <div className='max-w-md w-full'>
-                <div className='text-center mb-8'>
-                    <div className='inline-flex items-center gap-2 bg-gradient-to-br from-blue-600 to-indigo-700 p-3 rounded-xl mb-4'>
-                        <span className='text-white font-bold text-2xl'>P</span>
+            <div className='auth__inner'>
+                <h1 className='auth__title'>Iniciar sesión</h1>
+                <p className='auth__lead'>¿Aún no tienes cuenta? <Link to={"/sign-up"} className='link'>Regístrate gratis</Link></p>
+                <form onSubmit={handleSubmit} className='auth__form'>
+                    <div className='field'>
+                        <label htmlFor='login-email'>Correo electrónico</label>
+                        <input
+                            type='email'
+                            id='login-email'
+                            name='email'
+                            autoComplete='email'
+                            value={data.email}
+                            onChange={handleOnChange}
+                            required
+                        />
                     </div>
-                    <h1 className='text-3xl font-bold text-gray-900 mb-2'>Bienvenido a Publientis</h1>
-                    <p className='text-gray-600'>Inicia sesión para continuar</p>
-                </div>
-                <div className='bg-white p-8 rounded-2xl shadow-xl'>
-                    <h2 className='text-2xl font-bold mb-6 text-center text-gray-900'>Iniciar Sesión</h2>
-                    <form onSubmit={handleSubmit} className='flex flex-col gap-3'>
-                        <div className='grid'>
-                            <label>Email:</label>
-                            <input 
-                                type='email'
-                                placeholder='Ingrese su email'
-                                name='email'
-                                value={data.email}
-                                onChange={handleOnChange}
-                                className='form-input'
-                                required
-                            />
-                        </div>
-                        <div>
-                            <label>Contraseña:</label>
-                            <input 
-                                type='password' 
-                                placeholder='Ingrese su contraseña'
-                                name='password'
-                                value={data.password}
-                                onChange={handleOnChange}
-                                className='form-input'
-                                required
-                            />
-                            <Link to={'/forgot-password'} className='block w-fit ml-auto hover:underline hover:text-red-600 text-sm mt-1'>
-                                ¿Olvidó su contraseña?
-                            </Link>
-                        </div>
-                        <button disabled={loading} className='w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 disabled:bg-gray-400 transition-all mt-6'>
-                            {loading ? 'Iniciando sesión...' : 'Iniciar Sesión'}
-                        </button>
-                    </form>
-                    <div className='my-6'>
-                        <div className='relative'>
-                            <div className='absolute inset-0 flex items-center'>
-                                <div className='w-full border-t border-gray-300'></div>
-                            </div>
-                            <div className='relative flex justify-center text-sm'>
-                                <span className='px-4 bg-white text-gray-500'>o continuar con</span>
-                            </div>
-                        </div>
-                        
-                        <div className='mt-6 space-y-3'>
-                            <button 
-                                onClick={handleGoogleLogin}
-                                className='w-full border-2 border-gray-300 text-gray-700 py-3 rounded-lg font-medium hover:bg-gray-50 transition-all flex items-center justify-center gap-2'
-                            >
-                                <FaGoogle className='text-red-500' />
-                                Google
-                            </button>
-
-                            <button 
-                                onClick={handleFacebookLogin}
-                                className='w-full border-2 border-gray-300 text-gray-700 py-3 rounded-lg font-medium hover:bg-gray-50 transition-all flex items-center justify-center gap-2'
-                            >
-                                <FaFacebook className='text-blue-600' />
-                                Facebook
-                            </button>
-                        </div>
+                    <div className='field'>
+                        <label htmlFor='login-password'>Contraseña</label>
+                        <input
+                            type='password'
+                            id='login-password'
+                            name='password'
+                            autoComplete='current-password'
+                            value={data.password}
+                            onChange={handleOnChange}
+                            required
+                        />
+                        <Link to={'/forgot-password'} className='link w-fit text-sm py-1'>¿Olvidaste tu contraseña?</Link>
                     </div>
-                    <p className='mt-6 text-center text-gray-600'>¿No tienes cuenta? <Link to={"/sign-up"} className='text-blue-600 hover:text-blue-700 font-semibold hover:underline'>Regístrate gratis</Link></p>
+                    <button disabled={loading} className='button'>
+                        {loading ? 'Iniciando sesión' : 'Iniciar sesión'}
+                    </button>
+                </form>
+                <p className='auth__or'>o continúa con</p>
+                <div className='auth__providers'>
+                    <button type='button' onClick={handleGoogleLogin} className='button-line'>
+                        <FaGoogle aria-hidden='true' /> Google
+                    </button>
+                    <button type='button' onClick={handleFacebookLogin} className='button-line'>
+                        <FaFacebook aria-hidden='true' /> Facebook
+                    </button>
                 </div>
             </div>
         </section>

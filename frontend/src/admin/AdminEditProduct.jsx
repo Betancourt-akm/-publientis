@@ -194,7 +194,7 @@ const AdminEditProduct = () => {
           placeholder={"Escribe una característica por línea:\nRecargable USB\nResistente al agua\nBatería de 90 minutos\nCuchillas de acero inoxidable"}
           className="p-2 bg-slate-100 border rounded">
         </textarea>
-        <p className="text-xs text-slate-500 italic">💡 Tip: Escribe cada característica en una línea nueva</p>
+        <p className="text-xs text-slate-500 italic">Tip: Escribe cada característica en una línea nueva</p>
 
         <button type="submit" className="px-4 py-2 bg-red-600 text-white rounded hover:bg-red-700">Actualizar Producto</button>
       </form>

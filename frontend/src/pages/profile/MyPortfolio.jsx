@@ -173,7 +173,7 @@ const MyPortfolio = () => {
   return (
     <div className="my-portfolio-page">
       <div className="portfolio-header">
-        <h1>Mi Portafolio Profesional</h1>
+        <h1>Mi portafolio profesional</h1>
         <p className="portfolio-subtitle">
           Gestiona tus documentos profesionales para destacar en postulaciones
         </p>
@@ -185,7 +185,7 @@ const MyPortfolio = () => {
       <section className="portfolio-section">
         <div className="section-header">
           <h2>
-            <FaFilePdf /> Hoja de Vida (CV)
+            <FaFilePdf /> Hoja de vida (CV)
           </h2>
           {!portfolio.cv && (
             <label className="btn-upload">
@@ -239,7 +239,7 @@ const MyPortfolio = () => {
       <section className="portfolio-section">
         <div className="section-header">
           <h2>
-            <FaFileAlt /> Trabajos Académicos
+            <FaFileAlt /> Trabajos académicos
           </h2>
           <label className="btn-upload">
             <input
@@ -249,7 +249,7 @@ const MyPortfolio = () => {
               disabled={uploading}
               style={{ display: 'none' }}
             />
-            <FaPlus /> Agregar Plan
+            <FaPlus /> Agregar plan
           </label>
         </div>
 
@@ -298,7 +298,7 @@ const MyPortfolio = () => {
       <section className="portfolio-section">
         <div className="section-header">
           <h2>
-            <FaFilePdf /> Certificados y Diplomas
+            <FaFilePdf /> Certificados y diplomas
           </h2>
           <label className="btn-upload">
             <input
@@ -308,7 +308,7 @@ const MyPortfolio = () => {
               disabled={uploading}
               style={{ display: 'none' }}
             />
-            <FaPlus /> Agregar Certificado
+            <FaPlus /> Agregar certificado
           </label>
         </div>
 
@@ -356,7 +356,7 @@ const MyPortfolio = () => {
       <section className="portfolio-section">
         <div className="section-header">
           <h2>
-            <FaFileAlt /> Proyectos y Trabajos
+            <FaFileAlt /> Proyectos y trabajos
           </h2>
           <label className="btn-upload">
             <input
@@ -366,7 +366,7 @@ const MyPortfolio = () => {
               disabled={uploading}
               style={{ display: 'none' }}
             />
-            <FaPlus /> Agregar Proyecto
+            <FaPlus /> Agregar proyecto
           </label>
         </div>
 
@@ -467,7 +467,7 @@ const MyPortfolio = () => {
                     />
                   </div>
                   <div className="form-group">
-                    <label>Fecha de Emisión</label>
+                    <label>Fecha de emisión</label>
                     <input
                       type="date"
                       value={formData.issueDate}

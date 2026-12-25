@@ -62,46 +62,42 @@ const ChangePassword = () => {
     };
 
     const passwordFields = [
-        { label: 'Contraseña Actual', name: 'currentPassword' },
-        { label: 'Nueva Contraseña', name: 'newPassword' },
-        { label: 'Confirmar Nueva Contraseña', name: 'confirmPassword' },
+        { label: 'Contraseña actual', name: 'currentPassword' },
+        { label: 'Nueva contraseña', name: 'newPassword' },
+        { label: 'Confirmar nueva contraseña', name: 'confirmPassword' },
     ];
 
     return (
-        <div className='mx-auto container p-4 max-w-lg mt-12'>
-            <div className='bg-white p-6 shadow-lg rounded-md'>
-                <h2 className='text-2xl font-bold mb-6 text-center'>Cambiar Contraseña</h2>
-                <form onSubmit={handleSubmit} className='flex flex-col gap-4'>
+        <section className='auth'>
+            <div className='auth__inner'>
+                <h1 className='auth__title'>Cambiar contraseña</h1>
+                <form onSubmit={handleSubmit} className='auth__form'>
                     {passwordFields.map(field => (
-                        <div key={field.name}>
-                            <label className='mb-1 font-semibold'>{field.label}:</label>
-                            <div className='bg-slate-100 p-2 flex items-center rounded-md'>
+                        <div key={field.name} className='field'>
+                            <label htmlFor={field.name}>{field.label}</label>
+                            <div className='field__reveal'>
                                 <input
                                     type={showPasswords[field.name] ? 'text' : 'password'}
+                                    id={field.name}
                                     name={field.name}
-                                    placeholder='••••••••'
+                                    autoComplete={field.name === 'currentPassword' ? 'current-password' : 'new-password'}
                                     value={data[field.name]}
                                     onChange={handleOnChange}
                                     required
-                                    className='w-full h-full outline-none bg-transparent'
                                     disabled={loading}
                                 />
-                                <div className='cursor-pointer text-xl text-gray-500' onClick={() => toggleShowPassword(field.name)}>
+                                <button type='button' aria-label={showPasswords[field.name] ? 'Ocultar contraseña' : 'Mostrar contraseña'} onClick={() => toggleShowPassword(field.name)}>
                                     {showPasswords[field.name] ? <FaEyeSlash /> : <FaEye />}
-                                </div>
+                                </button>
                             </div>
                         </div>
                     ))}
-                    <button 
-                        type='submit' 
-                        disabled={loading}
-                        className='bg-red-600 hover:bg-red-700 text-white px-6 py-2 w-full rounded-md hover:scale-105 transition-all mt-4 disabled:bg-slate-400 disabled:cursor-not-allowed'
-                    >
-                        {loading ? 'Actualizando...' : 'Actualizar Contraseña'}
+                    <button type='submit' disabled={loading} className='button'>
+                        {loading ? 'Guardando' : 'Guardar contraseña'}
                     </button>
                 </form>
             </div>
-        </div>
+        </section>
     );
 };
 

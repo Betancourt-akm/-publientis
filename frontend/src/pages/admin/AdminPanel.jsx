@@ -42,7 +42,7 @@ const AdminPanel = () => {
     const academicLinks = [
         {
             path: "/admin/control-panel",
-            label: "Control de Vacantes",
+            label: "Control de vacantes",
             icon: <FaTasks className="mr-2" />,
             description: "Aprobaciones, semáforo y convenios",
             external: true
@@ -63,7 +63,7 @@ const AdminPanel = () => {
         },
         {
             path: "/jobs/approval",
-            label: "Aprobar Ofertas",
+            label: "Aprobar ofertas",
             icon: <FaCheckCircle className="mr-2" />,
             description: "Ofertas pendientes de aprobación",
             external: true
@@ -74,13 +74,13 @@ const AdminPanel = () => {
     const adminLinks = [
         {
             path: "modulos",
-            label: "Control de Módulos",
+            label: "Control de módulos",
             icon: <FaSlidersH className="mr-2" />,
             description: "Interruptores de funcionalidad"
         },
         {
             path: "verificacion",
-            label: "Verificación Docente",
+            label: "Verificación docente",
             icon: <FaCheckCircle className="mr-2" />,
             description: "Checklist documental y Ley 1918"
         },
@@ -92,7 +92,7 @@ const AdminPanel = () => {
         },
         {
             path: "manual-data",
-            label: "Gestión Manual",
+            label: "Gestión manual",
             icon: <FaClipboardList className="mr-2" />,
             description: "Convenios, vacantes y tags"
         },
@@ -128,7 +128,7 @@ const AdminPanel = () => {
 
     const renderNavSection = (title, links, icon) => (
         <div className="mb-2">
-            <div className="px-4 py-2 text-xs font-bold uppercase tracking-wider text-gray-400">
+            <div className="px-4 py-2 text-xs font-bold text-gray-400">
                 {title}
             </div>
             {links.map((link, index) => (
@@ -136,9 +136,9 @@ const AdminPanel = () => {
                     key={index}
                     to={link.external ? link.path : `/admin-panel/${link.path}`} 
                     className={`
-                        px-4 py-3 mx-2 mb-1 rounded-lg transition-all duration-200 flex items-center
+                        px-4 py-3 mx-2 mb-1 rounded-lg transition-colors duration-200 flex items-center
                         ${isActive(link.path) 
-                            ? 'bg-gradient-to-r from-[#1F3C88] to-[#2563EB] text-white shadow-lg' 
+                            ? 'bg-[#1F3C88] text-white shadow-lg' 
                             : 'hover:bg-blue-50 text-gray-700 hover:text-[#1F3C88]'}
                     `}
                 >
@@ -188,7 +188,7 @@ const AdminPanel = () => {
                         <div className="px-4 py-2">
                             <button 
                                 onClick={() => setShowLegacy(!showLegacy)}
-                                className="flex items-center w-full text-xs font-bold uppercase tracking-wider text-gray-400 hover:text-gray-600 transition-colors"
+                                className="flex items-center w-full text-xs font-bold text-gray-400 hover:text-gray-600 transition-colors"
                             >
                                 {showLegacy ? <FaChevronDown className="mr-1" size={10} /> : <FaChevronRight className="mr-1" size={10} />}
                                 Tienda / Recursos
@@ -199,7 +199,7 @@ const AdminPanel = () => {
                                 key={index}
                                 to={`/admin-panel/${link.path}`}
                                 className={`
-                                    px-4 py-2 mx-2 mb-1 rounded-lg transition-all duration-200 flex items-center text-sm
+                                    px-4 py-2 mx-2 mb-1 rounded-lg transition-colors duration-200 flex items-center text-sm
                                     ${isActive(link.path) 
                                         ? 'bg-gray-200 text-gray-800' 
                                         : 'hover:bg-gray-50 text-gray-500 hover:text-gray-700'}
@@ -239,7 +239,7 @@ const AdminPanel = () => {
         {/* Contenido principal */}
         <main className='w-full h-full p-4 bg-gray-50'>
             <div className="mb-6">
-                <h1 className="text-2xl font-bold text-gray-800">Panel de Administración</h1>
+                <h1 className="text-2xl font-bold text-gray-800">Panel de administración</h1>
                 <p className="text-sm text-gray-500">
                     Gestión académica y administrativa de Publientis
                 </p>

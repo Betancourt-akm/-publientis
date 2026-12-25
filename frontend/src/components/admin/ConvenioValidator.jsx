@@ -56,7 +56,7 @@ const ConvenioValidator = () => {
         <div className="header-title">
           <FaFileContract className="title-icon" />
           <div>
-            <h3>Validador de Convenios Institucionales</h3>
+            <h3>Validador de convenios institucionales</h3>
             <p className="subtitle">Control de legalidad de prácticas profesionales</p>
           </div>
         </div>
@@ -71,7 +71,7 @@ const ConvenioValidator = () => {
             </div>
             <div className="card-content">
               <span className="card-value">{summary.total}</span>
-              <span className="card-label">Total Instituciones</span>
+              <span className="card-label">Total instituciones</span>
             </div>
           </div>
 
@@ -81,7 +81,7 @@ const ConvenioValidator = () => {
             </div>
             <div className="card-content">
               <span className="card-value">{summary.expired}</span>
-              <span className="card-label">Convenios Vencidos</span>
+              <span className="card-label">Convenios vencidos</span>
             </div>
           </div>
 
@@ -91,7 +91,7 @@ const ConvenioValidator = () => {
             </div>
             <div className="card-content">
               <span className="card-value">{summary.expiringSoon}</span>
-              <span className="card-label">Por Vencer (30 días)</span>
+              <span className="card-label">Por vencer (30 días)</span>
             </div>
           </div>
 
@@ -125,7 +125,7 @@ const ConvenioValidator = () => {
           className={`filter-tab expiring ${filter === 'expiring_soon' ? 'active' : ''}`}
           onClick={() => setFilter('expiring_soon')}
         >
-          Por Vencer ({summary?.expiringSoon || 0})
+          Por vencer ({summary?.expiringSoon || 0})
         </button>
         <button
           className={`filter-tab active-tab ${filter === 'active' ? 'active' : ''}`}
@@ -204,7 +204,7 @@ const ConvenioValidator = () => {
                     )}
                     {convenio.status === 'expiring_soon' && (
                       <button className="renew-btn">
-                        Enviar Recordatorio de Renovación
+                        Enviar recordatorio de renovación
                       </button>
                     )}
                     {convenio.documentUrl && (
@@ -214,7 +214,7 @@ const ConvenioValidator = () => {
                         rel="noopener noreferrer"
                         className="view-doc-btn"
                       >
-                        Ver Documento
+                        Ver documento
                       </a>
                     )}
                   </div>

@@ -6,6 +6,16 @@ import moment from 'moment';
 import { MdModeEdit } from "react-icons/md";
 import ChangeUserRole from '../../components/rol/ChangeUserRole';
 
+const ROLE_LABELS = {
+  STUDENT: 'Egresado o estudiante',
+  ORGANIZATION: 'Institución',
+  FACULTY: 'Facultad',
+  DOCENTE: 'Docente',
+  ADMIN: 'Administrador',
+  OWNER: 'Propietario',
+  GENERAL: 'General'
+};
+
 const AllUsers = () => {
     const [allUser, setAllUsers] = useState([]);
     const [openUpdateRole, setOpenUpdateRole] = useState(false);
@@ -46,21 +56,21 @@ const AllUsers = () => {
     }, []);
 
     return (
-        <div className='bg-white pb-4'>
+        <div className='bg-white border border-gray-200 rounded-xl overflow-x-auto'>
             {loading ? (
-                <p>Loading...</p>
+                <p className='p-6 text-gray-600'>Cargando usuarios</p>
             ) : error ? (
-                <p className='text-red-500'>{error}</p> // Muestra el mensaje de error en rojo
+                <p className='p-6 text-red-600'>{error}</p> // Muestra el mensaje de error en rojo
             ) : (
-                <table className='w-full userTable'>
+                <table className='users-table'>
                     <thead>
-                        <tr className='bg-black text-white'>
-                            <th>Sr.</th>
+                        <tr>
+                            <th>N.º</th>
                             <th>Nombre</th>
-                            <th>Email</th>
-                            <th>tel</th>
-                            <th>Role</th>
-                            <th>Fecha de Creación</th>
+                            <th>Correo</th>
+                            <th>Celular</th>
+                            <th>Rol</th>
+                            <th>Registro</th>
                             <th>Acciones</th>
                         </tr>
                     </thead>
@@ -71,11 +81,12 @@ const AllUsers = () => {
                                 <td>{el?.name}</td>
                                 <td>{el?.email}</td>
                                 <td>{el?.tel}</td>
-                                <td>{el?.role}</td>
-                                <td>{moment(el?.createdAt).format('LL')}</td>
+                                <td>{ROLE_LABELS[el?.role] || el?.role}</td>
+                                <td>{moment(el?.createdAt).format('DD/MM/YYYY')}</td>
                                 <td>
                                     <button
-                                        className='bg-green-100 p-2 rounded-full cursor-pointer hover:bg-green-500 hover:text-white'
+                                        className='w-10 h-10 grid place-items-center rounded-lg border border-gray-300 text-gray-700 hover:bg-gray-50'
+                                        aria-label={`Cambiar rol de ${el?.name}`}
                                         onClick={() => {
                                             setUpdateUserDetails(el);
                                             setOpenUpdateRole(true);

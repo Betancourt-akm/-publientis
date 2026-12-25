@@ -6,8 +6,8 @@
 
 .create-job__title {
   font-size: 1.75rem;
-  font-weight: 700;
-  color: #1a1a2e;
+  font-weight: 600;
+  color: var(--gray-800);
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -15,7 +15,7 @@
 }
 
 .create-job__subtitle {
-  color: #6b7280;
+  color: var(--gray-500);
   margin-bottom: 2rem;
 }
 
@@ -26,23 +26,23 @@
 }
 
 .create-job__section {
-  background: white;
-  border: 1px solid #e5e7eb;
-  border-radius: 16px;
+  background: #fff;
+  border: 1px solid var(--gray-200);
+  border-radius: 12px;
   padding: 1.5rem;
   margin-bottom: 1rem;
 }
 
 .create-job__section h2 {
   font-size: 1.1rem;
-  font-weight: 700;
-  color: #1a1a2e;
+  font-weight: 600;
+  color: var(--gray-800);
   margin: 0 0 1rem;
 }
 
 .create-job__hint {
   font-size: 0.85rem;
-  color: #9ca3af;
+  color: var(--gray-400);
   margin-bottom: 0.75rem;
 }
 
@@ -57,15 +57,15 @@
 .create-job__field label {
   font-size: 0.85rem;
   font-weight: 600;
-  color: #374151;
+  color: var(--gray-700);
 }
 
 .create-job__field input,
 .create-job__field select,
 .create-job__field textarea {
   padding: 0.7rem 0.85rem;
-  border: 1.5px solid #d1d5db;
-  border-radius: 10px;
+  border: 1.5px solid var(--gray-300);
+  border-radius: 8px;
   font-size: 0.95rem;
   font-family: inherit;
   transition: border-color 0.2s;
@@ -75,8 +75,7 @@
 .create-job__field input:focus,
 .create-job__field select:focus,
 .create-job__field textarea:focus {
-  outline: none;
-  border-color: #6366f1;
+  border-color: var(--ink-600);
 }
 
 .create-job__row {
@@ -99,22 +98,21 @@
 .create-job__requirement-row input {
   flex: 1;
   padding: 0.6rem 0.85rem;
-  border: 1.5px solid #d1d5db;
-  border-radius: 10px;
+  border: 1.5px solid var(--gray-300);
+  border-radius: 8px;
   font-size: 0.95rem;
 }
 
 .create-job__requirement-row input:focus {
-  outline: none;
-  border-color: #6366f1;
+  border-color: var(--ink-600);
 }
 
 .create-job__remove-btn {
   width: 36px;
   height: 36px;
   border: none;
-  background: #fef2f2;
-  color: #ef4444;
+  background: var(--red-50);
+  color: var(--red-500);
   border-radius: 8px;
   cursor: pointer;
   display: flex;
@@ -124,7 +122,7 @@
 }
 
 .create-job__remove-btn:hover {
-  background: #fee2e2;
+  background: var(--red-100);
 }
 
 .create-job__add-btn {
@@ -133,17 +131,17 @@
   gap: 0.35rem;
   padding: 0.5rem 1rem;
   background: none;
-  color: #6366f1;
-  border: 1.5px dashed #6366f1;
+  color: var(--ink-600);
+  border: 1.5px dashed var(--ink-600);
   border-radius: 8px;
   cursor: pointer;
   font-weight: 500;
   font-size: 0.9rem;
-  transition: all 0.2s;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .create-job__add-btn:hover {
-  background: #eef2ff;
+  background: var(--ink-50);
 }
 
 /* Faculties */
@@ -155,24 +153,24 @@
 
 .create-job__faculty-btn {
   padding: 0.4rem 1rem;
-  border: 1.5px solid #d1d5db;
-  border-radius: 20px;
-  background: white;
-  color: #6b7280;
+  border: 1.5px solid var(--gray-300);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--gray-500);
   font-size: 0.9rem;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .create-job__faculty-btn:hover {
-  border-color: #6366f1;
-  color: #6366f1;
+  border-color: var(--ink-600);
+  color: var(--ink-600);
 }
 
 .create-job__faculty-btn--active {
-  background: #6366f1;
-  color: white;
-  border-color: #6366f1;
+  background: var(--ink-600);
+  color: #fff;
+  border-color: var(--ink-600);
 }
 
 /* Actions */
@@ -188,18 +186,18 @@
   justify-content: center;
   gap: 0.5rem;
   padding: 0.9rem 2rem;
-  background: #6366f1;
-  color: white;
+  background: var(--ink-600);
+  color: #fff;
   border: none;
   border-radius: 12px;
   font-size: 1rem;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
   transition: background 0.2s;
 }
 
 .create-job__submit:hover:not(:disabled) {
-  background: #4f46e5;
+  background: var(--ink-500);
 }
 
 .create-job__submit:disabled {
@@ -209,18 +207,18 @@
 
 .create-job__cancel {
   padding: 0.9rem 2rem;
-  background: white;
-  color: #6b7280;
-  border: 1.5px solid #d1d5db;
+  background: #fff;
+  color: var(--gray-500);
+  border: 1.5px solid var(--gray-300);
   border-radius: 12px;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .create-job__cancel:hover {
-  border-color: #ef4444;
-  color: #ef4444;
+  border-color: var(--red-500);
+  color: var(--red-500);
 }
 
 @media (max-width: 640px) {

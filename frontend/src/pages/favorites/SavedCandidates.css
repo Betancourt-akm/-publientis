@@ -1,6 +1,6 @@
 .saved-candidates-page {
   min-height: 100vh;
-  background-color: #f8fafc;
+  background-color: var(--gray-50);
   padding: 2rem 0;
 }
 
@@ -12,10 +12,10 @@
 
 /* Header */
 .saved-header {
-  background: white;
+  background: #fff;
   padding: 1.5rem 2rem;
-  border-radius: 1rem;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  border-radius: 12px;
+  box-shadow: var(--shadow-card);
   margin-bottom: 1.5rem;
   display: flex;
   justify-content: space-between;
@@ -30,19 +30,19 @@
 
 .page-icon {
   font-size: 2rem;
-  color: #1F3C88;
+  color: var(--ink-600);
 }
 
 .header-title h1 {
   font-size: 1.875rem;
-  font-weight: 700;
-  color: #1e293b;
+  font-weight: 600;
+  color: var(--gray-800);
   margin: 0;
 }
 
 .saved-count {
-  background-color: #1F3C88;
-  color: white;
+  background-color: var(--ink-600);
+  color: #fff;
   font-size: 0.875rem;
   font-weight: 600;
   padding: 0.25rem 0.75rem;
@@ -50,8 +50,8 @@
 }
 
 .recent-badge {
-  background-color: #dbeafe;
-  color: #1e40af;
+  background-color: var(--ink-100);
+  color: var(--ink-700);
   font-size: 0.875rem;
   font-weight: 500;
   padding: 0.5rem 1rem;
@@ -60,10 +60,10 @@
 
 /* Filtros */
 .filters-section {
-  background: white;
+  background: #fff;
   padding: 1.25rem 1.5rem;
   border-radius: 0.75rem;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-card);
   margin-bottom: 1.5rem;
 }
 
@@ -73,11 +73,11 @@
   gap: 0.5rem;
   margin-bottom: 1rem;
   font-weight: 600;
-  color: #475569;
+  color: var(--gray-600);
 }
 
 .filter-icon {
-  color: #1F3C88;
+  color: var(--ink-600);
 }
 
 .tag-filters {
@@ -88,25 +88,25 @@
 
 .tag-filter {
   padding: 0.5rem 1rem;
-  border: 2px solid #e2e8f0;
-  background: white;
+  border: 1px solid var(--gray-200);
+  background: #fff;
   border-radius: 0.5rem;
   font-size: 0.875rem;
   font-weight: 500;
-  color: #64748b;
+  color: var(--gray-500);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .tag-filter:hover {
-  border-color: #cbd5e1;
-  background-color: #f8fafc;
+  border-color: var(--gray-300);
+  background-color: var(--gray-50);
 }
 
 .tag-filter.active {
-  border-color: #1F3C88;
-  background-color: #1F3C88;
-  color: white;
+  border-color: var(--ink-600);
+  background-color: var(--ink-600);
+  color: #fff;
 }
 
 /* Lista de candidatos */
@@ -117,15 +117,15 @@
 }
 
 .candidate-card {
-  background: white;
+  background: #fff;
   border-radius: 0.75rem;
   padding: 1.5rem;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-  transition: all 0.2s;
+  box-shadow: var(--shadow-card);
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .candidate-card:hover {
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-card-hover);
 }
 
 .candidate-header {
@@ -135,7 +135,7 @@
   gap: 1.5rem;
   margin-bottom: 1rem;
   padding-bottom: 1rem;
-  border-bottom: 1px solid #f1f5f9;
+  border-bottom: 1px solid var(--gray-100);
 }
 
 .candidate-info {
@@ -149,7 +149,7 @@
   height: 4rem;
   border-radius: 0.75rem;
   object-fit: cover;
-  border: 2px solid #e2e8f0;
+  border: 2px solid var(--gray-200);
 }
 
 .candidate-details {
@@ -158,8 +158,8 @@
 
 .candidate-name {
   font-size: 1.25rem;
-  font-weight: 700;
-  color: #1e293b;
+  font-weight: 600;
+  color: var(--gray-800);
   margin: 0 0 0.5rem 0;
 }
 
@@ -175,12 +175,12 @@
   align-items: center;
   gap: 0.375rem;
   font-size: 0.875rem;
-  color: #64748b;
+  color: var(--gray-500);
 }
 
 .meta-badge {
-  background-color: #e0e7ff;
-  color: #4338ca;
+  background-color: var(--ink-100);
+  color: var(--ink-600);
   font-size: 0.75rem;
   font-weight: 600;
   padding: 0.25rem 0.625rem;
@@ -194,16 +194,16 @@
 }
 
 .ped-tag {
-  background-color: #f1f5f9;
-  color: #475569;
+  background-color: var(--gray-100);
+  color: var(--gray-600);
   font-size: 0.75rem;
   padding: 0.25rem 0.625rem;
   border-radius: 0.375rem;
 }
 
 .ped-tag.more {
-  background-color: #1F3C88;
-  color: white;
+  background-color: var(--ink-600);
+  color: #fff;
   font-weight: 600;
 }
 
@@ -223,36 +223,36 @@
   font-size: 0.875rem;
   font-weight: 500;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
   text-decoration: none;
 }
 
 .action-button.view {
-  background-color: #1F3C88;
-  color: white;
+  background-color: var(--ink-600);
+  color: #fff;
 }
 
 .action-button.view:hover {
-  background-color: #162d6b;
+  background-color: var(--ink-900);
 }
 
 .action-button.contact {
-  background-color: #10b981;
-  color: white;
+  background-color: var(--green-500);
+  color: #fff;
   padding: 0.625rem;
 }
 
 .action-button.contact:hover {
-  background-color: #059669;
+  background-color: var(--green-600);
 }
 
 .action-button.danger {
-  background-color: #fee2e2;
-  color: #dc2626;
+  background-color: var(--red-100);
+  color: var(--red-600);
 }
 
 .action-button.danger:hover {
-  background-color: #fecaca;
+  background-color: var(--red-200);
 }
 
 /* Candidate Body */
@@ -266,12 +266,12 @@
   align-items: center;
   margin-bottom: 1rem;
   font-size: 0.875rem;
-  color: #64748b;
+  color: var(--gray-500);
 }
 
 .linked-offer {
-  background-color: #e0e7ff;
-  color: #4338ca;
+  background-color: var(--ink-100);
+  color: var(--ink-600);
   padding: 0.25rem 0.75rem;
   border-radius: 0.375rem;
   font-weight: 500;
@@ -279,13 +279,13 @@
 
 /* Notes Display */
 .notes-display {
-  background-color: #f8fafc;
+  background-color: var(--gray-50);
   padding: 1rem;
   border-radius: 0.5rem;
 }
 
 .candidate-notes {
-  color: #475569;
+  color: var(--gray-600);
   font-size: 0.9375rem;
   line-height: 1.6;
   margin: 0 0 0.75rem 0;
@@ -299,8 +299,8 @@
 }
 
 .tag-badge {
-  background-color: #1F3C88;
-  color: white;
+  background-color: var(--ink-600);
+  color: #fff;
   font-size: 0.75rem;
   font-weight: 500;
   padding: 0.25rem 0.625rem;
@@ -310,7 +310,7 @@
 .edit-notes-button {
   background: none;
   border: none;
-  color: #1F3C88;
+  color: var(--ink-600);
   font-size: 0.875rem;
   font-weight: 500;
   cursor: pointer;
@@ -321,21 +321,21 @@
 }
 
 .edit-notes-button:hover {
-  color: #162d6b;
+  color: var(--ink-900);
 }
 
 /* Notes Edit Form */
 .notes-edit-form {
-  background-color: #ffffff;
+  background-color: #fff;
   padding: 1rem;
   border-radius: 0.5rem;
-  border: 2px solid #e2e8f0;
+  border: 1px solid var(--gray-200);
 }
 
 .notes-textarea {
   width: 100%;
   padding: 0.75rem;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--gray-200);
   border-radius: 0.5rem;
   font-size: 0.9375rem;
   font-family: inherit;
@@ -344,8 +344,7 @@
 }
 
 .notes-textarea:focus {
-  outline: none;
-  border-color: #1F3C88;
+  border-color: var(--ink-600);
 }
 
 .tags-edit-section {
@@ -363,8 +362,8 @@
   display: flex;
   align-items: center;
   gap: 0.375rem;
-  background-color: #1F3C88;
-  color: white;
+  background-color: var(--ink-600);
+  color: #fff;
   font-size: 0.75rem;
   font-weight: 500;
   padding: 0.375rem 0.625rem;
@@ -374,7 +373,7 @@
 .remove-tag-btn {
   background: none;
   border: none;
-  color: white;
+  color: #fff;
   cursor: pointer;
   padding: 0;
   display: flex;
@@ -395,20 +394,19 @@
 .tag-input {
   flex: 1;
   padding: 0.5rem 0.75rem;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--gray-200);
   border-radius: 0.5rem;
   font-size: 0.875rem;
 }
 
 .tag-input:focus {
-  outline: none;
-  border-color: #1F3C88;
+  border-color: var(--ink-600);
 }
 
 .add-tag-btn {
   padding: 0.5rem 1rem;
-  background-color: #e0e7ff;
-  color: #4338ca;
+  background-color: var(--ink-100);
+  color: var(--ink-600);
   border: none;
   border-radius: 0.5rem;
   font-size: 0.875rem;
@@ -418,7 +416,7 @@
 }
 
 .add-tag-btn:hover {
-  background-color: #c7d2fe;
+  background-color: var(--ink-200);
 }
 
 .form-actions {
@@ -431,8 +429,8 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.625rem 1.25rem;
-  background-color: #1F3C88;
-  color: white;
+  background-color: var(--ink-600);
+  color: #fff;
   border: none;
   border-radius: 0.5rem;
   font-size: 0.875rem;
@@ -442,13 +440,13 @@
 }
 
 .save-button:hover {
-  background-color: #162d6b;
+  background-color: var(--ink-900);
 }
 
 .cancel-button {
   padding: 0.625rem 1.25rem;
-  background-color: #f1f5f9;
-  color: #475569;
+  background-color: var(--gray-100);
+  color: var(--gray-600);
   border: none;
   border-radius: 0.5rem;
   font-size: 0.875rem;
@@ -458,7 +456,7 @@
 }
 
 .cancel-button:hover {
-  background-color: #e2e8f0;
+  background-color: var(--gray-200);
 }
 
 /* Empty and Loading States */
@@ -471,8 +469,8 @@
 .spinner {
   width: 3rem;
   height: 3rem;
-  border: 4px solid #f1f5f9;
-  border-top-color: #1F3C88;
+  border: 4px solid var(--gray-100);
+  border-top-color: var(--ink-600);
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
   margin: 0 auto 1.5rem;
@@ -484,27 +482,27 @@
 
 .empty-icon {
   font-size: 4rem;
-  color: #cbd5e1;
+  color: var(--gray-300);
   margin-bottom: 1rem;
 }
 
 .empty-state h3 {
   font-size: 1.25rem;
   font-weight: 600;
-  color: #475569;
+  color: var(--gray-600);
   margin: 0 0 0.5rem 0;
 }
 
 .empty-state p {
-  color: #94a3b8;
+  color: var(--gray-400);
   font-size: 0.9375rem;
   margin: 0 0 1rem 0;
 }
 
 .clear-filter-button {
   padding: 0.75rem 1.5rem;
-  background-color: #1F3C88;
-  color: white;
+  background-color: var(--ink-600);
+  color: #fff;
   border: none;
   border-radius: 0.5rem;
   font-size: 0.875rem;
@@ -514,7 +512,7 @@
 }
 
 .clear-filter-button:hover {
-  background-color: #162d6b;
+  background-color: var(--ink-900);
 }
 
 /* Responsive */

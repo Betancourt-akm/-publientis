@@ -92,7 +92,7 @@ const PriceAlertButton = ({ product, user }) => {
                 {/* Header */}
                 <div className="mb-6">
                   <h3 className="text-2xl font-bold mb-2">
-                    🔔 Alerta de Precio
+                    Alerta de Precio
                   </h3>
                   <p className="text-gray-600">
                     Te notificaremos cuando el precio baje

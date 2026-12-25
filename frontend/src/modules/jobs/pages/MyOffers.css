@@ -15,8 +15,8 @@
 
 .my-offers__title {
   font-size: 1.75rem;
-  font-weight: 700;
-  color: #1a1a2e;
+  font-weight: 600;
+  color: var(--gray-800);
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -28,16 +28,16 @@
   align-items: center;
   gap: 0.4rem;
   padding: 0.7rem 1.25rem;
-  background: #6366f1;
-  color: white;
+  background: var(--ink-600);
+  color: #fff;
   border: none;
-  border-radius: 10px;
+  border-radius: 8px;
   font-weight: 600;
   cursor: pointer;
   transition: background 0.2s;
 }
 
-.my-offers__create-btn:hover { background: #4f46e5; }
+.my-offers__create-btn:hover { background: var(--ink-500); }
 
 .my-offers__filters {
   display: flex;
@@ -48,33 +48,33 @@
 
 .my-offers__filter {
   padding: 0.35rem 0.8rem;
-  border: 1.5px solid #e5e7eb;
-  border-radius: 20px;
-  background: white;
-  color: #6b7280;
+  border: 1.5px solid var(--gray-200);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--gray-500);
   font-size: 0.82rem;
   font-weight: 500;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  transition: all 0.2s;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
 }
 
-.my-offers__filter:hover { border-color: #6366f1; color: #6366f1; }
-.my-offers__filter--active { background: #6366f1; color: white; border-color: #6366f1; }
+.my-offers__filter:hover { border-color: var(--ink-600); color: var(--ink-600); }
+.my-offers__filter--active { background: var(--ink-600); color: #fff; border-color: var(--ink-600); }
 
 .my-offers__list { display: flex; flex-direction: column; gap: 1rem; }
 
 .my-offers__card {
-  background: white;
-  border: 1px solid #e5e7eb;
-  border-radius: 16px;
+  background: #fff;
+  border: 1px solid var(--gray-200);
+  border-radius: 12px;
   padding: 1.25rem 1.5rem;
   transition: box-shadow 0.2s;
 }
 
-.my-offers__card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.06); }
+.my-offers__card:hover { box-shadow: var(--shadow-card-hover); }
 
 .my-offers__card-top {
   display: flex;
@@ -88,24 +88,24 @@
   align-items: center;
   gap: 0.3rem;
   padding: 0.25rem 0.75rem;
-  border-radius: 20px;
+  border-radius: 6px;
   font-size: 0.8rem;
   font-weight: 600;
 }
 
-.my-offers__date { font-size: 0.8rem; color: #9ca3af; }
+.my-offers__date { font-size: 0.8rem; color: var(--gray-400); }
 
 .my-offers__card-title {
   font-size: 1.1rem;
-  font-weight: 700;
-  color: #1a1a2e;
+  font-weight: 600;
+  color: var(--gray-800);
   margin: 0 0 0.5rem;
 }
 
 .my-offers__rejection {
   padding: 0.5rem 0.75rem;
-  background: #fef2f2;
-  color: #ef4444;
+  background: var(--red-50);
+  color: var(--red-500);
   border-radius: 8px;
   font-size: 0.85rem;
   margin-bottom: 0.5rem;
@@ -115,7 +115,7 @@
   display: flex;
   gap: 1.25rem;
   font-size: 0.85rem;
-  color: #6b7280;
+  color: var(--gray-500);
   margin-bottom: 0.75rem;
 }
 
@@ -137,28 +137,28 @@
   font-weight: 500;
   cursor: pointer;
   border: none;
-  transition: all 0.2s;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
 }
 
-.my-offers__action-btn--view { background: #eef2ff; color: #6366f1; }
-.my-offers__action-btn--view:hover { background: #e0e7ff; }
-.my-offers__action-btn--edit { background: #fef3c7; color: #d97706; }
-.my-offers__action-btn--edit:hover { background: #fde68a; }
-.my-offers__action-btn--applicants { background: #d1fae5; color: #059669; }
-.my-offers__action-btn--applicants:hover { background: #a7f3d0; }
-.my-offers__action-btn--delete { background: #fef2f2; color: #ef4444; }
-.my-offers__action-btn--delete:hover { background: #fee2e2; }
+.my-offers__action-btn--view { background: var(--ink-50); color: var(--ink-600); }
+.my-offers__action-btn--view:hover { background: var(--ink-100); }
+.my-offers__action-btn--edit { background: var(--marker-100); color: var(--marker-600); }
+.my-offers__action-btn--edit:hover { background: var(--marker-200); }
+.my-offers__action-btn--applicants { background: var(--green-100); color: var(--green-600); }
+.my-offers__action-btn--applicants:hover { background: var(--green-200); }
+.my-offers__action-btn--delete { background: var(--red-50); color: var(--red-500); }
+.my-offers__action-btn--delete:hover { background: var(--red-100); }
 
 .my-offers__loading, .my-offers__empty {
   text-align: center;
   padding: 4rem 2rem;
-  color: #6b7280;
+  color: var(--gray-500);
 }
 
 .my-offers__spinner {
   width: 40px; height: 40px;
-  border: 3px solid #e5e7eb;
-  border-top-color: #6366f1;
+  border: 3px solid var(--gray-200);
+  border-top-color: var(--ink-600);
   border-radius: 50%;
   animation: mo-spin 0.8s linear infinite;
   margin: 0 auto 1rem;
@@ -166,4 +166,13 @@
 
 @keyframes mo-spin { to { transform: rotate(360deg); } }
 
-.my-offers__empty-icon { font-size: 3rem; color: #d1d5db; margin-bottom: 1rem; }
+.my-offers__empty-icon { font-size: 3rem; color: var(--gray-300); margin-bottom: 1rem; }
+
+.my-offers__action-btn--view,
+.my-offers__action-btn--edit,
+.my-offers__action-btn--applicants,
+.my-offers__action-btn--delete { min-height: 40px; background: #fff; border: 1px solid var(--gray-300); color: var(--gray-800); }
+.my-offers__action-btn--view:hover,
+.my-offers__action-btn--edit:hover,
+.my-offers__action-btn--applicants:hover { background: var(--gray-50); }
+.my-offers__action-btn--delete { min-width: 40px; color: var(--red-600); }

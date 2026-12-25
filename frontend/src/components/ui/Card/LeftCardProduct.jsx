@@ -57,7 +57,7 @@ const  LeftCardProduct = ({ category, heading }) => {
                                 <div className="h-40 bg-gray-100 flex items-center justify-center rounded-t-md overflow-hidden">
                                     <img
                                         src={product.productImage[0]}
-                                        className="object-cover h-full w-full transform hover:scale-105 transition-transform duration-300"
+                                        className="object-cover h-full w-full transform transition-transform duration-300"
                                         alt={product.productName || 'Imagen del Producto'}
                                     />
                                 </div>

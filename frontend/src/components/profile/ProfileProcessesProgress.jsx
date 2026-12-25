@@ -108,7 +108,7 @@ const ProfileProcessesProgress = ({ user, portfolio: externalPortfolio = null })
         <div className="ppp-title-wrap">
           <FaChartLine className="ppp-icon" />
           <div>
-            <h3 className="ppp-title">Completitud de Perfil y Procesos</h3>
+            <h3 className="ppp-title">Completitud de perfil y procesos</h3>
             <p className="ppp-subtitle">
               {hasProcesses
                 ? `Tienes ${totalProcesses} proceso(s) o evidencia(s) visible(s) para empresas y entidades.`

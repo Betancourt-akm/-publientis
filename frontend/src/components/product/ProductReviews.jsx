@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { FaStar, FaRegStar, FaThumbsUp, FaThumbsDown, FaFlag, FaCheckCircle, FaReply } from 'react-icons/fa';
+import { FaStar, FaRegStar, FaThumbsUp, FaThumbsDown, FaCheckCircle, FaReply } from 'react-icons/fa';
 import { toast } from 'react-toastify';
 import SummaryApi from '../../common';
 
@@ -125,7 +125,7 @@ const ProductReviews = ({ productId, userId }) => {
                   </button>
                   <div className="flex-1 h-4 bg-gray-200 rounded-full overflow-hidden">
                     <div
-                      className="h-full bg-yellow-500 transition-all"
+                      className="h-full bg-yellow-500 transition-colors"
                       style={{ width: `${percentage}%` }}
                     />
                   </div>
@@ -226,7 +226,7 @@ const ProductReviews = ({ productId, userId }) => {
 
               {/* Respuesta del vendedor */}
               {review.sellerResponse && (
-                <div className="bg-blue-50 p-4 rounded-lg mb-4 border-l-4 border-blue-500">
+                <div className="bg-blue-50 p-4 rounded-lg mb-4 ">
                   <div className="flex items-center gap-2 mb-2">
                     <FaReply className="text-blue-600" />
                     <span className="font-semibold text-blue-900">Respuesta del vendedor</span>

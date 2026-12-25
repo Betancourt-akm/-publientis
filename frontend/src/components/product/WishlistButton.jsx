@@ -30,7 +30,7 @@ const WishlistButton = ({
 
   // Variantes
   const variants = {
-    default: `rounded-full transition-all duration-200 ${
+    default: `rounded-full transition-colors duration-200 ${
       inWishlist 
         ? 'bg-red-50 text-red-500 hover:bg-red-100' 
         : 'bg-gray-50 text-gray-400 hover:bg-red-50 hover:text-red-500'
@@ -40,17 +40,17 @@ const WishlistButton = ({
         ? 'text-red-500' 
         : 'text-gray-400 hover:text-red-500'
     }`,
-    solid: `rounded-full transition-all duration-200 ${
+    solid: `rounded-full transition-colors duration-200 ${
       inWishlist 
         ? 'bg-red-500 text-white hover:bg-red-600' 
         : 'bg-gray-200 text-gray-600 hover:bg-red-500 hover:text-white'
     }`,
-    outline: `rounded-full border-2 transition-all duration-200 ${
+    outline: `rounded-full border-2 transition-colors duration-200 ${
       inWishlist 
         ? 'border-red-500 bg-red-500 text-white hover:bg-red-600' 
         : 'border-gray-300 text-gray-600 hover:border-red-500 hover:text-red-500'
     }`,
-    floating: `rounded-full shadow-md backdrop-blur-sm transition-all duration-200 ${
+    floating: `rounded-full shadow-md transition-colors duration-200 ${
       inWishlist 
         ? 'bg-red-500/90 text-white hover:bg-red-600/90' 
         : 'bg-white/90 text-gray-600 hover:bg-red-50/90 hover:text-red-500'
@@ -90,7 +90,7 @@ const WishlistButton = ({
       {loading ? (
         <div className="animate-spin rounded-full border-2 border-current border-t-transparent w-4 h-4" />
       ) : inWishlist ? (
-        <FaHeart className="animate-pulse" />
+        <FaHeart className="" />
       ) : (
         <FaRegHeart />
       )}

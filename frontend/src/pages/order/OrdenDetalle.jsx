@@ -141,7 +141,7 @@ const OrdenDetalle = () => {
       actions.push({
         text: 'Calificar compra',
         icon: <FaStar />,
-        className: 'bg-[#F2B705] hover:bg-[#d9a305]',
+        className: 'bg-[#F2B705] hover:bg-[#D69E00]',
         action: () => toast.info('Sistema de calificación próximamente')
       });
     }
@@ -151,7 +151,7 @@ const OrdenDetalle = () => {
       actions.push({
         text: 'Comprar de nuevo',
         icon: <FaRedo />,
-        className: 'bg-[#1F3C88] hover:bg-[#162D66]',
+        className: 'bg-[#1F3C88] hover:bg-[#0E1B3F]',
         action: () => toast.info('Agregando al carrito...')
       });
     }
@@ -230,7 +230,7 @@ const OrdenDetalle = () => {
                       <div className={`w-10 h-10 rounded-full flex items-center justify-center relative z-10 ${
                         step.completed ? 'bg-[#F2B705] text-white' : 'bg-gray-200 text-gray-500'
                       } ${
-                        step.current ? 'ring-4 ring-[#FFF9E6]' : ''
+                        step.current ? 'ring-4 ring-[#FEF8E3]' : ''
                       }`}>
                         <Icon className="text-lg" />
                       </div>
@@ -248,7 +248,7 @@ const OrdenDetalle = () => {
             </div>
 
             {/* Estado actual destacado */}
-            <div className="bg-[#FFF9E6] border border-[#F2B705]/30 p-4 rounded-lg mb-4">
+            <div className="bg-[#FEF8E3] border border-[#F2B705]/30 p-4 rounded-lg mb-4">
               <div className="flex items-center gap-3">
                 <div className="text-3xl">
                   {getStatusIcon(order.orderStatus)}
@@ -271,7 +271,7 @@ const OrdenDetalle = () => {
                       navigator.clipboard.writeText(order.trackingNumber);
                       toast.success('Copiado al portapapeles');
                     }}
-                    className="text-[#F2B705] hover:text-[#d9a305] text-sm font-medium"
+                    className="text-[#F2B705] hover:text-[#D69E00] text-sm font-medium"
                   >
                     Copiar
                   </button>

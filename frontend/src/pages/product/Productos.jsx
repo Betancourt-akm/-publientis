@@ -235,7 +235,7 @@ const Productos = () => {
                   <img
                     src={product.images[0] || '/placeholder.png'}
                     alt={product.name}
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                    className="w-full h-full object-cover group-transition-transform duration-300"
                   />
                 </div>
               </Link>
@@ -280,7 +280,7 @@ const Productos = () => {
                 <div className="flex gap-2">
                   <button
                     onClick={() => handleAddToCart(product._id)}
-                    className="flex-1 bg-[#F2B705] text-white py-2 rounded-lg hover:bg-[#d9a305] transition-colors flex items-center justify-center gap-2"
+                    className="flex-1 bg-[#F2B705] text-white py-2 rounded-lg hover:bg-[#D69E00] transition-colors flex items-center justify-center gap-2"
                     disabled={product.stock === 0}
                   >
                     <FaShoppingCart />

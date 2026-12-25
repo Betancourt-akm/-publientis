@@ -1,6 +1,7 @@
 import React, { useEffect, useContext, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
+import { FaTimesCircle } from 'react-icons/fa';
 import { Context } from '../../context';
 
 /**
@@ -65,7 +66,7 @@ const OAuthSuccess = () => {
       <div className='text-center bg-white p-8 rounded-lg shadow-md max-w-md w-full mx-4'>
         <div className='mb-4'>
           {error ? (
-            <div className='text-red-500 text-6xl mb-4'>❌</div>
+            <FaTimesCircle className='text-red-600 text-4xl mb-4 mx-auto' aria-hidden='true' />
           ) : (
             <div className='animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4'></div>
           )}

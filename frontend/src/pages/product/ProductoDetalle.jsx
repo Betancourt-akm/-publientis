@@ -1,12 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
-import { 
-  FaShoppingCart, FaStar, FaMinus, FaPlus, FaHeart, FaRegHeart, 
-  FaCheck, FaClock, FaShieldAlt, FaTruck, FaGift, FaInfoCircle, 
-  FaChevronDown, FaChevronUp, FaChevronRight, FaHome, FaShareAlt,
-  FaFacebook, FaTwitter, FaWhatsapp, FaTelegram, FaCopy, FaTag,
-  FaBox, FaUndo, FaCertificate, FaBolt, FaTimes
-} from 'react-icons/fa';
+import { FaShoppingCart, FaStar, FaMinus, FaPlus, FaCheck, FaClock, FaShieldAlt, FaTruck, FaInfoCircle, FaChevronRight, FaHome, FaShareAlt, FaFacebook, FaTwitter, FaWhatsapp, FaTelegram, FaCopy, FaUndo, FaCertificate, FaBolt, FaTimes } from 'react-icons/fa';
 import SummaryApi from '../../common';
 import { toast } from 'react-toastify';
 import useWishlist from '../../hooks/useWishlist';
@@ -75,7 +69,7 @@ const ProductoDetalle = () => {
       const data = await response.json();
 
       if (data.success) {
-        toast.success('✅ Producto agregado al carrito', {
+        toast.success('Producto agregado al carrito', {
           position: 'bottom-right',
           autoClose: 2000
         });
@@ -136,7 +130,7 @@ const ProductoDetalle = () => {
 
   if (loading) {
     return (
-      <div className="flex justify-center items-center min-h-screen bg-gradient-to-br from-gray-50 via-white to-gray-50">
+      <div className="flex justify-center items-center min-h-screen bg-gray-50">
         <div className="text-center">
           <div className="animate-spin rounded-full h-20 w-20 border-b-4 border-[#F2B705] mx-auto mb-4"></div>
           <p className="text-gray-600 font-medium">Cargando producto...</p>
@@ -153,7 +147,7 @@ const ProductoDetalle = () => {
   const discountPercentage = product.discount || 0;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-blue-50">
+    <div className="min-h-screen bg-gray-50">
       {/* Breadcrumb mejorado */}
       <div className="bg-white border-b sticky top-0 z-40 shadow-sm">
         <div className="max-w-7xl mx-auto px-4 py-3">
@@ -190,17 +184,17 @@ const ProductoDetalle = () => {
                 {/* Badges */}
                 <div className="absolute top-4 left-4 z-10 flex flex-col gap-2">
                   {discountPercentage > 0 && (
-                    <div className="bg-gradient-to-r from-red-500 to-pink-500 text-white px-4 py-2 rounded-full font-bold text-sm shadow-lg animate-pulse">
+                    <div className="bg-red-500 text-white px-4 py-2 rounded-full font-bold text-sm shadow-lg ">
                       -{discountPercentage}% OFF
                     </div>
                   )}
                   {product.stock < 10 && product.stock > 0 && (
-                    <div className="bg-gradient-to-r from-orange-500 to-yellow-500 text-white px-4 py-2 rounded-full font-bold text-sm shadow-lg">
+                    <div className="bg-orange-500 text-white px-4 py-2 rounded-full font-bold text-sm shadow-lg">
                       ¡Solo {product.stock} disponibles!
                     </div>
                   )}
                   {product.featured && (
-                    <div className="bg-gradient-to-r from-purple-500 to-indigo-500 text-white px-4 py-2 rounded-full font-bold text-sm shadow-lg flex items-center gap-1">
+                    <div className="bg-purple-500 text-white px-4 py-2 rounded-full font-bold text-sm shadow-lg flex items-center gap-1">
                       <FaBolt /> Destacado
                     </div>
                   )}
@@ -210,7 +204,7 @@ const ProductoDetalle = () => {
                 <div className="absolute top-4 right-4 z-10 flex gap-2">
                   <button
                     onClick={() => setShowShareModal(true)}
-                    className="p-3 bg-white rounded-full shadow-lg hover:shadow-xl hover:scale-110 transition-all duration-300"
+                    className="p-3 bg-white rounded-full shadow-lg hover:shadow-xl transition-colors duration-300"
                   >
                     <FaShareAlt className="text-gray-700" />
                   </button>
@@ -231,8 +225,8 @@ const ProductoDetalle = () => {
                   <img
                     src={product.images?.[selectedImage] || '/placeholder.png'}
                     alt={product.name}
-                    className={`w-full h-[500px] object-contain transition-transform duration-500 ${
-                      isImageZoomed ? 'scale-150' : 'scale-100 group-hover:scale-105'
+                    className={`w-full h-[500px] object-contain transition-duration-500 ${
+                      isImageZoomed ? 'scale-150' : 'scale-100 group-'
                     }`}
                     style={
                       isImageZoomed
@@ -244,7 +238,7 @@ const ProductoDetalle = () => {
 
                 {/* Indicador de zoom */}
                 <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 bg-black bg-opacity-70 text-white px-4 py-2 rounded-full text-sm opacity-0 group-hover:opacity-100 transition-opacity">
-                  🔍 Click para acercar
+                  Click para acercar
                 </div>
               </div>
               
@@ -258,7 +252,7 @@ const ProductoDetalle = () => {
                         setSelectedImage(index);
                         setIsImageZoomed(false);
                       }}
-                      className={`cursor-pointer border-3 rounded-xl overflow-hidden transition-all duration-300 transform hover:scale-105 ${
+                      className={`cursor-pointer border-3 rounded-xl overflow-hidden transition-colors duration-300 transform ${
                         selectedImage === index 
                           ? 'border-[#F2B705] shadow-lg ring-2 ring-[#F2B705]/30' 
                           : 'border-gray-200 hover:border-[#F2B705] shadow-md hover:shadow-xl'
@@ -276,15 +270,15 @@ const ProductoDetalle = () => {
 
               {/* Trust badges */}
               <div className="mt-6 grid grid-cols-3 gap-3">
-                <div className="bg-gradient-to-br from-green-50 to-emerald-50 p-4 rounded-xl text-center border border-green-100">
+                <div className="bg-green-50 p-4 rounded-xl text-center border border-green-100">
                   <FaShieldAlt className="text-green-600 text-2xl mx-auto mb-2" />
                   <p className="text-xs font-semibold text-green-800">Compra Segura</p>
                 </div>
-                <div className="bg-gradient-to-br from-[#FFF9E6] to-[#FFF5CC] p-4 rounded-xl text-center border border-[#F2B705]/20">
+                <div className="bg-[#FEF8E3] p-4 rounded-xl text-center border border-[#F2B705]/20">
                   <FaTruck className="text-[#1F3C88] text-2xl mx-auto mb-2" />
                   <p className="text-xs font-semibold text-[#1F3C88]">Envío Rápido</p>
                 </div>
-                <div className="bg-gradient-to-br from-purple-50 to-pink-50 p-4 rounded-xl text-center border border-purple-100">
+                <div className="bg-purple-50 p-4 rounded-xl text-center border border-purple-100">
                   <FaUndo className="text-purple-600 text-2xl mx-auto mb-2" />
                   <p className="text-xs font-semibold text-purple-800">Devolución 30 días</p>
                 </div>
@@ -300,7 +294,7 @@ const ProductoDetalle = () => {
                 {/* Editorial y categoría */}
                 <div className="flex items-center gap-2 mb-3">
                   {product.brand && (
-                    <span className="text-sm font-semibold text-[#1F3C88] bg-[#FFF9E6] px-3 py-1 rounded-full">
+                    <span className="text-sm font-semibold text-[#1F3C88] bg-[#FEF8E3] px-3 py-1 rounded-full">
                       {product.brand}
                     </span>
                   )}
@@ -337,11 +331,11 @@ const ProductoDetalle = () => {
               </div>
 
               {/* Precio */}
-              <div className="bg-gradient-to-r from-[#FFF9E6] via-[#FFF5CC] to-[#FFF9E6] p-6 rounded-2xl mb-6 border border-[#F2B705]/20">
+              <div className="bg-[#FEF8E3] p-6 rounded-2xl mb-6 border border-[#F2B705]/20">
                 {discountPercentage > 0 ? (
                   <>
                     <div className="flex items-baseline gap-3 mb-2">
-                      <p className="text-4xl lg:text-5xl font-extrabold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                      <p className="text-4xl lg:text-5xl font-extrabold text-blue-600">
                         {formatPrice(product.finalPrice)}
                       </p>
                       <span className="text-2xl text-gray-500 line-through">
@@ -349,7 +343,7 @@ const ProductoDetalle = () => {
                       </span>
                     </div>
                     <div className="flex items-center gap-3">
-                      <span className="bg-gradient-to-r from-green-500 to-emerald-500 text-white px-4 py-1 rounded-full text-sm font-bold">
+                      <span className="bg-green-500 text-white px-4 py-1 rounded-full text-sm font-bold">
                         Ahorras {formatPrice(savings)}
                       </span>
                       <span className="text-green-600 font-semibold text-sm">
@@ -358,7 +352,7 @@ const ProductoDetalle = () => {
                     </div>
                   </>
                 ) : (
-                  <p className="text-4xl lg:text-5xl font-extrabold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                  <p className="text-4xl lg:text-5xl font-extrabold text-blue-600">
                     {formatPrice(product.price)}
                   </p>
                 )}
@@ -367,7 +361,7 @@ const ProductoDetalle = () => {
               {/* Stock y disponibilidad */}
               <div className="mb-6">
                 {product.stock > 0 ? (
-                  <div className="flex items-center gap-2 p-4 rounded-xl bg-gradient-to-r from-green-50 to-emerald-50 border border-green-200">
+                  <div className="flex items-center gap-2 p-4 rounded-xl bg-green-50 border border-green-200">
                     <FaCheck className="text-green-600 text-xl" />
                     <div>
                       <p className="font-semibold text-green-800">En stock</p>
@@ -389,7 +383,7 @@ const ProductoDetalle = () => {
                   <div className="flex items-center gap-4">
                     <button
                       onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                      className="w-12 h-12 bg-gradient-to-br from-gray-100 to-gray-200 rounded-xl hover:from-gray-200 hover:to-gray-300 transition-all duration-300 font-bold text-xl shadow-md hover:shadow-lg active:scale-95"
+                      className="w-12 h-12 bg-gray-100 rounded-xl hover:from-gray-200 hover:to-gray-300 transition-colors duration-300 font-bold text-xl shadow-md hover:shadow-lg active:scale-95"
                     >
                       <FaMinus className="mx-auto" />
                     </button>
@@ -397,13 +391,13 @@ const ProductoDetalle = () => {
                       type="number"
                       value={quantity}
                       onChange={(e) => setQuantity(Math.max(1, Math.min(product.stock, parseInt(e.target.value) || 1)))}
-                      className="w-24 text-center text-xl font-bold border-2 border-gray-200 rounded-xl py-3 focus:ring-4 focus:ring-[#F2B705]/20 focus:border-[#F2B705] transition-all"
+                      className="w-24 text-center text-xl font-bold border-2 border-gray-200 rounded-xl py-3 focus:ring-4 focus:ring-[#F2B705]/20 focus:border-[#F2B705] transition-colors"
                       min="1"
                       max={product.stock}
                     />
                     <button
                       onClick={() => setQuantity(Math.min(product.stock, quantity + 1))}
-                      className="w-12 h-12 bg-gradient-to-br from-gray-100 to-gray-200 rounded-xl hover:from-gray-200 hover:to-gray-300 transition-all duration-300 font-bold text-xl shadow-md hover:shadow-lg active:scale-95"
+                      className="w-12 h-12 bg-gray-100 rounded-xl hover:from-gray-200 hover:to-gray-300 transition-colors duration-300 font-bold text-xl shadow-md hover:shadow-lg active:scale-95"
                     >
                       <FaPlus className="mx-auto" />
                     </button>
@@ -417,7 +411,7 @@ const ProductoDetalle = () => {
                   <button
                     onClick={handleAddToCart}
                     disabled={addingToCart}
-                    className="w-full bg-gradient-to-r from-blue-600 to-blue-700 text-white py-4 rounded-xl hover:from-blue-700 hover:to-blue-800 transition-all duration-300 flex items-center justify-center gap-3 font-bold text-lg shadow-lg hover:shadow-2xl transform hover:-translate-y-1 active:translate-y-0 disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="w-full bg-blue-600 text-white py-4 rounded-xl hover:from-blue-700 hover:to-blue-800 transition-colors duration-300 flex items-center justify-center gap-3 font-bold text-lg shadow-lg hover:shadow-2xl transform active:translate-y-0 disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     {addingToCart ? (
                       <>
@@ -433,7 +427,7 @@ const ProductoDetalle = () => {
                   </button>
                   <button
                     onClick={handleBuyNow}
-                    className="w-full bg-gradient-to-r from-green-600 to-emerald-600 text-white py-4 rounded-xl hover:from-green-700 hover:to-emerald-700 transition-all duration-300 font-bold text-lg shadow-lg hover:shadow-2xl transform hover:-translate-y-1 active:translate-y-0"
+                    className="w-full bg-green-600 text-white py-4 rounded-xl hover:from-green-700 hover:to-emerald-700 transition-colors duration-300 font-bold text-lg shadow-lg hover:shadow-2xl transform active:translate-y-0"
                   >
                     Comprar Ahora
                   </button>
@@ -442,7 +436,7 @@ const ProductoDetalle = () => {
 
               {/* Información de envío */}
               <div className="space-y-3">
-                <div className="flex items-start gap-3 p-4 bg-gradient-to-r from-[#FFF9E6] to-[#FFF5CC] rounded-xl border border-[#F2B705]/20">
+                <div className="flex items-start gap-3 p-4 bg-[#FEF8E3] rounded-xl border border-[#F2B705]/20">
                   <FaTruck className="text-[#1F3C88] text-xl mt-1 flex-shrink-0" />
                   <div>
                     <p className="font-semibold text-[#1F3C88] mb-1">Envío gratis</p>
@@ -450,7 +444,7 @@ const ProductoDetalle = () => {
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3 p-4 bg-gradient-to-r from-green-50 to-emerald-50 rounded-xl border border-green-100">
+                <div className="flex items-start gap-3 p-4 bg-green-50 rounded-xl border border-green-100">
                   <FaClock className="text-green-600 text-xl mt-1 flex-shrink-0" />
                   <div>
                     <p className="font-semibold text-green-900 mb-1">Entrega rápida</p>
@@ -458,7 +452,7 @@ const ProductoDetalle = () => {
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3 p-4 bg-gradient-to-r from-purple-50 to-pink-50 rounded-xl border border-purple-100">
+                <div className="flex items-start gap-3 p-4 bg-purple-50 rounded-xl border border-purple-100">
                   <FaCertificate className="text-purple-600 text-xl mt-1 flex-shrink-0" />
                   <div>
                     <p className="font-semibold text-purple-900 mb-1">Garantía</p>
@@ -477,7 +471,7 @@ const ProductoDetalle = () => {
             <div className="flex gap-4 p-6">
               <button
                 onClick={() => setActiveTab('description')}
-                className={`px-6 py-3 font-semibold rounded-lg transition-all ${
+                className={`px-6 py-3 font-semibold rounded-lg transition-colors ${
                   activeTab === 'description'
                     ? 'bg-blue-600 text-white shadow-md'
                     : 'text-gray-600 hover:bg-gray-100'
@@ -487,7 +481,7 @@ const ProductoDetalle = () => {
               </button>
               <button
                 onClick={() => setActiveTab('specifications')}
-                className={`px-6 py-3 font-semibold rounded-lg transition-all ${
+                className={`px-6 py-3 font-semibold rounded-lg transition-colors ${
                   activeTab === 'specifications'
                     ? 'bg-blue-600 text-white shadow-md'
                     : 'text-gray-600 hover:bg-gray-100'
@@ -497,7 +491,7 @@ const ProductoDetalle = () => {
               </button>
               <button
                 onClick={() => setActiveTab('reviews')}
-                className={`px-6 py-3 font-semibold rounded-lg transition-all flex items-center gap-2 ${
+                className={`px-6 py-3 font-semibold rounded-lg transition-colors flex items-center gap-2 ${
                   activeTab === 'reviews'
                     ? 'bg-blue-600 text-white shadow-md'
                     : 'text-gray-600 hover:bg-gray-100'
@@ -533,7 +527,7 @@ const ProductoDetalle = () => {
                     </h3>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                       {product.features.map((feature, index) => (
-                        <div key={index} className="flex items-start gap-3 p-4 bg-gradient-to-r from-green-50 to-emerald-50 rounded-xl border border-green-100">
+                        <div key={index} className="flex items-start gap-3 p-4 bg-green-50 rounded-xl border border-green-100">
                           <FaCheck className="text-green-600 text-lg mt-1 flex-shrink-0" />
                           <span className="text-gray-800 font-medium">{feature}</span>
                         </div>
@@ -618,7 +612,7 @@ const ProductoDetalle = () => {
             <div className="grid grid-cols-2 gap-3">
               <button
                 onClick={() => shareProduct('facebook')}
-                className="flex items-center justify-center gap-2 p-4 bg-[#1F3C88] text-white rounded-xl hover:bg-[#162D66] transition-colors"
+                className="flex items-center justify-center gap-2 p-4 bg-[#1F3C88] text-white rounded-xl hover:bg-[#0E1B3F] transition-colors"
               >
                 <FaFacebook className="text-xl" />
                 Facebook
@@ -639,7 +633,7 @@ const ProductoDetalle = () => {
               </button>
               <button
                 onClick={() => shareProduct('telegram')}
-                className="flex items-center justify-center gap-2 p-4 bg-[#1F3C88] text-white rounded-xl hover:bg-[#162D66] transition-colors"
+                className="flex items-center justify-center gap-2 p-4 bg-[#1F3C88] text-white rounded-xl hover:bg-[#0E1B3F] transition-colors"
               >
                 <FaTelegram className="text-xl" />
                 Telegram

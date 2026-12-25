@@ -16,13 +16,13 @@ const LanguageSelector = ({ className = '' }) => {
     {
       code: 'es',
       name: 'Español',
-      flag: '🇪🇸',
+      flag: '',
       country: 'España'
     },
     {
       code: 'en',
       name: 'English',
-      flag: '🇺🇸',
+      flag: '',
       country: 'United States'
     }
   ];

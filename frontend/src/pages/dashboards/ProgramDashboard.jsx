@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useContext } from 'react';
 import { Context } from '../../context';
-import { FaGraduationCap, FaUsers, FaBriefcase, FaChalkboardTeacher, FaCheckCircle, FaClock } from 'react-icons/fa';
+import { FaCheckCircle, FaClock } from 'react-icons/fa';
 import axiosInstance from '../../utils/axiosInstance';
 import './ProgramDashboard.css';
 
@@ -28,20 +28,24 @@ const ProgramDashboard = () => {
   const [jobMatches, setJobMatches] = useState([]);
   const [loading, setLoading] = useState(true);
 
+  const programId = user?.academicProgramRef?._id || user?.academicProgramRef || user?.academicProgram;
+
   useEffect(() => {
-    if (user?.academicProgram) {
+    if (programId) {
       fetchProgramData();
+    } else if (user) {
+      setLoading(false);
     }
   }, [user]);
 
   const fetchProgramData = async () => {
     try {
       // Obtener datos del programa
-      const programRes = await axiosInstance.get(`/api/programs/${user.academicProgram}`);
+      const programRes = await axiosInstance.get(`/api/programs/${programId}`);
       setProgram(programRes.data.program);
 
       // Obtener estudiantes del programa
-      const studentsRes = await axiosInstance.get(`/api/users/by-program/${user.academicProgram}`);
+      const studentsRes = await axiosInstance.get(`/api/users/by-program/${programId}`);
       setStudents(studentsRes.data.students || []);
 
       // Obtener validaciones pendientes
@@ -53,7 +57,7 @@ const ProgramDashboard = () => {
 
       // Obtener profesores vinculados
       if (programRes.data.program?.professors) {
-        const professorsRes = await axiosInstance.get(`/api/users/professors/${user.academicProgram}`);
+        const professorsRes = await axiosInstance.get(`/api/users/professors/${programId}`);
         setProfessors(professorsRes.data.professors || []);
       }
 
@@ -106,13 +110,9 @@ const ProgramDashboard = () => {
       {/* Header */}
       <div className="dashboard-header level-2">
         <div className="header-content">
-          <div className="header-icon">
-            <FaGraduationCap />
-          </div>
           <div className="header-info">
-            <span className="level-badge">Nivel 2 - Centro Operativo</span>
             <h1>{program.name}</h1>
-            <p>Dashboard de Coordinación - {program.level}</p>
+            <p>Coordinación del programa, {program.level}</p>
           </div>
         </div>
       </div>
@@ -120,20 +120,14 @@ const ProgramDashboard = () => {
       {/* KPIs Operativos */}
       <div className="kpis-grid">
         <div className="kpi-card success">
-          <div className="kpi-icon">
-            <FaUsers />
-          </div>
           <div className="kpi-content">
             <span className="kpi-value">{activeStudents}</span>
-            <span className="kpi-label">Estudiantes Activos</span>
+            <span className="kpi-label">Estudiantes activos</span>
             <span className="kpi-trend">{students.length} total matriculados</span>
           </div>
         </div>
 
         <div className="kpi-card info">
-          <div className="kpi-icon">
-            <FaGraduationCap />
-          </div>
           <div className="kpi-content">
             <span className="kpi-value">{graduates}</span>
             <span className="kpi-label">Egresados</span>
@@ -142,23 +136,17 @@ const ProgramDashboard = () => {
         </div>
 
         <div className="kpi-card warning">
-          <div className="kpi-icon">
-            <FaBriefcase />
-          </div>
           <div className="kpi-content">
             <span className="kpi-value">{placementRate}%</span>
-            <span className="kpi-label">Tasa de Vinculación</span>
+            <span className="kpi-label">Tasa de vinculación</span>
             <span className="kpi-trend">Del programa</span>
           </div>
         </div>
 
         <div className="kpi-card purple">
-          <div className="kpi-icon">
-            <FaChalkboardTeacher />
-          </div>
           <div className="kpi-content">
             <span className="kpi-value">{professors.length}</span>
-            <span className="kpi-label">Profesores Tutores</span>
+            <span className="kpi-label">Profesores tutores</span>
             <span className="kpi-trend">Asignados al programa</span>
           </div>
         </div>
@@ -168,7 +156,7 @@ const ProgramDashboard = () => {
       {pendingValidations.length > 0 && (
         <div className="validations-section priority">
           <div className="section-header-alert">
-            <h3>⚠️ Validaciones Pendientes - Requiere Acción</h3>
+            <h3>Validaciones pendientes - requiere acción</h3>
             <span className="alert-count">{pendingValidations.length}</span>
           </div>
 
@@ -192,10 +180,10 @@ const ProgramDashboard = () => {
                     className="action-btn success"
                     onClick={() => handleValidatePortfolio(validation.userId, validation.documentType)}
                   >
-                    <FaCheckCircle /> Validar Ahora
+                    <FaCheckCircle /> Validar ahora
                   </button>
                   <button className="action-btn secondary">
-                    Ver Documento
+                    Ver documento
                   </button>
                 </div>
               </div>
@@ -207,7 +195,7 @@ const ProgramDashboard = () => {
       {/* Énfasis Pedagógicos */}
       {program.pedagogicalEmphasis && program.pedagogicalEmphasis.length > 0 && (
         <div className="emphasis-section">
-          <h3>🎯 Áreas de Énfasis del Programa</h3>
+          <h3>Áreas de énfasis del programa</h3>
           <div className="emphasis-grid">
             {program.pedagogicalEmphasis.map((emphasis, index) => (
               <div key={index} className="emphasis-badge">
@@ -221,13 +209,13 @@ const ProgramDashboard = () => {
       {/* Lista de Estudiantes */}
       <div className="students-section">
         <div className="section-header">
-          <h3>👨‍🎓 Estudiantes del Programa</h3>
+          <h3>Estudiantes del programa</h3>
           <div className="filters">
             <select className="filter-select">
-              <option value="all">Todos los Estados</option>
+              <option value="all">Todos los estados</option>
               <option value="active">Activos</option>
               <option value="graduate">Egresados</option>
-              <option value="practitioner">En Práctica</option>
+              <option value="practitioner">En práctica</option>
             </select>
           </div>
         </div>
@@ -257,7 +245,7 @@ const ProgramDashboard = () => {
                 )}
               </div>
               <div className="student-actions">
-                <button className="action-btn-small primary">Ver Perfil</button>
+                <button className="action-btn-small primary">Ver perfil</button>
                 <button className="action-btn-small secondary">Portafolio</button>
               </div>
             </div>
@@ -277,7 +265,7 @@ const ProgramDashboard = () => {
       {professors.length > 0 && (
         <div className="professors-section">
           <div className="section-header">
-            <h3>👨‍🏫 Profesores Tutores del Programa</h3>
+            <h3>Profesores tutores del programa</h3>
             <button className="action-btn primary">
               + Vincular Profesor
             </button>
@@ -294,10 +282,10 @@ const ProgramDashboard = () => {
                 <div className="professor-info">
                   <h4>{professor.name}</h4>
                   <p>{professor.email}</p>
-                  <span className="professor-badge">Tutor Activo</span>
+                  <span className="professor-badge">Tutor activo</span>
                 </div>
                 <button className="action-btn-small secondary">
-                  Ver Estudiantes Asignados
+                  Ver estudiantes asignados
                 </button>
               </div>
             ))}
@@ -308,7 +296,7 @@ const ProgramDashboard = () => {
       {/* Requisitos de Práctica */}
       {program.practiceRequirements && (
         <div className="requirements-section">
-          <h3>📋 Requisitos de Práctica del Programa</h3>
+          <h3>Requisitos de práctica del programa</h3>
           <div className="requirements-grid">
             {program.practiceRequirements.practiceI?.required && (
               <div className="requirement-card">
@@ -326,7 +314,7 @@ const ProgramDashboard = () => {
             )}
             {program.practiceRequirements.ruralPractice?.required && (
               <div className="requirement-card">
-                <h4>Práctica Rural</h4>
+                <h4>Práctica rural</h4>
                 <p>Semestre: {program.practiceRequirements.ruralPractice.semester}</p>
                 <p>Horas: {program.practiceRequirements.ruralPractice.hours}</p>
               </div>

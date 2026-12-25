@@ -5,7 +5,7 @@ import './PoliticaPrivacidad.css';
 const PoliticaPrivacidad = () => {
   return (
     <main className="pp-container">
-      <h1 className="pp-title">Política de Privacidad</h1>
+      <h1 className="pp-title">Política de privacidad</h1>
 
       <section className="pp-section">
         <h2>1. Introducción</h2>
@@ -26,7 +26,7 @@ const PoliticaPrivacidad = () => {
       </section>
 
       <section className="pp-section">
-        <h2>3. ¿Para Qué Usamos Tus Datos?</h2>
+        <h2>3. ¿Para Qué Usamos Tus datos?</h2>
         <ul>
           <li>Crear y gestionar tu cuenta en MaestroMatch.</li>
           <li>Emparejarte con profesores o alumnos según tu rol.</li>
@@ -45,7 +45,7 @@ const PoliticaPrivacidad = () => {
       </section>
 
       <section className="pp-section">
-        <h2>5. Compartir Información</h2>
+        <h2>5. Compartir información</h2>
         <p>
           No vendemos tus datos. Podemos compartirlos con:
         </p>
@@ -56,7 +56,7 @@ const PoliticaPrivacidad = () => {
       </section>
 
       <section className="pp-section">
-        <h2>6. Tus Derechos</h2>
+        <h2>6. Tus derechos</h2>
         <p>
           Tienes derecho a:
         </p>
@@ -74,7 +74,7 @@ const PoliticaPrivacidad = () => {
       </section>
 
       <section className="pp-section">
-        <h2>7. Cambios en Esta Política</h2>
+        <h2>7. Cambios en Esta política</h2>
         <p>
           Podemos actualizar esta política ocasionalmente. Publicaremos la versión
           revisada con la fecha de última actualización al inicio de la página.

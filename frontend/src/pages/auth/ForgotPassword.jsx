@@ -55,39 +55,29 @@ const ForgotPassword = () => {
     };
 
     return (
-        <section id='forgot-password'>
-            <div className='mx-auto container p-4 mt-12'>
-                <div className='bg-white p-6 w-full max-w-md mx-auto shadow-lg rounded-md'>
-                    <h2 className='text-2xl font-bold mb-4 text-center'>¿Olvidaste tu contraseña?</h2>
-                    <p className='mb-6 text-center text-gray-600'>No te preocupes. Ingresa tu correo electrónico y te enviaremos un enlace para que puedas crear una nueva.</p>
-                    <form onSubmit={handleSubmit} className='flex flex-col gap-4'>
-                        <div className='grid'>
-                            <label htmlFor='email' className='mb-1 font-semibold'>Correo electrónico:</label>
-                            <input
-                                type='email'
-                                id='email'
-                                placeholder='tu.correo@ejemplo.com'
-                                name='email'
-                                value={email}
-                                onChange={(e) => setEmail(e.target.value)}
-                                required
-                                className='form-input'
-                                disabled={loading}
-                            />
-                        </div>
-                        <button 
+        <section id='forgot-password' className='auth'>
+            <div className='auth__inner'>
+                <h1 className='auth__title'>Recupera tu contraseña</h1>
+                <p className='auth__lead'>Escribe el correo de tu cuenta y te enviaremos un enlace para crear una nueva.</p>
+                <form onSubmit={handleSubmit} className='auth__form'>
+                    <div className='field'>
+                        <label htmlFor='email'>Correo electrónico</label>
+                        <input
+                            type='email'
+                            id='email'
+                            name='email'
+                            autoComplete='email'
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
+                            required
                             disabled={loading}
-                            className='btn btn-primary w-full mt-4'
-                        >
-                            {loading ? 'Enviando...' : 'Enviar enlace de recuperación'}
-                        </button>
-                    </form>
-                    <p className='my-5 text-center'>
-                        <Link to={'/login'} className='text-red-600 hover:text-red-700 hover:underline'>
-                            Volver al inicio de sesión
-                        </Link>
-                    </p>
-                </div>
+                        />
+                    </div>
+                    <button disabled={loading} className='button'>
+                        {loading ? 'Enviando' : 'Enviar enlace'}
+                    </button>
+                </form>
+                <p className='auth__switch'><Link to={'/login'} className='link'>Volver al inicio de sesión</Link></p>
             </div>
         </section>
     );

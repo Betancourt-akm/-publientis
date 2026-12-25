@@ -15,10 +15,10 @@ const UpgradeToPro = () => {
     return (
       <div className="upgrade-pro-page">
         <div className="upgrade-error">
-          <h2>Acceso Restringido</h2>
-          <p>Solo las organizaciones pueden actualizar a Plan PRO</p>
+          <h2>Acceso restringido</h2>
+          <p>Solo las organizaciones pueden actualizar a plan PRO</p>
           <button onClick={() => navigate('/jobs')} className="btn-secondary">
-            Volver a Prácticas
+            Volver a prácticas
           </button>
         </div>
       </div>
@@ -38,7 +38,7 @@ const UpgradeToPro = () => {
       });
 
       if (response.data.success) {
-        alert('¡Plan PRO activado exitosamente! 🎉');
+        alert('¡Plan PRO activado exitosamente! ');
         navigate('/jobs/my-offers');
       }
     } catch (error) {
@@ -54,9 +54,9 @@ const UpgradeToPro = () => {
       <div className="upgrade-container">
         {/* Header discreto */}
         <div className="upgrade-header">
-          <h1>Mejora tu Experiencia</h1>
+          <h1>Mejora tu experiencia</h1>
           <p className="upgrade-subtitle">
-            Destaca tus ofertas y encuentra talento más rápido con Plan PRO
+            Destaca tus ofertas y encuentra talento más rápido con plan PRO
           </p>
         </div>
 
@@ -65,7 +65,7 @@ const UpgradeToPro = () => {
           {/* Plan FREE */}
           <div className="plan-card plan-free">
             <div className="plan-header">
-              <h3>Plan Gratuito</h3>
+              <h3>Plan gratuito</h3>
               <div className="plan-price">
                 <span className="price-amount">$0</span>
                 <span className="price-period">siempre</span>
@@ -109,7 +109,7 @@ const UpgradeToPro = () => {
               </div>
               <div className="feature featured">
                 <FaCheckCircle className="feature-icon" />
-                <span><strong>Badge verificado</strong> - Mayor confianza</span>
+                <span><strong>Badge verificado</strong> - mayor confianza</span>
               </div>
               <div className="feature featured">
                 <FaChartLine className="feature-icon" />
@@ -121,7 +121,7 @@ const UpgradeToPro = () => {
               </div>
               <div className="feature featured">
                 <FaHeadset className="feature-icon" />
-                <span><strong>Soporte prioritario</strong> - Ayuda rápida</span>
+                <span><strong>Soporte prioritario</strong> - ayuda rápida</span>
               </div>
               <div className="feature">
                 <FaCheck className="feature-icon" />
@@ -137,12 +137,12 @@ const UpgradeToPro = () => {
           <div className="benefits-grid">
             <div className="benefit-card">
               <FaStar className="benefit-icon" />
-              <h4>Mayor Visibilidad</h4>
+              <h4>Mayor visibilidad</h4>
               <p>Tus ofertas aparecen primero en búsquedas y feed</p>
             </div>
             <div className="benefit-card">
               <FaChartLine className="benefit-icon" />
-              <h4>Encuentra Más Rápido</h4>
+              <h4>Encuentra más rápido</h4>
               <p>Recibe postulaciones de candidatos calificados antes</p>
             </div>
             <div className="benefit-card">
@@ -155,27 +155,27 @@ const UpgradeToPro = () => {
 
         {/* Sección de Pago Discreta */}
         <div className="payment-section">
-          <h3>Activa Plan PRO por solo $1 USD/mes</h3>
+          <h3>Activa plan PRO por solo $1 USD/mes</h3>
           
           <div className="payment-methods">
             <button
               className={`payment-method ${paymentMethod === 'wompi' ? 'active' : ''}`}
               onClick={() => setPaymentMethod('wompi')}
             >
-              💳 Wompi (Tarjeta Colombia)
+              Wompi (Tarjeta Colombia)
             </button>
             <button
               className={`payment-method ${paymentMethod === 'paypal' ? 'active' : ''}`}
               onClick={() => setPaymentMethod('paypal')}
             >
-              💰 PayPal (Internacional)
+              PayPal (Internacional)
             </button>
           </div>
 
           <div className="payment-info">
-            <p>✅ Cancela cuando quieras</p>
-            <p>✅ Sin permanencia mínima</p>
-            <p>✅ Primer mes completo garantizado</p>
+            <p>Cancela cuando quieras</p>
+            <p>Sin permanencia mínima</p>
+            <p>Primer mes completo garantizado</p>
           </div>
 
           <button

@@ -39,7 +39,7 @@ const ResponseTrafficLight = () => {
   return (
     <div className="traffic-light-container">
       <div className="traffic-light-header">
-        <h3>🚦 Semáforo de Respuesta Institucional</h3>
+        <h3>Semáforo de respuesta institucional</h3>
         <p className="subtitle">Tiempo promedio de primera respuesta</p>
       </div>
 
@@ -107,7 +107,7 @@ const ResponseTrafficLight = () => {
                   <td className="days-waiting">{app.daysWaiting} días</td>
                   <td>
                     <button className="action-btn notify">
-                      Notificar Institución
+                      Notificar institución
                     </button>
                   </td>
                 </tr>
@@ -119,11 +119,11 @@ const ResponseTrafficLight = () => {
 
       {/* Ranking de instituciones */}
       <div className="institutions-ranking">
-        <h4>Instituciones por Tiempo de Respuesta</h4>
+        <h4>Instituciones por tiempo de respuesta</h4>
         <div className="ranking-table">
           <div className="table-header-row">
             <span>Institución</span>
-            <span>Tiempo Promedio</span>
+            <span>Tiempo promedio</span>
             <span>Postulaciones</span>
             <span>Estado</span>
           </div>

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { FaUserGraduate, FaBriefcase, FaExclamationTriangle, FaClock, FaFileContract } from 'react-icons/fa';
+
 import axiosInstance from '../../utils/axiosInstance';
 import JobApprovalTable from '../../components/admin/JobApprovalTable';
 import ResponseTrafficLight from '../../components/admin/ResponseTrafficLight';
@@ -41,9 +41,9 @@ const AdminControlPanel = () => {
       {/* Header */}
       <div className="panel-header">
         <div className="header-content">
-          <h1>🎯 Tablero de Control de Vacantes</h1>
+          <h1>Control de vacantes</h1>
           <p className="header-subtitle">
-            Gestión centralizada de vinculación laboral pedagógica
+            Aprobaciones, tiempos de respuesta y convenios
           </p>
         </div>
       </div>
@@ -52,56 +52,41 @@ const AdminControlPanel = () => {
       {kpis && (
         <div className="kpis-dashboard">
           <div className="kpi-card primary">
-            <div className="kpi-icon">
-              <FaUserGraduate />
-            </div>
             <div className="kpi-content">
               <span className="kpi-value">{kpis.vinculadosEsteMes}</span>
-              <span className="kpi-label">Vinculados este Mes</span>
-              <span className="kpi-trend positive">↗ Impacto directo</span>
+              <span className="kpi-label">Vinculados este mes</span>
+              <span className="kpi-trend positive">Con práctica o empleo</span>
             </div>
           </div>
 
           <div className="kpi-card success">
-            <div className="kpi-icon">
-              <FaBriefcase />
-            </div>
             <div className="kpi-content">
               <span className="kpi-value">{kpis.plazasDisponibles}</span>
-              <span className="kpi-label">Plazas Disponibles</span>
+              <span className="kpi-label">Plazas disponibles</span>
               <span className="kpi-trend">Activas aprobadas</span>
             </div>
           </div>
 
           <div className="kpi-card warning">
-            <div className="kpi-icon">
-              <FaExclamationTriangle />
-            </div>
             <div className="kpi-content">
               <span className="kpi-value">{kpis.ofertasPendientes}</span>
-              <span className="kpi-label">Requieren Aprobación</span>
+              <span className="kpi-label">Requieren aprobación</span>
               <span className="kpi-trend">Acción necesaria</span>
             </div>
           </div>
 
           <div className="kpi-card danger">
-            <div className="kpi-icon">
-              <FaClock />
-            </div>
             <div className="kpi-content">
               <span className="kpi-value">{kpis.estudiantesEstancados}</span>
-              <span className="kpi-label">Estudiantes Sin Respuesta</span>
+              <span className="kpi-label">Estudiantes Sin respuesta</span>
               <span className="kpi-trend negative">&gt;5 días esperando</span>
             </div>
           </div>
 
           <div className="kpi-card alert">
-            <div className="kpi-icon">
-              <FaFileContract />
-            </div>
             <div className="kpi-content">
               <span className="kpi-value">{kpis.conveniosPorVencer}</span>
-              <span className="kpi-label">Convenios por Vencer</span>
+              <span className="kpi-label">Convenios por vencer</span>
               <span className="kpi-trend">Próximos 30 días</span>
             </div>
           </div>
@@ -114,31 +99,31 @@ const AdminControlPanel = () => {
           className={`nav-tab ${activeView === 'tracking' ? 'active' : ''}`}
           onClick={() => setActiveView('tracking')}
         >
-          🎯 Matriz de Seguimiento
+          Matriz de seguimiento
         </button>
         <button
           className={`nav-tab ${activeView === 'overview' ? 'active' : ''}`}
           onClick={() => setActiveView('overview')}
         >
-          📊 Vista General
+          Vista general
         </button>
         <button
           className={`nav-tab ${activeView === 'approvals' ? 'active' : ''}`}
           onClick={() => setActiveView('approvals')}
         >
-          ✅ Aprobaciones ({kpis?.ofertasPendientes || 0})
+          Aprobaciones ({kpis?.ofertasPendientes || 0})
         </button>
         <button
           className={`nav-tab ${activeView === 'response' ? 'active' : ''}`}
           onClick={() => setActiveView('response')}
         >
-          🚦 Semáforo de Respuesta
+          Semáforo de respuesta
         </button>
         <button
           className={`nav-tab ${activeView === 'convenios' ? 'active' : ''}`}
           onClick={() => setActiveView('convenios')}
         >
-          📄 Validador de Convenios
+          Validador de convenios
         </button>
       </div>
 
@@ -153,17 +138,17 @@ const AdminControlPanel = () => {
         {activeView === 'overview' && (
           <div className="overview-layout">
             <div className="overview-section">
-              <h2 className="section-title">🚨 Requiere Atención Inmediata</h2>
+              <h2 className="section-title">Requiere atención inmediata</h2>
               <div className="overview-grid">
                 <div className="compact-section">
-                  <h3>Aprobaciones Pendientes</h3>
+                  <h3>Aprobaciones pendientes</h3>
                   <JobApprovalTable />
                 </div>
               </div>
             </div>
 
             <div className="overview-section">
-              <h2 className="section-title">📈 Métricas de Calidad</h2>
+              <h2 className="section-title">Métricas de calidad</h2>
               <div className="metrics-grid">
                 <ResponseTrafficLight />
               </div>
@@ -193,7 +178,7 @@ const AdminControlPanel = () => {
       {/* Footer Note */}
       <div className="panel-footer">
         <p>
-          💡 <strong>Tip:</strong> Este panel te permite gestionar el ciclo completo de vinculación laboral. 
+          <strong>Tip:</strong> Este panel te permite gestionar el ciclo completo de vinculación laboral. 
           Las métricas se actualizan en tiempo real para garantizar la atención oportuna a los egresados.
         </p>
       </div>

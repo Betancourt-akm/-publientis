@@ -2,15 +2,15 @@
 
 /* ===== Variables de color y tipografía ===== */
 :root {
-  --primary:     #23415b;
-  --secondary:   #4a6fa5;
-  --accent:      #22a679;
-  --accent-light:#e8f5e9;
-  --bg-light:    #f5f7fa;
-  --bg-white:    #ffffff;
-  --text:        #333333;
-  --text-light:  #ffffff;
-  --text-muted:  #6c757d;
+  --primary:     var(--ink-900);
+  --secondary:   var(--ink-600);
+  --accent:      var(--green-500);
+  --accent-light:var(--green-50);
+  --bg-light:    var(--gray-50);
+  --bg-white:    #fff;
+  --text:        var(--gray-800);
+  --text-light:  #fff;
+  --text-muted:  var(--gray-500);
   --radius:      12px;
   --radius-sm:   6px;
   --spacing:     24px;
@@ -43,7 +43,7 @@
   font-size: 2.5rem;
   color: var(--primary);
   margin-bottom: 1rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .contact-header p {
@@ -109,11 +109,9 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  border-left: 4px solid var(--accent);
 }
 
 .contact-card:hover {
-  transform: translateY(-5px);
   box-shadow: var(--shadow-sm);
 }
 
@@ -145,7 +143,6 @@
 
 .contact-link:hover {
   color: var(--primary);
-  transform: translateX(3px);
 }
 
 /* Canales de atención */
@@ -205,7 +202,7 @@
   cursor: pointer;
   transition: var(--transition);
   margin: var(--spacing) 0 0;
-  box-shadow: 0 4px 15px rgba(34, 166, 121, 0.2);
+  box-shadow: var(--shadow-card);
 }
 
 .whatsapp-btn .icon {
@@ -213,14 +210,13 @@
 }
 
 .whatsapp-btn:hover {
-  background: #1d8a65;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(34, 166, 121, 0.3);
+  background: var(--green-600);
+  box-shadow: var(--shadow-card-hover);
 }
 
 .whatsapp-btn:active {
   transform: translateY(0);
-  box-shadow: 0 2px 8px rgba(34, 166, 121, 0.2);
+  box-shadow: var(--shadow-card);
 }
 
 
@@ -229,7 +225,7 @@
 .contact-form {
   flex: 1 1 400px;
   padding: var(--spacing);
-  background: linear-gradient(to bottom right, rgba(74, 111, 165, 0.03), rgba(35, 65, 91, 0.05));
+  background: rgba(31, 60, 136, 0.03);
   border-radius: var(--radius-sm);
 }
 

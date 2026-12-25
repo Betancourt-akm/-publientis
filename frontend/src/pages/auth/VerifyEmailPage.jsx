@@ -163,7 +163,7 @@ const VerifyEmailPage = () => {
     }, [token, fetchUserDetails, navigate]); // El efecto se ejecuta solo cuando el 'token' de la URL cambia.
 
     return (
-        <div className='min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center p-4'>
+        <div className='min-h-screen bg-blue-50 flex items-center justify-center p-4'>
             <div className='bg-white p-8 rounded-2xl shadow-2xl text-center max-w-md w-full'>
                 {/* Ícono de estado */}
                 <div className="mb-6">
@@ -212,7 +212,7 @@ const VerifyEmailPage = () => {
                             Redirigiendo automáticamente en unos segundos...
                         </p>
                         <div className="mt-3">
-                            <div className="animate-pulse flex items-center justify-center">
+                            <div className="flex items-center justify-center">
                                 <div className="rounded-full h-2 w-2 bg-green-400 mr-1"></div>
                                 <div className="rounded-full h-2 w-2 bg-green-400 mr-1"></div>
                                 <div className="rounded-full h-2 w-2 bg-green-400"></div>
@@ -230,7 +230,7 @@ const VerifyEmailPage = () => {
                                     to='/login' 
                                     className='w-full bg-blue-600 text-white py-3 px-4 rounded-lg font-medium hover:bg-blue-700 transition-colors inline-block'
                                 >
-                                    Ir a Iniciar Sesión
+                                    Ir a iniciar sesión
                                 </Link>
                                 <p className="text-xs text-gray-500 mt-2">
                                     O puedes ir directamente al <Link to="/" className="text-blue-600 hover:underline">inicio</Link>
@@ -242,7 +242,7 @@ const VerifyEmailPage = () => {
                                     to='/sign-up' 
                                     className='w-full bg-blue-600 text-white py-3 px-4 rounded-lg font-medium hover:bg-blue-700 transition-colors inline-block mb-3'
                                 >
-                                    Intentar Registro Nuevamente
+                                    Intentar registro nuevamente
                                 </Link>
                                 <p className="text-xs text-gray-500">
                                     ¿Problemas? <Link to="/" className="text-blue-600 hover:underline">Contacta soporte</Link>

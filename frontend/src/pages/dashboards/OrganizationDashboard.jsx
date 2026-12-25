@@ -3,10 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Context } from '../../context';
 import jobService from '../../modules/jobs/services/jobService';
 import SEO from '../../components/SEO';
-import {
-  FaBriefcase, FaPlus, FaUsers, FaBookmark, FaCheckCircle,
-  FaClock, FaPause, FaBan, FaEdit, FaEye, FaArrowRight, FaBuilding
-} from 'react-icons/fa';
+import { FaBriefcase, FaPlus, FaUsers, FaBookmark, FaEdit, FaArrowRight } from 'react-icons/fa';
 
 const STATUS_CONFIG = {
   borrador:             { label: 'Borrador',   color: 'bg-gray-100 text-gray-600' },
@@ -56,16 +53,13 @@ const OrganizationDashboard = () => {
 
   return (
     <div className="min-h-screen bg-gray-50 py-8 px-4">
-      <SEO title="Dashboard Empresa" description="Panel de gestión de ofertas laborales" />
+      <SEO title="Dashboard empresa" description="Panel de gestión de ofertas laborales" />
 
       <div className="max-w-5xl mx-auto">
 
         {/* Welcome header */}
         <div className="mb-8">
           <div className="flex items-center gap-3 mb-1">
-            <div className="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center">
-              <FaBuilding className="text-white text-lg" />
-            </div>
             <div>
               <h1 className="text-2xl font-bold text-gray-900">{companyName}</h1>
               <p className="text-sm text-gray-500">Panel de organización</p>
@@ -74,17 +68,17 @@ const OrganizationDashboard = () => {
         </div>
 
         {/* Stats */}
-        <div className="grid grid-cols-3 gap-4 mb-8">
-          <div className="bg-white rounded-xl p-5 shadow-sm border border-gray-100 text-center">
-            <p className="text-3xl font-bold text-green-600">{stats.active}</p>
+        <div className="grid grid-cols-3 gap-px mb-8 bg-gray-200 border border-gray-200 rounded-xl overflow-hidden">
+          <div className="bg-white p-5">
+            <p className="text-3xl font-heading font-bold text-gray-900">{stats.active}</p>
             <p className="text-sm text-gray-500 mt-1">Ofertas activas</p>
           </div>
-          <div className="bg-white rounded-xl p-5 shadow-sm border border-gray-100 text-center">
-            <p className="text-3xl font-bold text-yellow-500">{stats.pending}</p>
+          <div className="bg-white p-5">
+            <p className="text-3xl font-heading font-bold text-gray-900">{stats.pending}</p>
             <p className="text-sm text-gray-500 mt-1">En revisión</p>
           </div>
-          <div className="bg-white rounded-xl p-5 shadow-sm border border-gray-100 text-center">
-            <p className="text-3xl font-bold text-blue-600">{stats.total}</p>
+          <div className="bg-white p-5">
+            <p className="text-3xl font-heading font-bold text-gray-900">{stats.total}</p>
             <p className="text-sm text-gray-500 mt-1">Total publicadas</p>
           </div>
         </div>
@@ -166,7 +160,7 @@ const OrganizationDashboard = () => {
                     <div className="min-w-0">
                       <p className="font-medium text-gray-900 truncate">{offer.title}</p>
                       <p className="text-xs text-gray-400 mt-0.5">
-                        {offer.modality || ''}{offer.modality && offer.location ? ' · ' : ''}{offer.location || ''}
+                        {[offer.modality, typeof offer.location === 'string' ? offer.location : offer.location?.city].filter(Boolean).join(' · ')}
                       </p>
                     </div>
                     <div className="flex items-center gap-3 shrink-0 ml-4">

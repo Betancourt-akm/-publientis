@@ -125,7 +125,7 @@ const AdminShippingRatesEditor = ({ onClose, fetchData }) => {
         </div>
         <form onSubmit={handleSubmit} className="grid gap-2">
           <div className="border p-2">
-            <h3 className="font-bold">Agregar Nueva Ciudad</h3>
+            <h3 className="font-bold">Agregar nueva ciudad</h3>
             <input
               type="text"
               placeholder="Nombre de la ciudad"
@@ -145,7 +145,7 @@ const AdminShippingRatesEditor = ({ onClose, fetchData }) => {
               onClick={handleAddCity}
               className="mt-2 bg-red-600 text-white p-2 rounded"
             >
-              Agregar Ciudad
+              Agregar ciudad
             </button>
           </div>
 
@@ -213,7 +213,7 @@ const AdminShippingRatesEditor = ({ onClose, fetchData }) => {
             </div>
           ))}
           <button type="submit" className="mt-4 bg-red-600 text-white p-2 rounded">
-            Guardar Cambios
+            Guardar cambios
           </button>
         </form>
       </div>

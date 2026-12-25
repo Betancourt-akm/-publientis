@@ -2,10 +2,10 @@
 
 /* Contenedor principal del formulario */
 form {
-    background: #ffffff;
+    background: #fff;
     padding: 2rem;
     border-radius: 8px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    box-shadow: var(--shadow-card);
     width: 100%;
     max-width: 600px;
     margin: 0 auto;
@@ -15,7 +15,7 @@ form {
   form h2 {
     font-size: 2rem;
     margin-bottom: 1.5rem;
-    color: #333333;
+    color: var(--gray-800);
     text-align: center;
   }
   
@@ -23,7 +23,7 @@ form {
   form label {
     display: block;
     font-size: 1rem;
-    color: #555555;
+    color: var(--gray-600);
     margin-bottom: 0.5rem;
   }
   
@@ -33,7 +33,7 @@ form {
   form textarea {
     width: 100%;
     padding: 0.75rem;
-    border: 1px solid #dddddd;
+    border: 1px solid var(--gray-200);
     border-radius: 4px;
     font-size: 1rem;
     transition: border-color 0.3s ease;
@@ -45,8 +45,7 @@ form {
   form input[type="text"]:focus,
   form input[type="email"]:focus,
   form textarea:focus {
-    border-color: #D4AF37;
-    outline: none;
+    border-color: var(--marker-400);
   }
   
   /* Estilo específico para el área de texto */
@@ -59,19 +58,19 @@ form {
   form button {
     width: 100%;
     padding: 0.75rem;
-    background-color: #D4AF37;
-    color: #1a1a1a;
+    background-color: var(--marker-400);
+    color: var(--gray-900);
     border: none;
     border-radius: 4px;
     font-size: 1.1rem;
-    font-weight: bold;
+    font-weight: 600;
     cursor: pointer;
     transition: background-color 0.3s ease;
   }
   
   /* Efecto al pasar el cursor sobre el botón */
   form button:hover {
-    background-color: #f1c432;
+    background-color: var(--marker-400);
   }
   
   /* Responsividad para tabletas */

@@ -74,7 +74,7 @@ const PasswordChangedSuccess = () => {
     };
 
     return (
-        <div className="min-h-screen bg-gradient-to-br from-green-50 to-emerald-100 flex items-center justify-center p-4">
+        <div className="min-h-screen bg-green-50 flex items-center justify-center p-4">
             <div className="max-w-lg w-full bg-white rounded-2xl shadow-xl p-8 text-center">
                 {/* Icono de éxito principal */}
                 <div className="mx-auto w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mb-6">
@@ -146,7 +146,7 @@ const PasswordChangedSuccess = () => {
                     onClick={handleRedirectNow}
                     className="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-6 rounded-lg transition-colors mb-4"
                 >
-                    Ir Ahora a {destinationName}
+                    Ir ahora a {destinationName}
                 </button>
 
                 {/* Enlaces alternativos */}
@@ -155,13 +155,13 @@ const PasswordChangedSuccess = () => {
                         onClick={() => navigate('/', { replace: true })}
                         className="block w-full text-gray-500 hover:text-gray-700 transition-colors"
                     >
-                        Ir al Inicio
+                        Ir al inicio
                     </button>
                     <button
                         onClick={() => navigate('/perfil', { replace: true })}
                         className="block w-full text-gray-500 hover:text-gray-700 transition-colors"
                     >
-                        Ver Mi Perfil
+                        Ver Mi perfil
                     </button>
                 </div>
             </div>

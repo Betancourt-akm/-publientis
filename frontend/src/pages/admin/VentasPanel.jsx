@@ -159,7 +159,7 @@ const VentasPanel = () => {
       {/* KPIs */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         {/* Total Ventas */}
-        <div className="bg-gradient-to-br from-teal-500 to-teal-600 rounded-lg shadow-lg p-6 text-white">
+        <div className="bg-teal-500 rounded-lg shadow-lg p-6 text-white">
           <div className="flex items-center justify-between mb-4">
             <FaMoneyBillWave className="text-3xl opacity-80" />
             <div className={`flex items-center gap-1 text-sm ${isPositiveGrowth ? 'bg-white/20' : 'bg-red-500/20'} px-2 py-1 rounded-full`}>
@@ -172,7 +172,7 @@ const VentasPanel = () => {
         </div>
 
         {/* Total Órdenes */}
-        <div className="bg-gradient-to-br from-blue-500 to-blue-600 rounded-lg shadow-lg p-6 text-white">
+        <div className="bg-blue-500 rounded-lg shadow-lg p-6 text-white">
           <div className="flex items-center justify-between mb-4">
             <FaShoppingCart className="text-3xl opacity-80" />
             <div className="bg-white/20 px-3 py-1 rounded-full text-sm">
@@ -184,7 +184,7 @@ const VentasPanel = () => {
         </div>
 
         {/* Productos Vendidos */}
-        <div className="bg-gradient-to-br from-purple-500 to-purple-600 rounded-lg shadow-lg p-6 text-white">
+        <div className="bg-purple-500 rounded-lg shadow-lg p-6 text-white">
           <div className="flex items-center justify-between mb-4">
             <FaBoxOpen className="text-3xl opacity-80" />
           </div>
@@ -193,7 +193,7 @@ const VentasPanel = () => {
         </div>
 
         {/* Promedio por Orden */}
-        <div className="bg-gradient-to-br from-green-500 to-green-600 rounded-lg shadow-lg p-6 text-white">
+        <div className="bg-green-500 rounded-lg shadow-lg p-6 text-white">
           <div className="flex items-center justify-between mb-4">
             <FaUsers className="text-3xl opacity-80" />
           </div>
@@ -218,7 +218,7 @@ const VentasPanel = () => {
                 </div>
                 <div className="w-full bg-gray-200 rounded-full h-4 overflow-hidden">
                   <div
-                    className="bg-gradient-to-r from-teal-500 to-teal-600 h-full rounded-full transition-all duration-500"
+                    className="bg-teal-500 h-full rounded-full transition-colors duration-500"
                     style={{ width: `${percentage}%` }}
                   />
                 </div>

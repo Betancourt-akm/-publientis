@@ -18,8 +18,8 @@ const getStage = (stages, key) => {
   return { count: 0, percentage: 0, label: key };
 };
 
-const COLORS = ['#1F3C88', '#2563EB', '#3B82F6', '#60A5FA', '#34D399', '#10B981'];
-const ICONS  = ['👥', '📋', '🔍', '📨', '⏳', '✅'];
+// Un solo tono para el recorrido; la etapa final, que es la que importa, lleva la tinta.
+const COLORS = ['#C3CFEA', '#C3CFEA', '#C3CFEA', '#9AAEDB', '#9AAEDB', '#1F3C88'];
 
 const EmploymentFunnel = ({ funnelData }) => {
   if (!funnelData || !funnelData.stages) {
@@ -34,10 +34,10 @@ const EmploymentFunnel = ({ funnelData }) => {
 
   const stageList = [
     { key: 'registered',      label: 'Registrados' },
-    { key: 'profileComplete', label: 'Perfil Completo' },
+    { key: 'profileComplete', label: 'Perfil completo' },
     { key: 'searching',       label: 'Buscando' },
     { key: 'applied',         label: 'Postulados' },
-    { key: 'inProcess',       label: 'En Proceso' },
+    { key: 'inProcess',       label: 'En proceso' },
     { key: 'placed',          label: 'Vinculados' },
   ];
 
@@ -49,7 +49,6 @@ const EmploymentFunnel = ({ funnelData }) => {
       percentage: stage.percentage || 0,
       label: stage.label || s.label,
       color: COLORS[i],
-      icon: ICONS[i],
     };
   });
 
@@ -78,7 +77,7 @@ const EmploymentFunnel = ({ funnelData }) => {
   return (
     <div className="employment-funnel">
       <div className="funnel-header">
-        <h3>🎯 Embudo de Conversión de Vinculación</h3>
+        <h3>Embudo de conversión de vinculación</h3>
         <p className="funnel-description">
           De registro hasta vinculación laboral — {funnelData.total || 0} personas en total
         </p>
@@ -99,7 +98,6 @@ const EmploymentFunnel = ({ funnelData }) => {
                 </div>
               </div>
               <div className="funnel-step-label">
-                <span className="funnel-step-icon">{stage.icon}</span>
                 <span>{stage.label}</span>
                 <span className="funnel-step-pct">{stage.percentage}%</span>
               </div>
@@ -112,21 +110,21 @@ const EmploymentFunnel = ({ funnelData }) => {
       <div className="funnel-chart-wrap">
         <ResponsiveContainer width="100%" height={280}>
           <BarChart data={chartData} margin={{ top: 20, right: 20, left: 0, bottom: 5 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
+            <CartesianGrid strokeDasharray="3 3" stroke="#DFE3EA" vertical={false} />
             <XAxis
               dataKey="name"
-              tick={{ fill: '#64748b', fontSize: 11 }}
+              tick={{ fill: '#5B6579', fontSize: 11 }}
               axisLine={false}
               tickLine={false}
             />
             <YAxis
-              tick={{ fill: '#94a3b8', fontSize: 11 }}
+              tick={{ fill: '#6E788C', fontSize: 11 }}
               axisLine={false}
               tickLine={false}
             />
             <Tooltip content={<CustomTooltip />} cursor={{ fill: 'rgba(31,60,136,0.05)' }} />
             <Bar dataKey="count" radius={[6, 6, 0, 0]} maxBarSize={60}>
-              <LabelList dataKey="count" position="top" style={{ fill: '#475569', fontSize: 11, fontWeight: 600 }} />
+              <LabelList dataKey="count" position="top" style={{ fill: '#4A5366', fontSize: 11, fontWeight: 600 }} />
               {chartData.map((entry, index) => (
                 <Cell key={`cell-${index}`} fill={entry.color} />
               ))}
@@ -137,18 +135,18 @@ const EmploymentFunnel = ({ funnelData }) => {
 
       {/* Conversion rates */}
       <div className="conversion-rates">
-        <h4>Tasas de Conversión por Etapa</h4>
+        <h4>Tasas de conversión por etapa</h4>
         <div className="conversion-grid">
           <div className="conversion-item">
-            <span className="conversion-label">📋 Perfil completo / Registrados</span>
+            <span className="conversion-label">Perfil completo / registrados</span>
             <span className="conversion-rate">{safe(profileStage.count, funnelData.total || 1)}%</span>
           </div>
           <div className="conversion-item">
-            <span className="conversion-label">📨 Postulados / Con perfil completo</span>
+            <span className="conversion-label">Postulados / con perfil completo</span>
             <span className="conversion-rate">{safe(appliedStage.count, profileStage.count)}%</span>
           </div>
           <div className="conversion-item">
-            <span className="conversion-label">✅ Vinculados / Postulados</span>
+            <span className="conversion-label">Vinculados / postulados</span>
             <span className="conversion-rate conversion-rate--highlight">{safe(placedStage.count, appliedStage.count)}%</span>
           </div>
         </div>

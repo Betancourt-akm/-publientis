@@ -1,10 +1,7 @@
 import React, { useState, useEffect, useContext } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Context } from '../../context';
-import {
-  FaUniversity, FaStar, FaFileAlt, FaBriefcase, FaThumbsUp,
-  FaBookmark, FaCheckCircle, FaSuitcase, FaTimes, FaBolt, FaShieldAlt
-} from 'react-icons/fa';
+import { FaStar, FaBookmark, FaTimes, FaCheckCircle } from 'react-icons/fa';
 import axiosInstance from '../../utils/axiosInstance';
 import { CAREER_STAGE_SHORT, EDU_UNIVERSITY_SHORT } from '../../common/eduTaxonomy';
 import './TalentoCard.css';
@@ -96,171 +93,92 @@ const TalentoCard = ({ talent, onAction, jobOfferId }) => {
   const uniBadge = EDU_UNIVERSITY_SHORT[talent.originUniversity] || '';
   const practiceHours = Number(talent.practiceHours || 0);
 
+  const headline = talent.headline || talent.academicProgramRef?.name || talent.educationSummary?.field ||
+    talent.educationSummary?.degree || 'Programa sin especificar';
+  const school = uniBadge || talent.facultyRef?.name || talent.legacyFaculty || talent.educationSummary?.institution;
+  const evidence = [
+    talent.portfolioFileCount > 0 && `${talent.portfolioFileCount} ${talent.portfolioFileCount === 1 ? 'archivo' : 'archivos'}`,
+    talent.experienceCount > 0 && `${talent.experienceCount} ${talent.experienceCount === 1 ? 'experiencia' : 'experiencias'}`
+  ].filter(Boolean).join(', ');
+  const facts = [
+    school && ['Universidad', school],
+    stageLabel && ['Etapa', stageLabel],
+    practiceHours > 0 && ['Horas en aula', practiceHours],
+    emphasis.length > 0 && ['Énfasis', emphasis.slice(0, 3).join(', ') + (emphasis.length > 3 ? ` y ${emphasis.length - 3} más` : '')],
+    evidence && ['Portafolio', evidence]
+  ].filter(Boolean);
+
   return (
-    <div
-      onClick={goToProfile}
-      className="relative bg-white rounded-xl shadow-sm border border-gray-100 hover:shadow-md hover:-translate-y-1 transition-all duration-200 cursor-pointer flex flex-col overflow-hidden"
-    >
-      {/* Header */}
-      <div className="bg-gradient-to-br from-blue-50 to-indigo-100 px-4 py-4 flex items-start gap-3">
-        <div className="relative shrink-0">
-          <img
-            src={talent.profilePic || '/default-avatar.png'}
-            alt={talent.name}
-            className="w-14 h-14 rounded-xl object-cover border-2 border-white shadow"
-            onError={e => { e.target.src = '/default-avatar.png'; }}
-          />
-          {isVerified && (
-            <span className="absolute -bottom-1 -right-1 bg-green-500 text-white rounded-full p-0.5">
-              <FaCheckCircle className="text-xs" />
-            </span>
-          )}
+    <article onClick={goToProfile} className="tc">
+      <div className="tc__head">
+        <img
+          src={talent.profilePic || '/default-avatar.png'}
+          alt=""
+          className="tc__photo"
+          onError={(e) => {
+            if (!e.target.src.endsWith('/default-avatar.png')) e.target.src = '/default-avatar.png';
+          }}
+        />
+        <div className="min-w-0">
+          <h3 className="tc__name">{talent.name}</h3>
+          <p className="tc__headline">{headline}</p>
         </div>
-
-        <div className="flex-1 min-w-0">
-          <h3 className="font-semibold text-gray-900 text-sm leading-tight truncate">{talent.name}</h3>
-          {isVerified && (
-            <span
-              className="tc-verified-seal"
-              title={
-                verifiedItems.length > 0
-                  ? `Validado: ${verifiedItems.join(' · ')}`
-                  : 'Perfil académico verificado en Publientis'
-              }
-            >
-              <FaShieldAlt /> Perfil Verificado
-            </span>
-          )}
-          {verifiedItems.length > 0 && (
-            <div className="tc-verified-checks">
-              {verifiedItems.map((item) => (
-                <span key={item} className="tc-verified-pill">{item}</span>
-              ))}
-            </div>
-          )}
-          {(uniBadge || stageLabel || practiceHours > 0) && (
-            <div className="tc-stage-row">
-              {uniBadge && <span className="tc-stage-pill">{uniBadge}</span>}
-              {stageLabel && <span className="tc-stage-pill">{stageLabel}</span>}
-              {practiceHours > 0 && (
-                <span className="tc-hours-pill">{practiceHours}h en aula</span>
-              )}
-            </div>
-          )}
-          {availBadges.length > 0 && (
-            <div className="tc-avail-row">
-              {availBadges.map((b) => (
-                <span key={b} className="tc-avail-pill">
-                  <FaBolt /> {b}
-                </span>
-              ))}
-            </div>
-          )}
-        </div>
-
         {rating && (
-          <div className="text-right shrink-0">
-            <div className="flex items-center gap-1 text-amber-500 font-bold text-sm">
-              <FaStar className="text-xs" />{rating}
-            </div>
-            <div className="text-xs text-gray-400">({evalCount})</div>
-          </div>
+          <span className="tc__rating" title={`${evalCount} evaluaciones`}>
+            <FaStar aria-hidden="true" /> <strong>{rating}</strong> ({evalCount})
+          </span>
         )}
       </div>
 
-      {/* Body */}
-      <div className="px-4 py-3 flex-1 flex flex-col gap-2">
-        {/* Programa */}
-        <div className="flex items-start gap-2">
-          <FaUniversity className="text-indigo-400 text-xs mt-0.5 shrink-0" />
-          <div className="min-w-0">
-            <p className="text-xs font-medium text-gray-800 leading-tight line-clamp-2">
-              {talent.headline ||
-               talent.academicProgramRef?.name ||
-               talent.educationSummary?.field ||
-               talent.educationSummary?.degree ||
-               'Programa no especificado'}
-            </p>
-            {(talent.facultyRef?.name || talent.legacyFaculty || talent.educationSummary?.institution) && (
-              <p className="text-xs text-gray-500 truncate">
-                {talent.facultyRef?.name || talent.legacyFaculty || talent.educationSummary?.institution}
-              </p>
-            )}
-          </div>
-        </div>
+      {isVerified && (
+        <p className="tc__verified">
+          <FaCheckCircle aria-hidden="true" />
+          <span>Perfil verificado{verifiedItems.length > 0 && `: ${verifiedItems.join(', ').toLowerCase().replace('ley', 'Ley')}`}</span>
+        </p>
+      )}
 
-        {/* Énfasis */}
-        {emphasis.length > 0 && (
-          <div className="flex flex-wrap gap-1">
-            {emphasis.slice(0, 3).map((em, i) => (
-              <span key={i} className="bg-blue-50 text-blue-700 text-xs px-2 py-0.5 rounded-full font-medium">
-                {em}
-              </span>
-            ))}
-            {emphasis.length > 3 && (
-              <span className="bg-gray-100 text-gray-500 text-xs px-2 py-0.5 rounded-full">
-                +{emphasis.length - 3}
-              </span>
-            )}
+      <dl className="tc__facts">
+        {availBadges.length > 0 && (
+          <div>
+            <dt>Disponible para</dt>
+            <dd><span className="tc__avail">{availBadges.join(', ')}</span></dd>
           </div>
         )}
+        {facts.map(([label, value]) => (
+          <div key={label}>
+            <dt>{label}</dt>
+            <dd>{value}</dd>
+          </div>
+        ))}
+      </dl>
 
-        {/* Stats */}
-        <div className="flex items-center justify-between pt-1 border-t border-gray-50 mt-auto">
-          <div className="flex items-center gap-1 text-xs text-gray-500">
-            <FaFileAlt className="text-gray-400" />
-            <span>{talent.portfolioFileCount || 0} archivos</span>
-          </div>
-          <div className="flex items-center gap-1 text-xs text-gray-500">
-            <FaSuitcase className="text-gray-400" />
-            <span>{talent.experienceCount || 0} experiencias</span>
-          </div>
-          <div className="flex items-center gap-1 text-xs text-gray-500">
-            <FaThumbsUp className="text-gray-400" />
-            <span>{talent.socialScore || 0} pts</span>
-          </div>
-        </div>
-      </div>
-
-      {/* Footer */}
-      <div className="px-4 pb-4 flex gap-2">
-        <button
-          onClick={goToProfile}
-          className="flex-1 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold py-2 rounded-lg transition-colors"
-        >
-          Ver Perfil
+      <div className="tc__foot">
+        <button type="button" onClick={(e) => { e.stopPropagation(); goToProfile(); }} className="tc__view">
+          Ver perfil
         </button>
         {user?.role === 'ORGANIZATION' && (
           <button
+            type="button"
             onClick={handleBookmarkClick}
             disabled={saving || isSaved}
-            className={`px-3 py-2 rounded-lg text-xs font-semibold border transition-colors ${
-              isSaved
-                ? 'bg-green-50 border-green-300 text-green-700'
-                : 'border-gray-200 text-gray-600 hover:bg-gray-50'
-            }`}
+            className={`tc__save ${isSaved ? 'tc__save--on' : ''}`}
             title={isSaved ? 'Guardado' : 'Guardar candidato'}
+            aria-label={isSaved ? 'Candidato guardado' : 'Guardar candidato'}
           >
-            <FaBookmark className={isSaved ? 'text-green-500' : ''} />
+            <FaBookmark />
           </button>
         )}
       </div>
 
-      {talent.socialScore >= 75 && (
-        <div className="absolute top-2 right-2 bg-amber-400 text-white text-xs font-bold px-2 py-0.5 rounded-full shadow">
-          Destacado
-        </div>
-      )}
-
       {/* Offer Picker Modal */}
       {showOfferPicker && (
         <div
-          className="absolute inset-0 z-50 bg-white/95 rounded-xl flex flex-col p-4"
+          className="absolute inset-0 z-50 bg-white rounded-xl flex flex-col p-4"
           onClick={(e) => e.stopPropagation()}
         >
           <div className="flex items-center justify-between mb-3">
-            <h4 className="text-sm font-semibold text-gray-900">Guardar para...</h4>
-            <button onClick={(e) => { e.stopPropagation(); setShowOfferPicker(false); }} className="text-gray-400 hover:text-gray-700">
+            <h4 className="text-sm font-semibold text-gray-900">Guardar para</h4>
+            <button onClick={(e) => { e.stopPropagation(); setShowOfferPicker(false); }} className="p-2 text-gray-500 hover:text-gray-700" aria-label="Cerrar">
               <FaTimes />
             </button>
           </div>
@@ -290,7 +208,7 @@ const TalentoCard = ({ talent, onAction, jobOfferId }) => {
           )}
         </div>
       )}
-    </div>
+    </article>
   );
 };
 

@@ -133,7 +133,7 @@ const Precios = () => {
   };
 
   return (
-    <div className="bg-gradient-to-b from-white to-gray-100 min-h-screen">
+    <div className="bg-white min-h-screen">
       <div className="max-w-7xl mx-auto py-16 px-4 sm:px-6 lg:px-8">
         <div className="text-center">
           <h1 className="text-4xl font-extrabold text-gray-900 sm:text-5xl sm:tracking-tight lg:text-6xl">
@@ -153,7 +153,7 @@ const Precios = () => {
                 billingCycle === 'monthly'
                   ? 'bg-blue-600 text-white'
                   : 'bg-white text-gray-700'
-              } py-2 px-6 rounded-md text-sm font-medium transition-all duration-200`}
+              } py-2 px-6 rounded-md text-sm font-medium transition-colors duration-200`}
             >
               Mensual
             </button>
@@ -163,7 +163,7 @@ const Precios = () => {
                 billingCycle === 'yearly'
                   ? 'bg-blue-600 text-white'
                   : 'bg-white text-gray-700'
-              } py-2 px-6 rounded-md text-sm font-medium transition-all duration-200`}
+              } py-2 px-6 rounded-md text-sm font-medium transition-colors duration-200`}
             >
               Anual <span className="text-xs opacity-75">(20% descuento)</span>
             </button>
@@ -180,7 +180,7 @@ const Precios = () => {
               } ${plan.color} rounded-lg shadow-sm border p-8 relative flex flex-col`}
             >
               {plan.popular && (
-                <div className="absolute top-0 right-0 -mt-3 -mr-3 px-3 py-1 bg-blue-500 text-white text-xs font-medium rounded-full uppercase tracking-wide shadow-md">
+                <div className="absolute top-0 right-0 -mt-3 -mr-3 px-3 py-1 bg-blue-500 text-white text-xs font-medium rounded-full shadow-md">
                   Popular
                 </div>
               )}

@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useContext } from 'react';
 import { Context } from '../../context';
-import { FaBuilding, FaUsers, FaGraduationCap, FaBriefcase, FaChartLine } from 'react-icons/fa';
+
 import axiosInstance from '../../utils/axiosInstance';
 import { BarChart, Bar, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 import './FacultyDashboard.css';
@@ -22,8 +22,10 @@ const FacultyDashboard = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (user?.faculty) {
+    if (user?.facultyRef || user?.faculty) {
       fetchFacultyData();
+    } else if (user) {
+      setLoading(false);
     }
   }, [user]);
 
@@ -33,7 +35,7 @@ const FacultyDashboard = () => {
       const { data } = await axiosInstance.get(`/api/hierarchy/full/${user.university}`);
       
       // Filtrar solo la facultad del usuario
-      const userFaculty = data.hierarchy.faculties.find(f => f._id === user.faculty);
+      const userFaculty = data.hierarchy.faculties.find(f => f._id === (user.facultyRef?._id || user.facultyRef || user.faculty));
       
       if (userFaculty) {
         setFaculty(userFaculty);
@@ -75,13 +77,9 @@ const FacultyDashboard = () => {
       {/* Header */}
       <div className="dashboard-header level-1">
         <div className="header-content">
-          <div className="header-icon">
-            <FaBuilding />
-          </div>
           <div className="header-info">
-            <span className="level-badge">Nivel 1 - Vista de Facultad</span>
             <h1>{faculty.name}</h1>
-            <p>Dashboard de Gestión Intermedia</p>
+            <p>Dashboard de gestión intermedia</p>
           </div>
         </div>
       </div>
@@ -89,42 +87,30 @@ const FacultyDashboard = () => {
       {/* KPIs de Facultad */}
       <div className="kpis-grid">
         <div className="kpi-card purple">
-          <div className="kpi-icon">
-            <FaGraduationCap />
-          </div>
           <div className="kpi-content">
             <span className="kpi-value">{faculty.stats?.totalPrograms || programs.length}</span>
-            <span className="kpi-label">Programas Académicos</span>
+            <span className="kpi-label">Programas académicos</span>
             <span className="kpi-trend">De esta facultad</span>
           </div>
         </div>
 
         <div className="kpi-card success">
-          <div className="kpi-icon">
-            <FaUsers />
-          </div>
           <div className="kpi-content">
             <span className="kpi-value">{faculty.stats?.totalStudents || 0}</span>
-            <span className="kpi-label">Estudiantes Activos</span>
+            <span className="kpi-label">Estudiantes activos</span>
             <span className="kpi-trend">{faculty.stats?.totalGraduates || 0} egresados</span>
           </div>
         </div>
 
         <div className="kpi-card warning">
-          <div className="kpi-icon">
-            <FaBriefcase />
-          </div>
           <div className="kpi-content">
             <span className="kpi-value">{faculty.stats?.placementRate || 0}%</span>
-            <span className="kpi-label">Tasa de Vinculación</span>
+            <span className="kpi-label">Tasa de vinculación</span>
             <span className="kpi-trend">Promedio de la facultad</span>
           </div>
         </div>
 
         <div className="kpi-card info">
-          <div className="kpi-icon">
-            <FaChartLine />
-          </div>
           <div className="kpi-content">
             <span className="kpi-value">
               {programs.length > 0 
@@ -140,7 +126,7 @@ const FacultyDashboard = () => {
       {/* Áreas de Conocimiento */}
       {faculty.knowledgeAreas && faculty.knowledgeAreas.length > 0 && (
         <div className="knowledge-areas-section">
-          <h3>🎓 Áreas de Conocimiento</h3>
+          <h3>Áreas de conocimiento</h3>
           <div className="knowledge-areas-grid">
             {faculty.knowledgeAreas.map((area, index) => (
               <div key={index} className="knowledge-area-badge">
@@ -154,7 +140,7 @@ const FacultyDashboard = () => {
       {/* Gráfica de Programas */}
       <div className="charts-section">
         <div className="chart-card">
-          <h3>📊 Estudiantes por Programa Académico</h3>
+          <h3>Estudiantes por programa académico</h3>
           <ResponsiveContainer width="100%" height={300}>
             <BarChart data={programData}>
               <CartesianGrid strokeDasharray="3 3" />
@@ -162,8 +148,8 @@ const FacultyDashboard = () => {
               <YAxis />
               <Tooltip />
               <Legend />
-              <Bar dataKey="estudiantes" fill="#7c3aed" name="Activos" />
-              <Bar dataKey="egresados" fill="#10b981" name="Egresados" />
+              <Bar dataKey="estudiantes" fill="#1F3C88" name="Activos" />
+              <Bar dataKey="egresados" fill="#9AAEDB" name="Egresados" />
             </BarChart>
           </ResponsiveContainer>
         </div>
@@ -172,7 +158,7 @@ const FacultyDashboard = () => {
       {/* Tabla de Programas */}
       <div className="programs-table-section">
         <div className="section-header">
-          <h3>📚 Programas Académicos de la Facultad</h3>
+          <h3>Programas académicos de la facultad</h3>
           <button className="action-btn primary">
             + Crear Nuevo Programa
           </button>
@@ -207,7 +193,7 @@ const FacultyDashboard = () => {
                   <td className="text-center">{program.graduatesCount || 0}</td>
                   <td className="text-center">
                     {program.coordinator ? (
-                      <span className="coordinator-badge">✓ Asignado</span>
+                      <span className="coordinator-badge">✓ asignado</span>
                     ) : (
                       <span className="no-coordinator">Sin asignar</span>
                     )}
@@ -227,7 +213,7 @@ const FacultyDashboard = () => {
             <div className="empty-state">
               <p>No hay programas académicos registrados en esta facultad</p>
               <button className="action-btn primary">
-                Crear Primer Programa
+                Crear primer programa
               </button>
             </div>
           )}
@@ -237,7 +223,7 @@ const FacultyDashboard = () => {
       {/* Información de Contacto */}
       {faculty.contact && (
         <div className="contact-section">
-          <h3>📞 Información de Contacto</h3>
+          <h3>Información de contacto</h3>
           <div className="contact-grid">
             {faculty.contact.email && (
               <div className="contact-item">

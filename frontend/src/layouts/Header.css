@@ -1,18 +1,18 @@
 :root {
   /* Colores principales */
-  --color-principal: #23415b;      /* Azul principal */
-  --color-secundario: #6c757d;     /* Gris secundario */
-  --color-fondo: #ffffff;          /* Blanco de fondo */
-  --color-texto: #333333;          /* Gris oscuro para texto */
-  --color-enlace: #0056b3;         /* Azul oscuro para enlaces */
-  --color-exito: #28a745;          /* Verde para mensajes de éxito */
-  --color-error: #dc3545;          /* Rojo para mensajes de error */
+  --color-principal: var(--ink-900);      /* Azul principal */
+  --color-secundario: var(--gray-500);     /* Gris secundario */
+  --color-fondo: #fff;          /* Blanco de fondo */
+  --color-texto: var(--gray-800);          /* Gris oscuro para texto */
+  --color-enlace: var(--ink-800);         /* Azul oscuro para enlaces */
+  --color-exito: var(--green-500);          /* Verde para mensajes de éxito */
+  --color-error: var(--red-600);          /* Rojo para mensajes de error */
 }
 
 /* HEADER GENERAL */
 .header {
   height: 5rem;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-card);
   position: fixed;
   width: 100%;
   z-index: 40;
@@ -40,14 +40,13 @@
   align-items: center;
   background-color: var(--color-fondo);
   border: 1px solid var(--color-secundario);
-  border-radius: 50px;
+  border-radius: 12px;
   padding: 6px 14px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-card);
 }
 
 .google-search-input {
   border: none;
-  outline: none;
   width: 400px;
   font-size: 1rem;
   color: var(--color-texto);
@@ -106,8 +105,7 @@
 /* Logo dentro del nav desktop */
 .desktop-nav .logo a {
   font-size: 1.25rem;
-  font-weight: bold;
-  text-transform: uppercase;
+  font-weight: 600;
 }
 
 /* Estilos del menú principal */
@@ -147,7 +145,7 @@
   list-style: none;
   margin: 0;
   padding: 0.5rem 0;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-card);
   min-width: 180px;
   z-index: 999;
 }
@@ -197,7 +195,7 @@
   right: 0;
   padding: 10px;
   color: var(--color-texto);
-  box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-float);
   border-radius: 4px;
   z-index: 1000;
 }

@@ -3,14 +3,14 @@
    =================================== */
 :root {
   /* Colores principales */
-  --color-principal:    #23415b;
-  --color-secundario:   #6c757d;
-  --color-fondo:        #ffffff;
-  --color-texto:        #333333;
-  --color-enlace:       #0056b3;
-  --color-enlace-hover: #003f7f;
-  --color-exito:        #28a745;
-  --color-error:        #dc3545;
+  --color-principal:    var(--ink-900);
+  --color-secundario:   var(--gray-500);
+  --color-fondo:        #fff;
+  --color-texto:        var(--gray-800);
+  --color-enlace:       var(--ink-800);
+  --color-enlace-hover: var(--ink-900);
+  --color-exito:        var(--green-500);
+  --color-error:        var(--red-600);
 
   /* Fuentes */
   --fuente-principal:   'Arial', sans-serif;
@@ -119,11 +119,10 @@ a:hover {
   border: none;
   background: transparent;
   padding: var(--space-sm) 0;
-  outline: none;
   color: var(--color-texto);
 }
 .input-field::placeholder {
-  color: #666;
+  color: var(--gray-600);
 }
 .toggle-password {
   cursor: pointer;
@@ -152,7 +151,6 @@ a:hover {
 }
 .login-button:hover {
   background: var(--color-enlace-hover);
-  transform: scale(1.05);
 }
 
 /* ===================================
@@ -174,7 +172,7 @@ a:hover {
 }
 .signup-link {
   color: var(--color-enlace);
-  font-weight: bold;
+  font-weight: 600;
   transition: color var(--transition-fast);
 }
 .signup-link:hover {

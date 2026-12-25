@@ -1,0 +1,108 @@
+/* Encabezado y cifras comunes a todos los paneles internos.
+   Las cifras son una sola tira con divisiones, no tarjetas de colores. */
+main :is(.admin-control-panel, .matchmaking-dashboard, .employability-dashboard, .university-dashboard, .faculty-dashboard, .program-dashboard) {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 32px 24px 64px;
+  background: transparent;
+}
+
+main :is(.admin-control-panel, .matchmaking-dashboard, .employability-dashboard, .university-dashboard, .faculty-dashboard, .program-dashboard) :is(.dashboard-header, .panel-header) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 0 24px;
+}
+
+main :is(.admin-control-panel, .matchmaking-dashboard, .employability-dashboard, .university-dashboard, .faculty-dashboard, .program-dashboard) :is(.dashboard-header, .panel-header) h1 {
+  margin: 0;
+  font-size: 1.75rem;
+  line-height: 1.15;
+  font-weight: 600;
+  color: var(--gray-900);
+}
+
+main :is(.admin-control-panel, .matchmaking-dashboard, .employability-dashboard, .university-dashboard, .faculty-dashboard, .program-dashboard) :is(.dashboard-header, .panel-header) p {
+  margin: 4px 0 0;
+  font-size: 0.9375rem;
+  color: var(--gray-500);
+}
+
+main :is(.kpis-dashboard, .kpis-grid, .kpi-grid) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(168px, 1fr));
+  gap: 1px;
+  margin: 0 0 32px;
+  background: #fff;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+main .kpi-card {
+  box-shadow: 0 0 0 1px var(--line);
+  background: #fff;
+  padding: 16px 20px 20px;
+}
+
+main .kpi-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+main .kpi-card :is(.kpi-label, .kpi-content > p) {
+  order: -1;
+  margin: 0 0 8px;
+  font-size: 0.875rem;
+  line-height: 1.3;
+  color: var(--gray-600);
+}
+
+main .kpi-card :is(.kpi-value, .kpi-content > h3) {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.875rem;
+  line-height: 1.1;
+  font-weight: 600;
+  color: var(--gray-900);
+  font-variant-numeric: tabular-nums;
+}
+
+main .kpi-card :is(.kpi-trend, .kpi-content > small) {
+  margin-top: 6px;
+  font-size: 0.8125rem;
+  color: var(--gray-500);
+}
+
+/* Lo que espera una acción se resalta; el resto se queda en tinta. */
+main .admin-control-panel .kpi-card.warning .kpi-value {
+  padding: 0 0.25em;
+  margin-left: -0.25em;
+  background: var(--marker-300);
+}
+
+main .admin-control-panel .kpi-card.danger .kpi-value {
+  color: var(--red-600);
+}
+
+@media (max-width: 640px) {
+  main :is(.admin-control-panel, .matchmaking-dashboard, .employability-dashboard, .university-dashboard, .faculty-dashboard, .program-dashboard) {
+    padding: 24px 16px 48px;
+  }
+  main :is(.kpis-dashboard, .kpis-grid, .kpi-grid) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  main .kpi-card { padding: 12px 16px 16px; }
+}
+
+.users-table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
+.users-table th,
+.users-table td { padding: 12px 16px; text-align: left; white-space: nowrap; }
+.users-table th { font-size: 0.875rem; font-weight: 500; color: var(--gray-600); background: var(--gray-50); }
+.users-table tbody tr { border-top: 1px solid var(--line); }
+.users-table td { color: var(--gray-700); font-variant-numeric: tabular-nums; }
+.users-table td:nth-child(2) { font-weight: 500; color: var(--gray-900); }

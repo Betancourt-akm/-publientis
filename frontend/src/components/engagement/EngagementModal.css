@@ -25,13 +25,13 @@
 }
 
 .engagement-modal-container {
-  background: white;
-  border-radius: 1.5rem;
+  background: #fff;
+  border-radius: 12px;
   max-width: 600px;
   width: 100%;
   max-height: 90vh;
   overflow-y: auto;
-  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+  box-shadow: var(--shadow-float);
   position: relative;
   animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -54,21 +54,21 @@
   width: 2.5rem;
   height: 2.5rem;
   border: none;
-  background-color: #f1f5f9;
+  background-color: var(--gray-100);
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: all 0.2s;
-  color: #64748b;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+  color: var(--gray-500);
   font-size: 1.25rem;
   z-index: 10;
 }
 
 .engagement-modal-close:hover {
-  background-color: #e2e8f0;
-  color: #1e293b;
+  background-color: var(--gray-200);
+  color: var(--gray-800);
   transform: rotate(90deg);
 }
 
@@ -76,29 +76,19 @@
 .engagement-modal-header {
   text-align: center;
   padding: 3rem 2rem 2rem;
-  background: linear-gradient(135deg, #1F3C88 0%, #2563eb 100%);
-  color: white;
+  background: var(--ink-600);
+  color: #fff;
   border-radius: 1.5rem 1.5rem 0 0;
 }
 
 .modal-main-icon {
   font-size: 4rem;
   margin-bottom: 1.5rem;
-  animation: bounce 1s ease-in-out;
-}
-
-@keyframes bounce {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-10px);
-  }
 }
 
 .engagement-modal-header h2 {
   font-size: 1.75rem;
-  font-weight: 700;
+  font-weight: 600;
   margin: 0 0 1rem 0;
   line-height: 1.2;
 }
@@ -116,13 +106,13 @@
 /* Benefits Section */
 .engagement-modal-benefits {
   padding: 2rem;
-  background-color: #f8fafc;
+  background-color: var(--gray-50);
 }
 
 .engagement-modal-benefits h3 {
   font-size: 1.125rem;
   font-weight: 600;
-  color: #1e293b;
+  color: var(--gray-800);
   margin: 0 0 1.5rem 0;
   text-align: center;
 }
@@ -140,24 +130,20 @@
   align-items: center;
   gap: 0.75rem;
   padding: 1rem;
-  background: white;
+  background: #fff;
   border-radius: 0.75rem;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-float);
   transition: transform 0.2s;
-}
-
-.benefits-list li:hover {
-  transform: translateX(5px);
 }
 
 .benefit-icon {
   font-size: 1.25rem;
-  color: #10b981;
+  color: var(--green-500);
   flex-shrink: 0;
 }
 
 .benefits-list li span {
-  color: #475569;
+  color: var(--gray-600);
   font-size: 0.9375rem;
   font-weight: 500;
 }
@@ -178,7 +164,7 @@
   font-size: 1.0625rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -186,31 +172,30 @@
 }
 
 .action-button.primary {
-  background: linear-gradient(135deg, #1F3C88 0%, #2563eb 100%);
-  color: white;
-  box-shadow: 0 4px 12px rgba(31, 60, 136, 0.3);
+  background: var(--ink-600);
+  color: #fff;
+  box-shadow: var(--shadow-float);
 }
 
 .action-button.primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(31, 60, 136, 0.4);
+  box-shadow: var(--shadow-float);
 }
 
 .action-button.secondary {
-  background-color: white;
-  color: #1F3C88;
-  border: 2px solid #1F3C88;
+  background-color: #fff;
+  color: var(--ink-600);
+  border: 1px solid var(--ink-600);
 }
 
 .action-button.secondary:hover {
-  background-color: #f8fafc;
+  background-color: var(--gray-50);
 }
 
 /* Footer */
 .engagement-modal-footer {
   padding: 1.5rem 2rem 2rem;
   text-align: center;
-  background-color: #f8fafc;
+  background-color: var(--gray-50);
   border-radius: 0 0 1.5rem 1.5rem;
 }
 
@@ -221,7 +206,7 @@
   gap: 0.5rem;
   font-size: 0.875rem;
   font-weight: 600;
-  color: #10b981;
+  color: var(--green-500);
   margin: 0 0 0.75rem 0;
 }
 
@@ -231,7 +216,7 @@
 
 .privacy-note {
   font-size: 0.8125rem;
-  color: #64748b;
+  color: var(--gray-500);
   margin: 0;
 }
 
@@ -281,14 +266,14 @@
 }
 
 .engagement-modal-container::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background: var(--gray-100);
 }
 
 .engagement-modal-container::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: var(--gray-300);
   border-radius: 4px;
 }
 
 .engagement-modal-container::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: var(--gray-400);
 }

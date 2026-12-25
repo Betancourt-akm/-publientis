@@ -133,8 +133,7 @@ const SavedCandidates = () => {
         {/* Header con estadísticas */}
         <div className="saved-header">
           <div className="header-title">
-            <FaBookmark className="page-icon" />
-            <h1>Candidatos Guardados</h1>
+            <h1>Candidatos guardados</h1>
             {stats && (
               <span className="saved-count">{stats.total} guardados</span>
             )}
@@ -277,7 +276,7 @@ const SavedCandidates = () => {
                       className="action-button view"
                       title="Ver perfil completo"
                     >
-                      <FaEye /> Ver Perfil
+                      <FaEye /> Ver perfil
                     </Link>
                     <a
                       href={`mailto:${saved.candidate.email}`}

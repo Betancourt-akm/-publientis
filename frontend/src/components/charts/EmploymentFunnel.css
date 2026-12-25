@@ -1,8 +1,8 @@
 .employment-funnel {
-  background: white;
-  border-radius: 1rem;
+  background: #fff;
+  border-radius: 12px;
   padding: 1.5rem;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-card);
 }
 
 .funnel-header {
@@ -11,48 +11,48 @@
 
 .funnel-header h3 {
   font-size: 1.25rem;
-  font-weight: 700;
-  color: #1e293b;
+  font-weight: 600;
+  color: var(--gray-800);
   margin: 0 0 0.5rem 0;
 }
 
 .funnel-description {
   font-size: 0.875rem;
-  color: #64748b;
+  color: var(--gray-500);
   margin: 0;
 }
 
 .funnel-empty {
   padding: 3rem;
   text-align: center;
-  color: #94a3b8;
+  color: var(--gray-400);
 }
 
 /* Tooltip personalizado */
 .custom-tooltip {
-  background: white;
-  border: 1px solid #e2e8f0;
+  background: #fff;
+  border: 1px solid var(--gray-200);
   border-radius: 0.5rem;
   padding: 0.75rem 1rem;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-float);
 }
 
 .tooltip-label {
   font-weight: 600;
-  color: #1e293b;
+  color: var(--gray-800);
   margin: 0 0 0.25rem 0;
   font-size: 0.875rem;
 }
 
 .tooltip-count {
-  color: #1F3C88;
+  color: var(--ink-600);
   font-weight: 600;
   margin: 0 0 0.125rem 0;
   font-size: 0.9375rem;
 }
 
 .tooltip-percentage {
-  color: #64748b;
+  color: var(--gray-500);
   font-size: 0.8125rem;
   margin: 0;
 }
@@ -70,7 +70,7 @@
   align-items: center;
   gap: 0.75rem;
   padding: 0.75rem;
-  background-color: #f8fafc;
+  background-color: var(--gray-50);
   border-radius: 0.5rem;
 }
 
@@ -87,7 +87,7 @@
 .stat-label {
   display: block;
   font-size: 0.75rem;
-  color: #64748b;
+  color: var(--gray-500);
   margin-bottom: 0.25rem;
 }
 
@@ -99,27 +99,27 @@
 
 .stat-count {
   font-size: 1.25rem;
-  font-weight: 700;
-  color: #1e293b;
+  font-weight: 600;
+  color: var(--gray-800);
 }
 
 .stat-percentage {
   font-size: 0.875rem;
   font-weight: 600;
-  color: #1F3C88;
+  color: var(--ink-600);
 }
 
 /* Tasas de conversión */
 .conversion-rates {
   margin-top: 2rem;
   padding-top: 2rem;
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid var(--gray-200);
 }
 
 .conversion-rates h4 {
   font-size: 1rem;
   font-weight: 600;
-  color: #1e293b;
+  color: var(--gray-800);
   margin: 0 0 1rem 0;
 }
 
@@ -134,19 +134,19 @@
   justify-content: space-between;
   align-items: center;
   padding: 1rem;
-  background-color: #f1f5f9;
+  background-color: var(--gray-100);
   border-radius: 0.5rem;
 }
 
 .conversion-label {
   font-size: 0.875rem;
-  color: #475569;
+  color: var(--gray-600);
 }
 
 .conversion-rate {
   font-size: 1.125rem;
-  font-weight: 700;
-  color: #10b981;
+  font-weight: 600;
+  color: var(--green-500);
 }
 
 /* ── CSS Funnel Visual ── */
@@ -166,7 +166,7 @@
 .funnel-bar-wrap {
   flex: 1;
   height: 2.25rem;
-  background: #F1F5F9;
+  background: var(--gray-100);
   border-radius: 6px;
   overflow: hidden;
   display: flex;
@@ -185,9 +185,9 @@
 }
 
 .funnel-bar-count {
-  color: white;
+  color: #fff;
   font-size: 0.8rem;
-  font-weight: 700;
+  font-weight: 600;
   white-space: nowrap;
 }
 
@@ -197,7 +197,7 @@
   gap: 0.35rem;
   min-width: 160px;
   font-size: 0.83rem;
-  color: #374151;
+  color: var(--gray-700);
 }
 
 .funnel-step-icon {
@@ -206,8 +206,8 @@
 
 .funnel-step-pct {
   margin-left: auto;
-  font-weight: 700;
-  color: #1F3C88;
+  font-weight: 600;
+  color: var(--ink-600);
   font-size: 0.83rem;
 }
 
@@ -215,12 +215,12 @@
 .funnel-chart-wrap {
   margin: 1.5rem 0;
   padding-top: 1rem;
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid var(--gray-200);
 }
 
 /* ── Highlight conversion rate ── */
 .conversion-rate--highlight {
-  color: #10b981 !important;
+  color: var(--green-500) !important;
   font-size: 1.25rem !important;
 }
 

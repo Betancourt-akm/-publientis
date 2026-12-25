@@ -43,7 +43,7 @@ const PasswordRecoverySent = () => {
     };
 
     return (
-        <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center p-4">
+        <div className="min-h-screen bg-blue-50 flex items-center justify-center p-4">
             <div className="max-w-md w-full bg-white rounded-2xl shadow-xl p-8">
                 {/* Icono de éxito */}
                 <div className="text-center mb-6">
@@ -79,7 +79,7 @@ const PasswordRecoverySent = () => {
                         </li>
                         <li className="flex items-start">
                             <span className="bg-blue-500 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs mr-3 mt-0.5">2</span>
-                            <span>Busca un email de "Recuperación de Contraseña"</span>
+                            <span>Busca un email de "Recuperación de contraseña"</span>
                         </li>
                         <li className="flex items-start">
                             <span className="bg-blue-500 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs mr-3 mt-0.5">3</span>

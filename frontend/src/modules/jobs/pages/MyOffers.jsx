@@ -6,12 +6,12 @@ import SEO from '../../../components/common/SEO';
 import './MyOffers.css';
 
 const STATUS_CONFIG = {
-  borrador: { label: 'Borrador', color: '#9ca3af', icon: <FaEdit /> },
-  pendiente_aprobacion: { label: 'Pendiente', color: '#f59e0b', icon: <FaClock /> },
-  activa: { label: 'Activa', color: '#10b981', icon: <FaCheckCircle /> },
-  pausada: { label: 'Pausada', color: '#6b7280', icon: <FaPause /> },
-  cerrada: { label: 'Cerrada', color: '#374151', icon: <FaBan /> },
-  rechazada: { label: 'Rechazada', color: '#ef4444', icon: <FaBan /> }
+  borrador: { label: 'Borrador', color: '#6E788C', icon: <FaEdit /> },
+  pendiente_aprobacion: { label: 'Pendiente', color: '#D69E00', icon: <FaClock /> },
+  activa: { label: 'Activa', color: '#25804F', icon: <FaCheckCircle /> },
+  pausada: { label: 'Pausada', color: '#5B6579', icon: <FaPause /> },
+  cerrada: { label: 'Cerrada', color: '#343C4E', icon: <FaBan /> },
+  rechazada: { label: 'Rechazada', color: '#C8372D', icon: <FaBan /> }
 };
 
 const MyOffers = () => {
@@ -63,12 +63,12 @@ const MyOffers = () => {
 
   return (
     <div className="my-offers">
-      <SEO title="Mis Ofertas" description="Gestiona las ofertas laborales de tu organización" />
+      <SEO title="Mis ofertas" description="Gestiona las ofertas laborales de tu organización" />
 
       <div className="my-offers__header">
-        <h1 className="my-offers__title"><FaBriefcase /> Mis Ofertas</h1>
+        <h1 className="my-offers__title">Mis ofertas</h1>
         <button className="my-offers__create-btn" onClick={() => navigate('/jobs/create')}>
-          <FaPlus /> Nueva Oferta
+          <FaPlus /> Nueva oferta
         </button>
       </div>
 

@@ -1,6 +1,6 @@
 import React from 'react';
 import { useSelector } from 'react-redux';
-import { FaUser, FaSignOutAlt } from 'react-icons/fa';
+import { FaUser } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
 
 /**
@@ -17,7 +17,7 @@ const UserAuthBadge = () => {
         className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
       >
         <FaUser />
-        <span>Iniciar Sesión</span>
+        <span>Iniciar sesión</span>
       </Link>
     );
   }
@@ -26,7 +26,7 @@ const UserAuthBadge = () => {
     <div className="flex items-center gap-3">
       {/* Indicador Visual - Usuario Logueado */}
       <div className="flex items-center gap-2 px-3 py-2 bg-green-50 border border-green-200 rounded-lg">
-        <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+        <div className="w-2 h-2 bg-green-500 rounded-full "></div>
         <span className="text-sm text-green-700 font-medium">
           {user.name || user.email}
         </span>

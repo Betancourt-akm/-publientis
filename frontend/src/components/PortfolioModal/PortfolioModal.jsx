@@ -70,7 +70,7 @@ const PortfolioModal = ({ isOpen, onClose, candidato }) => {
         <div className="portfolio-modal-body">
           {/* Información de Contacto */}
           <section className="portfolio-section">
-            <h3 className="portfolio-section-title">Información de Contacto</h3>
+            <h3 className="portfolio-section-title">Información de contacto</h3>
             <div className="portfolio-contact-grid">
               {candidato.email && (
                 <div className="portfolio-contact-item">
@@ -107,7 +107,7 @@ const PortfolioModal = ({ isOpen, onClose, candidato }) => {
                 <div className="portfolio-contact-item">
                   <FaStar className="contact-icon" />
                   <div>
-                    <span className="contact-label">Nivel Académico</span>
+                    <span className="contact-label">Nivel académico</span>
                     <span className="contact-value">{candidato.academicLevel}</span>
                   </div>
                 </div>
@@ -118,7 +118,7 @@ const PortfolioModal = ({ isOpen, onClose, candidato }) => {
           {/* Carta de Presentación (si existe) */}
           {candidato.coverLetter && (
             <section className="portfolio-section">
-              <h3 className="portfolio-section-title">Carta de Presentación</h3>
+              <h3 className="portfolio-section-title">Carta de presentación</h3>
               <div className="portfolio-cover-letter">
                 <p>{candidato.coverLetter}</p>
               </div>
@@ -128,7 +128,7 @@ const PortfolioModal = ({ isOpen, onClose, candidato }) => {
           {/* Hoja de Vida / CV */}
           {documentos.cv && (
             <section className="portfolio-section">
-              <h3 className="portfolio-section-title">Hoja de Vida</h3>
+              <h3 className="portfolio-section-title">Hoja de vida</h3>
               <div className="portfolio-document-card">
                 <div className="document-icon">
                   <FaFilePdf />
@@ -161,7 +161,7 @@ const PortfolioModal = ({ isOpen, onClose, candidato }) => {
           {/* Planes de Aula */}
           {documentos.planesAula && documentos.planesAula.length > 0 && (
             <section className="portfolio-section">
-              <h3 className="portfolio-section-title">Planes de Aula</h3>
+              <h3 className="portfolio-section-title">Planes de aula</h3>
               <div className="portfolio-documents-grid">
                 {documentos.planesAula.map((plan, idx) => (
                   <div key={idx} className="portfolio-document-card">
@@ -198,7 +198,7 @@ const PortfolioModal = ({ isOpen, onClose, candidato }) => {
           {/* Certificados */}
           {documentos.certificados && documentos.certificados.length > 0 && (
             <section className="portfolio-section">
-              <h3 className="portfolio-section-title">Certificados y Diplomas</h3>
+              <h3 className="portfolio-section-title">Certificados y diplomas</h3>
               <div className="portfolio-documents-grid">
                 {documentos.certificados.map((cert, idx) => (
                   <div key={idx} className="portfolio-document-card">
@@ -235,7 +235,7 @@ const PortfolioModal = ({ isOpen, onClose, candidato }) => {
           {/* Proyectos Pedagógicos */}
           {documentos.proyectos && documentos.proyectos.length > 0 && (
             <section className="portfolio-section">
-              <h3 className="portfolio-section-title">Proyectos Pedagógicos</h3>
+              <h3 className="portfolio-section-title">Proyectos pedagógicos</h3>
               <div className="portfolio-documents-grid">
                 {documentos.proyectos.map((proyecto, idx) => (
                   <div key={idx} className="portfolio-document-card">
@@ -287,7 +287,7 @@ const PortfolioModal = ({ isOpen, onClose, candidato }) => {
             Cerrar
           </button>
           <button className="btn-primary">
-            <FaEnvelope /> Contactar Candidato
+            <FaEnvelope /> Contactar candidato
           </button>
         </div>
       </div>

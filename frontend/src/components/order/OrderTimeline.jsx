@@ -22,7 +22,7 @@ const OrderTimeline = ({ status = 'pending', statusHistory = [] }) => {
         {/* Línea de progreso */}
         <div className="absolute top-5 left-0 w-full h-1 bg-gray-200">
           <div
-            className="h-full bg-blue-600 transition-all duration-500"
+            className="h-full bg-blue-600 transition-colors duration-500"
             style={{ width: `${(currentStepIndex / (steps.length - 1)) * 100}%` }}
           />
         </div>
@@ -37,7 +37,7 @@ const OrderTimeline = ({ status = 'pending', statusHistory = [] }) => {
             return (
               <div key={step.key} className="flex flex-col items-center">
                 <div
-                  className={`w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300 ${
+                  className={`w-10 h-10 rounded-full flex items-center justify-center transition-colors duration-300 ${
                     isCompleted
                       ? 'bg-blue-600 text-white'
                       : 'bg-white border-2 border-gray-300 text-gray-400'

@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Context } from '../../../context';
 import academicApi from '../services/academicApi';
 import axiosInstance from '../../../utils/axiosInstance';
-import { FaImage, FaVideo, FaTimes, FaSpinner } from 'react-icons/fa';
+import { FaImage, FaVideo, FaTimes } from 'react-icons/fa';
 
 const CreatePublication = () => {
   const navigate = useNavigate();
@@ -37,11 +37,11 @@ const CreatePublication = () => {
   });
 
   const publicationTypes = [
-    { value: 'ACHIEVEMENT', label: 'Logro Académico' },
+    { value: 'ACHIEVEMENT', label: 'Logro académico' },
     { value: 'PAPER', label: 'Artículo Científico' },
     { value: 'BOOK', label: 'Libro/Capítulo' },
-    { value: 'RESEARCH_PROJECT', label: 'Proyecto de Investigación' },
-    { value: 'INTERNSHIP', label: 'Práctica Profesional' },
+    { value: 'RESEARCH_PROJECT', label: 'Proyecto de investigación' },
+    { value: 'INTERNSHIP', label: 'Práctica profesional' },
     { value: 'CERTIFICATION', label: 'Certificación' }
   ];
 
@@ -171,7 +171,7 @@ const CreatePublication = () => {
         <div className="bg-white rounded-lg shadow-lg p-8">
           <div className="mb-6">
             <h1 className="text-3xl font-bold text-gray-900 mb-2">
-              Nueva Publicación Académica
+              Nueva publicación académica
             </h1>
             <p className="text-gray-600">
               Comparte tus logros, investigaciones y proyectos con la comunidad académica
@@ -217,7 +217,7 @@ const CreatePublication = () => {
                 onChange={handleChange}
                 required
                 maxLength={200}
-                placeholder="Ej: Desarrollo de Sistema de Reconocimiento Facial con IA"
+                placeholder="Ej: Desarrollo de sistema de Reconocimiento Facial con IA"
                 className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
               />
               <p className="text-xs text-gray-500 mt-1">
@@ -337,7 +337,7 @@ const CreatePublication = () => {
             {/* Enlaces Externos */}
             <div>
               <label className="block text-sm font-semibold text-gray-700 mb-2">
-                Enlaces Externos
+                Enlaces externos
               </label>
               <div className="space-y-3">
                 {formData.externalLinks.map((link, index) => (
@@ -398,7 +398,7 @@ const CreatePublication = () => {
 
           <div className="mt-6 bg-green-50 border border-green-200 rounded-lg p-4">
             <p className="text-sm text-green-800">
-              <strong>✓ Publicación inmediata:</strong> Tu publicación será visible en el feed académico inmediatamente después de crearla. Comparte tus logros con la comunidad.
+              <strong>✓ publicación inmediata:</strong> Tu publicación será visible en el feed académico inmediatamente después de crearla. Comparte tus logros con la comunidad.
             </p>
           </div>
         </div>

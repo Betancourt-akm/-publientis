@@ -10,7 +10,7 @@
   gap: 8px;
   background: none;
   border: none;
-  color: #1f3c88;
+  color: var(--ink-600);
   font-size: 0.92rem;
   font-weight: 600;
   cursor: pointer;
@@ -22,26 +22,26 @@
   grid-template-columns: 96px 1fr 240px;
   gap: 20px;
   align-items: start;
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 16px;
+  background: #fff;
+  border: 1px solid var(--gray-200);
+  border-radius: 12px;
   padding: 24px;
-  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+  box-shadow: var(--shadow-card);
   margin-bottom: 28px;
 }
 
 .org-public__avatar {
   width: 96px;
   height: 96px;
-  border-radius: 16px;
-  background: #eff6ff;
-  color: #1f3c88;
+  border-radius: 12px;
+  background: var(--ink-50);
+  color: var(--ink-600);
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 2.3rem;
   overflow: hidden;
-  border: 1px solid #dbeafe;
+  border: 1px solid var(--ink-100);
 }
 
 .org-public__avatar img {
@@ -62,36 +62,36 @@
   align-items: center;
   gap: 5px;
   padding: 4px 10px;
-  border-radius: 999px;
+  border-radius: 6px;
   font-size: 0.78rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .org-public__badge--verified {
-  background: #dcfce7;
-  color: #166534;
+  background: var(--green-50);
+  color: var(--green-700);
 }
 
 .org-public__badge--agreement {
-  background: #dbeafe;
-  color: #1d4ed8;
+  background: var(--ink-100);
+  color: var(--ink-600);
 }
 
 .org-public__badge--sector {
-  background: #f1f5f9;
-  color: #475569;
+  background: var(--gray-100);
+  color: var(--gray-600);
 }
 
 .org-public__name {
   margin: 0 0 8px;
   font-size: 1.7rem;
-  font-weight: 800;
-  color: #0f172a;
+  font-weight: 600;
+  color: var(--ink-900);
 }
 
 .org-public__desc {
   margin: 0 0 14px;
-  color: #475569;
+  color: var(--gray-600);
   font-size: 0.95rem;
   line-height: 1.6;
 }
@@ -101,7 +101,7 @@
   flex-wrap: wrap;
   gap: 14px;
   font-size: 0.88rem;
-  color: #334155;
+  color: var(--gray-700);
 }
 
 .org-public__meta span,
@@ -114,19 +114,19 @@
 }
 
 .org-public__meta a {
-  color: #1d4ed8;
+  color: var(--ink-600);
   font-weight: 600;
 }
 
 .org-public__agreements {
   margin: 12px 0 0;
   font-size: 0.86rem;
-  color: #1e40af;
+  color: var(--ink-700);
 }
 
 .org-public__rating-box {
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background: var(--gray-50);
+  border: 1px solid var(--gray-200);
   border-radius: 12px;
   padding: 16px;
   text-align: center;
@@ -137,18 +137,18 @@
   align-items: center;
   gap: 8px;
   font-size: 1.8rem;
-  font-weight: 800;
-  color: #0f172a;
+  font-weight: 600;
+  color: var(--ink-900);
 }
 
 .org-public__rating-score svg {
-  color: #f59e0b;
+  color: var(--marker-500);
 }
 
 .org-public__rating-label {
   margin: 6px 0 12px;
   font-size: 0.8rem;
-  color: #64748b;
+  color: var(--gray-500);
 }
 
 .org-public__rating-metrics {
@@ -156,18 +156,18 @@
   grid-template-columns: 1fr 1fr;
   gap: 8px;
   padding-top: 10px;
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid var(--gray-200);
 }
 
 .org-public__rating-metrics small {
   display: block;
   font-size: 0.72rem;
-  color: #64748b;
+  color: var(--gray-500);
 }
 
 .org-public__rating-metrics strong {
   font-size: 0.95rem;
-  color: #0f172a;
+  color: var(--ink-900);
 }
 
 .org-public__section {
@@ -189,12 +189,12 @@
   gap: 8px;
   margin: 0;
   font-size: 1.25rem;
-  font-weight: 700;
-  color: #0f172a;
+  font-weight: 600;
+  color: var(--ink-900);
 }
 
 .org-public__all-link {
-  color: #1d4ed8;
+  color: var(--ink-600);
   font-size: 0.9rem;
   font-weight: 600;
   text-decoration: none;
@@ -213,8 +213,8 @@
 }
 
 .org-public__review-card {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
+  background: #fff;
+  border: 1px solid var(--gray-200);
   border-radius: 12px;
   padding: 16px;
 }
@@ -231,48 +231,48 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  color: #1f3c88;
+  color: var(--ink-600);
 }
 
 .org-public__reviewer strong {
   display: block;
   font-size: 0.92rem;
-  color: #0f172a;
+  color: var(--ink-900);
 }
 
 .org-public__reviewer small {
   display: block;
   font-size: 0.78rem;
-  color: #64748b;
+  color: var(--gray-500);
 }
 
 .org-public__review-stars {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  background: #fef3c7;
-  color: #92400e;
+  background: var(--marker-100);
+  color: var(--marker-700);
   padding: 3px 8px;
   border-radius: 999px;
   font-size: 0.8rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .org-public__review-strengths,
 .org-public__review-comment {
   margin: 6px 0 0;
   font-size: 0.88rem;
-  color: #475569;
+  color: var(--gray-600);
   line-height: 1.5;
 }
 
 .org-public__empty {
-  background: #ffffff;
-  border: 1px dashed #cbd5e1;
+  background: #fff;
+  border: 1px dashed var(--gray-300);
   border-radius: 12px;
   padding: 28px 20px;
   text-align: center;
-  color: #64748b;
+  color: var(--gray-500);
   font-size: 0.94rem;
 }
 
@@ -285,14 +285,14 @@
   text-align: center;
   padding: 32px 16px;
   gap: 12px;
-  color: #475569;
+  color: var(--gray-600);
 }
 
 .org-public__spinner {
   width: 36px;
   height: 36px;
-  border: 3px solid #e2e8f0;
-  border-top-color: #1f3c88;
+  border: 3px solid var(--gray-200);
+  border-top-color: var(--ink-600);
   border-radius: 50%;
   animation: org-public-spin 0.8s linear infinite;
 }
@@ -315,7 +315,7 @@
   align-items: center;
   gap: 7px;
   padding: 10px 16px;
-  border-radius: 10px;
+  border-radius: 8px;
   font-size: 0.9rem;
   font-weight: 600;
   text-decoration: none;
@@ -324,14 +324,14 @@
 }
 
 .org-public__btn--primary {
-  background: #1f3c88;
-  color: #ffffff;
+  background: var(--ink-600);
+  color: #fff;
 }
 
 .org-public__btn--secondary {
-  background: #f1f5f9;
-  color: #1e293b;
-  border-color: #cbd5e1;
+  background: var(--gray-100);
+  color: var(--gray-800);
+  border-color: var(--gray-300);
 }
 
 @media (max-width: 860px) {

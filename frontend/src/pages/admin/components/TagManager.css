@@ -1,18 +1,18 @@
 .tag-manager {
   background: #fff;
-  border-radius: 20px;
+  border-radius: 6px;
   padding: 24px;
-  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+  box-shadow: var(--shadow-card);
 }
 
 .tag-manager__header h2 {
   margin: 0 0 6px;
-  color: #0f172a;
+  color: var(--ink-900);
 }
 
 .tag-manager__header p {
   margin: 0 0 16px;
-  color: #64748b;
+  color: var(--gray-500);
 }
 
 .tag-manager__form {
@@ -23,7 +23,7 @@
 
 .tag-manager__form input {
   flex: 1;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--gray-300);
   border-radius: 12px;
   padding: 12px 14px;
 }
@@ -35,9 +35,9 @@
   border: none;
   border-radius: 12px;
   padding: 12px 14px;
-  background: #0f766e;
+  background: var(--green-700);
   color: #fff;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
 }
 
@@ -52,9 +52,9 @@
   align-items: center;
   gap: 8px;
   padding: 10px 12px;
-  border-radius: 999px;
-  background: #ecfeff;
-  color: #155e75;
+  border-radius: 6px;
+  background: var(--green-50);
+  color: var(--ink-900);
   font-weight: 600;
 }
 
@@ -66,8 +66,8 @@
   height: 24px;
   border: none;
   border-radius: 999px;
-  background: rgba(14, 116, 144, 0.12);
-  color: #0f172a;
+  background: rgba(19, 37, 85, 0.12);
+  color: var(--ink-900);
   cursor: pointer;
 }
 

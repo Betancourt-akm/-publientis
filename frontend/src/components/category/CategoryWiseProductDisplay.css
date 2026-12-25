@@ -4,16 +4,16 @@
   }
   
   .custom-scrollbar::-webkit-scrollbar-track {
-    background: #f0f0f0; /* color de fondo de la pista */
+    background: var(--gray-100); /* color de fondo de la pista */
   }
   
   .custom-scrollbar::-webkit-scrollbar-thumb {
-    background: #ccc; /* color de la barra */
+    background: var(--gray-300); /* color de la barra */
     border-radius: 4px;
   }
   
   .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-    background: #aaa; /* color de la barra al pasar el mouse */
+    background: var(--gray-400); /* color de la barra al pasar el mouse */
   }
   /* Oculta la scrollbar en navegadores que lo soporten */
 .scrollbar-hide {
@@ -47,7 +47,7 @@
 }
 
 .scroll-button:hover {
-  background: rgba(246, 167, 0, 0.8);
+  background: rgba(214, 158, 0, 0.8);
 }
 
 /* Ajustes responsivos (opcional) */
@@ -105,22 +105,18 @@
   width: 250px;
   background: #fff;
   border-radius: 8px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-card);
   scroll-snap-align: start;
   transition: transform 0.3s;
   text-decoration: none;
   color: inherit;
 }
 
-.carousel-card:hover {
-  transform: translateY(-5px);
-}
-
 /* Imagen de la tarjeta */
 .card-image {
   width: 100%;
   height: 150px;
-  background: #f9f9f9;
+  background: var(--gray-50);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -136,12 +132,8 @@
   transition: transform 0.3s;
 }
 
-.card-img:hover {
-  transform: scale(1.05);
-}
-
 .no-image {
-  color: #aaa;
+  color: var(--gray-400);
   font-size: 0.9rem;
 }
 
@@ -161,7 +153,7 @@
 
 .card-category {
   font-size: 0.875rem;
-  color: #666;
+  color: var(--gray-600);
   margin-bottom: 0.5rem;
   text-transform: capitalize;
 }
@@ -175,20 +167,20 @@
 
 .card-price {
   font-size: 1rem;
-  font-weight: bold;
-  color: #f6a700;
+  font-weight: 600;
+  color: var(--marker-500);
 }
 
 .card-price-original {
   font-size: 0.875rem;
-  color: #999;
+  color: var(--gray-400);
   text-decoration: line-through;
 }
 
 .card-button {
   width: 100%;
   padding: 0.5rem;
-  background: #f6a700;
+  background: var(--marker-500);
   border: none;
   border-radius: 4px;
   color: #fff;
@@ -198,7 +190,7 @@
 }
 
 .card-button:hover {
-  background: #e98c28;
+  background: var(--marker-400);
 }
 
 /* Botones de flecha del carrusel */
@@ -220,7 +212,7 @@
 }
 
 .carousel-button:hover {
-  background: rgba(246, 167, 0, 0.8);
+  background: rgba(214, 158, 0, 0.8);
 }
 
 .carousel-button-left {
@@ -235,7 +227,7 @@
 .loading {
   background: #fff;
   border-radius: 8px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-card);
   flex: 0 0 auto;
   width: 250px;
   scroll-snap-align: start;
@@ -244,7 +236,7 @@
 .card-image-placeholder {
   width: 100%;
   height: 150px;
-  background: #e2e8f0;
+  background: var(--gray-200);
   border-top-left-radius: 8px;
   border-top-right-radius: 8px;
 }
@@ -255,7 +247,7 @@
 
 .loading-line {
   height: 12px;
-  background: #e2e8f0;
+  background: var(--gray-200);
   margin-bottom: 0.5rem;
   border-radius: 4px;
 }

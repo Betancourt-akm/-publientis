@@ -72,11 +72,11 @@ const RecommendedProducts = ({
 
   const getTitleByType = () => {
     const titles = {
-      'also-bought': '🛍️ También compraron',
-      'similar': '🔗 Productos similares',
-      'personalized': '✨ Recomendados para ti',
-      'recently-viewed': '👁️ Visto recientemente',
-      'trending': '🔥 Productos trending'
+      'also-bought': 'También compraron',
+      'similar': 'Productos similares',
+      'personalized': 'Recomendados para ti',
+      'recently-viewed': 'Visto recientemente',
+      'trending': 'Productos trending'
     };
     return title || titles[type] || 'Recomendaciones';
   };
@@ -87,7 +87,7 @@ const RecommendedProducts = ({
         <h2 className="text-2xl font-bold mb-6">{getTitleByType()}</h2>
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
           {[...Array(limit)].map((_, i) => (
-            <div key={i} className="animate-pulse">
+            <div key={i} className="">
               <div className="bg-gray-300 h-48 rounded-lg mb-2"></div>
               <div className="bg-gray-300 h-4 rounded mb-2"></div>
               <div className="bg-gray-300 h-4 rounded w-2/3"></div>
@@ -137,26 +137,26 @@ const ProductCard = ({ product }) => {
   return (
     <Link
       to={`/product/${product._id}`}
-      className="group bg-white rounded-lg shadow-sm hover:shadow-lg transition-all duration-300 overflow-hidden"
+      className="group bg-white rounded-lg shadow-sm hover:shadow-lg transition-colors duration-300 overflow-hidden"
     >
       {/* Image */}
       <div className="relative overflow-hidden aspect-square">
         <img
           src={product.images?.[0] || '/placeholder.jpg'}
           alt={product.name}
-          className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+          className="w-full h-full object-cover group-transition-transform duration-300"
         />
         
         {/* Badges */}
         <div className="absolute top-2 left-2 flex flex-col gap-1">
           {product.algorithm === 'personalized' && (
-            <span className="px-2 py-1 bg-gradient-to-r from-purple-500 to-pink-500 text-white text-xs font-semibold rounded-full">
+            <span className="px-2 py-1 bg-purple-500 text-white text-xs font-semibold rounded-full">
               Para ti
             </span>
           )}
           {product.algorithm === 'trending' && (
-            <span className="px-2 py-1 bg-gradient-to-r from-orange-500 to-red-500 text-white text-xs font-semibold rounded-full">
-              🔥 Trending
+            <span className="px-2 py-1 bg-orange-500 text-white text-xs font-semibold rounded-full">
+              Trending
             </span>
           )}
           {product.stock < 10 && product.stock > 0 && (

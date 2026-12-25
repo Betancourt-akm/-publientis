@@ -21,7 +21,7 @@ const Avatar = ({ src, name, size = 'lg' }) => {
   const dim = size === 'lg' ? 'w-full h-full' : 'w-9 h-9';
   return src
     ? <img src={src} alt={name} className={`${dim} object-cover`} />
-    : <div className={`${dim} bg-gradient-to-br from-blue-500 to-blue-600
+    : <div className={`${dim} bg-blue-500
         flex items-center justify-center text-white font-semibold
         ${size === 'lg' ? 'text-3xl' : 'text-sm'}`}>
         {name?.charAt(0)}
@@ -31,7 +31,7 @@ const Avatar = ({ src, name, size = 'lg' }) => {
 /* ── Person card (sugerencias / búsqueda) ── */
 const PersonCard = ({ person, onRequest, onFollow, onUnfollow, requestSent }) => (
   <div className="bg-white rounded-xl overflow-hidden shadow hover:shadow-md transition-shadow border border-gray-100">
-    <div className="h-36 bg-gradient-to-br from-blue-100 to-indigo-100 relative overflow-hidden">
+    <div className="h-36 bg-blue-100 relative overflow-hidden">
       <div className="absolute inset-0 flex items-center justify-center">
         <div className="w-24 h-24 rounded-full overflow-hidden border-4 border-white shadow">
           <Avatar src={person.profilePic} name={person.name} size="lg" />
@@ -82,7 +82,7 @@ const PersonCard = ({ person, onRequest, onFollow, onUnfollow, requestSent }) =>
 /* ── Friend card (lista de amigos) ── */
 const FriendCard = ({ friend, onRemove, onChat }) => (
   <div className="bg-white rounded-xl overflow-hidden shadow hover:shadow-md transition-shadow border border-gray-100">
-    <div className="h-28 bg-gradient-to-br from-green-50 to-teal-100 relative overflow-hidden">
+    <div className="h-28 bg-green-50 relative overflow-hidden">
       <div className="absolute inset-0 flex items-center justify-center">
         <div className="w-20 h-20 rounded-full overflow-hidden border-4 border-white shadow">
           <Avatar src={friend.profilePic} name={friend.name} size="lg" />
@@ -278,7 +278,7 @@ const Friends = () => {
     <div className="min-h-screen bg-gray-100">
       {/* Toast notification */}
       {toast && (
-        <div className={`fixed top-20 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-xl shadow-lg text-sm font-medium text-white transition-all ${
+        <div className={`fixed top-20 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-xl shadow-lg text-sm font-medium text-white transition-colors ${
           toast.type === 'error' ? 'bg-red-500' : 'bg-green-500'
         }`}>
           {toast.msg}
@@ -397,7 +397,7 @@ const Friends = () => {
               {loading ? (
                 <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 lg:gap-4">
                   {[...Array(8)].map((_, i) => (
-                    <div key={i} className="bg-white rounded-xl h-56 animate-pulse border border-gray-100" />
+                    <div key={i} className="bg-white rounded-xl h-56 border border-gray-100" />
                   ))}
                 </div>
               ) : displayCards.length === 0 ? (
@@ -442,7 +442,7 @@ const Friends = () => {
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-3 lg:gap-4">
                   {pendingRequests.map(req => (
                     <div key={req._id} className="bg-white rounded-xl shadow border border-gray-100 overflow-hidden">
-                      <div className="h-20 bg-gradient-to-br from-blue-50 to-indigo-100 relative">
+                      <div className="h-20 bg-blue-50 relative">
                         <div className="absolute inset-0 flex items-center justify-center">
                           <div className="w-16 h-16 rounded-full overflow-hidden border-4 border-white shadow">
                             <Avatar src={req.requester?.profilePic} name={req.requester?.name} size="lg" />

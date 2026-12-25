@@ -20,7 +20,7 @@ import './PlatformModulesAdmin.css';
 const MODULE_DEFINITIONS = [
   {
     key: 'academicAndJobsEnabled',
-    title: 'Prácticas Académicas y Empleabilidad',
+    title: 'Prácticas académicas y empleabilidad',
     category: 'Core',
     icon: FaBriefcase,
     description:
@@ -29,7 +29,7 @@ const MODULE_DEFINITIONS = [
   },
   {
     key: 'studentShowcaseEnabled',
-    title: 'Vitrina de Procesos y Talento Estudiantil',
+    title: 'Vitrina de procesos y talento estudiantil',
     category: 'Core',
     icon: FaGraduationCap,
     description:
@@ -38,7 +38,7 @@ const MODULE_DEFINITIONS = [
   },
   {
     key: 'socialNetworkEnabled',
-    title: 'Red Social, Comunidad y Chat P2P',
+    title: 'Red Social, comunidad y chat P2P',
     category: 'Secundario',
     icon: FaUsers,
     description:
@@ -47,7 +47,7 @@ const MODULE_DEFINITIONS = [
   },
   {
     key: 'marketplaceEnabled',
-    title: 'Tienda y Catálogo Comercial (E-commerce)',
+    title: 'Tienda y catálogo comercial (E-commerce)',
     category: 'Secundario',
     icon: FaShoppingCart,
     description:
@@ -153,7 +153,7 @@ const PlatformModulesAdmin = () => {
         <div className="pm-header__info">
           <div className="pm-header__title-row">
             <FaSlidersH className="pm-header__icon" />
-            <h2>Control de Módulos (Feature Flags)</h2>
+            <h2>Control de módulos (Feature Flags)</h2>
           </div>
           <p className="pm-header__subtitle">
             Activa o pausa módulos de Publientis en tiempo real sin eliminar código. Los cambios

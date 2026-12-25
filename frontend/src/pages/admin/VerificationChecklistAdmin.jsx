@@ -97,11 +97,11 @@ const VerificationChecklistAdmin = () => {
       <header className="vca-header">
         <div>
           <h2>
-            <FaShieldAlt /> Sello de Perfil Verificado (Checklist Documental y Legal)
+            <FaShieldAlt /> Sello de perfil verificado (Checklist documental y Legal)
           </h2>
           <p>
             Audita los 3 criterios exigidos para colegios e instituciones en Colombia. Al marcar los 3 checks,
-            se activa automáticamente el <strong>Sello de Perfil Verificado</strong> sin exponer documentos privados.
+            se activa automáticamente el <strong>Sello de perfil verificado</strong> sin exponer documentos privados.
           </p>
         </div>
       </header>
@@ -158,10 +158,10 @@ const VerificationChecklistAdmin = () => {
                   <span className={`vca-badge ${isVerified ? 'vca-badge--verified' : 'vca-badge--pending'}`}>
                     {isVerified ? (
                       <>
-                        <FaCheckCircle /> Perfil Verificado
+                        <FaCheckCircle /> Perfil verificado
                       </>
                     ) : (
-                      cand.profileStatus || 'pendiente'
+                      ['pending', 'pending_verification', undefined].includes(cand.profileStatus) ? 'Pendiente' : cand.profileStatus
                     )}
                   </span>
                 </div>

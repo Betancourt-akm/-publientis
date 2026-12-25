@@ -1,8 +1,8 @@
 .convenio-validator-container {
-  background: white;
+  background: #fff;
   border-radius: 0.75rem;
   padding: 1.5rem;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-card);
 }
 
 .convenio-validator.loading {
@@ -26,19 +26,19 @@
 
 .title-icon {
   font-size: 2rem;
-  color: #1F3C88;
+  color: var(--gray-900);
 }
 
 .header-title h3 {
   font-size: 1.25rem;
-  font-weight: 700;
-  color: #1e293b;
+  font-weight: 600;
+  color: var(--gray-800);
   margin: 0;
 }
 
 .subtitle {
   font-size: 0.875rem;
-  color: #64748b;
+  color: var(--gray-500);
   margin: 0.25rem 0 0 0;
 }
 
@@ -56,27 +56,27 @@
   gap: 1rem;
   padding: 1.25rem;
   border-radius: 0.5rem;
-  border: 2px solid;
+  border: 1px solid;
 }
 
 .summary-card.total {
-  background-color: #f8fafc;
-  border-color: #cbd5e1;
+  background-color: var(--gray-50);
+  border-color: var(--gray-300);
 }
 
 .summary-card.expired {
-  background-color: #fef2f2;
-  border-color: #fca5a5;
+  background-color: var(--red-50);
+  border-color: var(--red-300);
 }
 
 .summary-card.expiring {
-  background-color: #fefce8;
-  border-color: #fde047;
+  background-color: var(--marker-50);
+  border-color: var(--marker-300);
 }
 
 .summary-card.active {
-  background-color: #f0fdf4;
-  border-color: #86efac;
+  background-color: var(--green-50);
+  border-color: var(--green-200);
 }
 
 .card-icon {
@@ -90,23 +90,23 @@
 }
 
 .summary-card.total .card-icon {
-  background-color: #e2e8f0;
-  color: #475569;
+  background-color: var(--gray-200);
+  color: var(--gray-600);
 }
 
 .summary-card.expired .card-icon {
-  background-color: #fee2e2;
-  color: #dc2626;
+  background-color: var(--red-100);
+  color: var(--red-600);
 }
 
 .summary-card.expiring .card-icon {
-  background-color: #fef3c7;
-  color: #ca8a04;
+  background-color: var(--marker-100);
+  color: var(--marker-600);
 }
 
 .summary-card.active .card-icon {
-  background-color: #d1fae5;
-  color: #16a34a;
+  background-color: var(--green-100);
+  color: var(--green-600);
 }
 
 .card-content {
@@ -116,15 +116,14 @@
 
 .card-value {
   font-size: 1.75rem;
-  font-weight: 700;
-  color: #1e293b;
+  font-weight: 600;
+  color: var(--gray-800);
 }
 
 .card-label {
   font-size: 0.75rem;
-  color: #64748b;
+  color: var(--gray-500);
   font-weight: 500;
-  text-transform: uppercase;
 }
 
 /* Filter Tabs */
@@ -132,7 +131,7 @@
   display: flex;
   gap: 0.5rem;
   margin-bottom: 1.5rem;
-  border-bottom: 2px solid #f1f5f9;
+  border-bottom: 2px solid var(--gray-100);
 }
 
 .filter-tab {
@@ -141,36 +140,36 @@
   background: none;
   font-size: 0.875rem;
   font-weight: 500;
-  color: #64748b;
+  color: var(--gray-500);
   cursor: pointer;
   border-bottom: 2px solid transparent;
-  transition: all 0.2s;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
   margin-bottom: -2px;
 }
 
 .filter-tab:hover {
-  color: #1e293b;
-  background-color: #f8fafc;
+  color: var(--gray-800);
+  background-color: var(--gray-50);
 }
 
 .filter-tab.active {
-  color: #1F3C88;
-  border-bottom-color: #1F3C88;
+  color: var(--ink-600);
+  border-bottom-color: var(--ink-600);
 }
 
 .filter-tab.expired.active {
-  color: #dc2626;
-  border-bottom-color: #dc2626;
+  color: var(--red-600);
+  border-bottom-color: var(--red-600);
 }
 
 .filter-tab.expiring.active {
-  color: #ca8a04;
-  border-bottom-color: #ca8a04;
+  color: var(--marker-600);
+  border-bottom-color: var(--marker-600);
 }
 
 .filter-tab.active-tab.active {
-  color: #16a34a;
-  border-bottom-color: #16a34a;
+  color: var(--green-600);
+  border-bottom-color: var(--green-600);
 }
 
 /* Convenios Grid */
@@ -181,29 +180,29 @@
 }
 
 .convenio-card {
-  border: 2px solid;
+  border: 1px solid;
   border-radius: 0.75rem;
   padding: 1.25rem;
   transition: box-shadow 0.2s;
 }
 
 .convenio-card:hover {
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-card-hover);
 }
 
 .convenio-card.expired {
-  border-color: #fca5a5;
-  background-color: #fef2f2;
+  border-color: var(--red-300);
+  background-color: var(--red-50);
 }
 
 .convenio-card.expiring_soon {
-  border-color: #fde047;
-  background-color: #fefce8;
+  border-color: var(--marker-300);
+  background-color: var(--marker-50);
 }
 
 .convenio-card.active {
-  border-color: #86efac;
-  background-color: #f0fdf4;
+  border-color: var(--green-200);
+  background-color: var(--green-50);
 }
 
 .card-header {
@@ -226,19 +225,19 @@
   height: 3rem;
   border-radius: 0.5rem;
   object-fit: cover;
-  border: 2px solid rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(0, 0, 0, 0.1);
 }
 
 .org-info h4 {
   font-size: 1rem;
   font-weight: 600;
-  color: #1e293b;
+  color: var(--gray-800);
   margin: 0 0 0.25rem 0;
 }
 
 .org-email {
   font-size: 0.8125rem;
-  color: #64748b;
+  color: var(--gray-500);
   margin: 0;
 }
 
@@ -249,23 +248,23 @@
   padding: 0.375rem 0.75rem;
   border-radius: 0.375rem;
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: 600;
   white-space: nowrap;
 }
 
 .status-badge.expired {
-  background-color: #fee2e2;
-  color: #991b1b;
+  background-color: var(--red-100);
+  color: var(--red-800);
 }
 
 .status-badge.expiring_soon {
-  background-color: #fef3c7;
-  color: #78350f;
+  background-color: var(--marker-100);
+  color: var(--marker-800);
 }
 
 .status-badge.active {
-  background-color: #d1fae5;
-  color: #065f46;
+  background-color: var(--green-100);
+  color: var(--green-800);
 }
 
 /* Card Details */
@@ -281,21 +280,21 @@
 }
 
 .detail-label {
-  color: #64748b;
+  color: var(--gray-500);
   font-weight: 500;
 }
 
 .detail-value {
-  color: #1e293b;
+  color: var(--gray-800);
   font-weight: 600;
 }
 
 .detail-value.expired-text {
-  color: #dc2626;
+  color: var(--red-600);
 }
 
 .detail-value.days.negative {
-  color: #dc2626;
+  color: var(--red-600);
 }
 
 /* Card Footer */
@@ -310,8 +309,8 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.5rem 0.75rem;
-  background-color: rgba(220, 38, 38, 0.1);
-  color: #991b1b;
+  background-color: rgba(180, 43, 34, 0.1);
+  color: var(--red-800);
   border-radius: 0.375rem;
   font-size: 0.8125rem;
   font-weight: 500;
@@ -325,28 +324,28 @@
   font-size: 0.875rem;
   font-weight: 500;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
   text-align: center;
   text-decoration: none;
 }
 
 .renew-btn {
-  background-color: #fbbf24;
-  color: #78350f;
+  background-color: var(--marker-400);
+  color: var(--marker-800);
 }
 
 .renew-btn:hover {
-  background-color: #f59e0b;
+  background-color: var(--marker-500);
 }
 
 .view-doc-btn {
-  background-color: #1F3C88;
-  color: white;
+  background-color: var(--ink-600);
+  color: #fff;
   display: inline-block;
 }
 
 .view-doc-btn:hover {
-  background-color: #162d6b;
+  background-color: var(--ink-900);
 }
 
 /* Legal Note */
@@ -354,26 +353,25 @@
   display: flex;
   gap: 1rem;
   padding: 1.25rem;
-  background-color: #f8fafc;
-  border-left: 4px solid #1F3C88;
+  background-color: var(--gray-50);
   border-radius: 0.5rem;
   margin-top: 2rem;
 }
 
 .note-icon {
   font-size: 1.5rem;
-  color: #1F3C88;
+  color: var(--ink-600);
   flex-shrink: 0;
 }
 
 .legal-note strong {
   display: block;
-  color: #1e293b;
+  color: var(--gray-800);
   margin-bottom: 0.5rem;
 }
 
 .legal-note p {
-  color: #475569;
+  color: var(--gray-600);
   font-size: 0.875rem;
   line-height: 1.6;
   margin: 0;
@@ -387,12 +385,12 @@
 
 .empty-icon {
   font-size: 3rem;
-  color: #cbd5e1;
+  color: var(--gray-300);
   margin-bottom: 1rem;
 }
 
 .empty-state h4 {
-  color: #64748b;
+  color: var(--gray-500);
   margin: 0;
 }
 

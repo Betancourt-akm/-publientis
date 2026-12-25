@@ -212,7 +212,7 @@ const handleDeleteCategory = async (id) => {
         onClick={() => handleDeleteCategory(cat._id)}
         className="text-red-500 hover:text-red-700"
       >
-        🗑️
+        
       </button>
     </li>
   ))}
@@ -352,7 +352,7 @@ const handleDeleteCategory = async (id) => {
             value={data.features}
             onChange={handleOnChange}
           ></textarea>
-          <p className="text-xs text-slate-500 italic">💡 Tip: Escribe cada característica en una línea nueva</p>
+          <p className="text-xs text-slate-500 italic">Tip: Escribe cada característica en una línea nueva</p>
 
           {/* Campos adicionales para el servicio */}
           <div className="mt-5 border-t pt-3">

@@ -2,24 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useSelector } from 'react-redux';
 import { io } from 'socket.io-client';
 import getBackendUrl from '../../utils/getBackendUrl';
-import { 
-  FaComments, 
-  FaPaperPlane, 
-  FaUser, 
-  FaRobot, 
-  FaClock, 
-  FaCheck,
-  FaCheckDouble,
-  FaTimes,
-  FaCircle,
-  FaSearch,
-  FaFilter,
-  FaExclamationCircle,
-  FaCheckCircle,
-  FaTimesCircle,
-  FaEye,
-  FaEyeSlash
-} from 'react-icons/fa';
+import { FaComments, FaPaperPlane, FaUser, FaRobot, FaCheckDouble, FaTimes, FaSearch, FaExclamationCircle, FaCheckCircle, FaTimesCircle, FaEye } from 'react-icons/fa';
 import { MdClose } from 'react-icons/md';
 import { toast } from 'react-toastify';
 
@@ -301,7 +284,7 @@ const ChatAdmin = () => {
       <div className="flex items-center justify-center min-h-screen">
         <div className="text-center">
           <FaTimes className="text-6xl text-red-500 mx-auto mb-4" />
-          <h2 className="text-2xl font-bold text-gray-900 mb-2">Acceso Denegado</h2>
+          <h2 className="text-2xl font-bold text-gray-900 mb-2">Acceso denegado</h2>
           <p className="text-gray-600">Solo administradores pueden acceder a esta página</p>
         </div>
       </div>
@@ -318,7 +301,7 @@ const ChatAdmin = () => {
             <div>
               <h1 className="text-xl font-bold flex items-center gap-2">
                 <FaComments />
-                Chat Admin
+                Chat admin
               </h1>
               <p className="text-xs opacity-90">
                 {isConnected ? '🟢 Conectado' : '🔴 Desconectado'}
@@ -438,7 +421,7 @@ const ChatAdmin = () => {
                     className="px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition-colors flex items-center gap-2"
                   >
                     <MdClose />
-                    Cerrar Chat
+                    Cerrar chat
                   </button>
                 )}
               </div>

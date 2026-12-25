@@ -56,7 +56,7 @@ const ChangeUserRole = ({
     <div className='fixed top-0 bottom-0 left-0 right-0 w-full h-full z-50 flex justify-center items-center bg-slate-200 bg-opacity-50'>
       <div className='mx-auto bg-white shadow-md p-6 w-full max-w-sm rounded-lg'>
         <div className='flex justify-between items-center pb-3 border-b'>
-          <h2 className='font-bold text-lg'>Cambiar Rol de Usuario</h2>
+          <h2 className='font-bold text-lg'>Cambiar rol de usuario</h2>
           <button 
             className='text-2xl hover:text-red-600 transition-colors' 
             onClick={onClose}

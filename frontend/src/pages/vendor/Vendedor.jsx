@@ -225,7 +225,7 @@ const Vendedor = () => {
         <div className="mt-6 flex gap-3">
           <Link
             to="/login"
-            className="px-5 py-2 bg-[#F2B705] text-white rounded-md hover:bg-[#d9a305] font-semibold transition-colors shadow-sm text-sm"
+            className="px-5 py-2 bg-[#F2B705] text-white rounded-md hover:bg-[#D69E00] font-semibold transition-colors shadow-sm text-sm"
           >
             Ingresar
           </Link>
@@ -265,7 +265,7 @@ const Vendedor = () => {
               <button
                 type="button"
                 onClick={() => setCreateProductOpen(true)}
-                className="px-5 py-2 bg-[#F2B705] text-white rounded-md hover:bg-[#d9a305] font-semibold transition-colors shadow-sm text-sm"
+                className="px-5 py-2 bg-[#F2B705] text-white rounded-md hover:bg-[#D69E00] font-semibold transition-colors shadow-sm text-sm"
               >
                 Subir producto
               </button>
@@ -394,7 +394,7 @@ const Vendedor = () => {
                     <button
                       type="submit"
                       disabled={loading}
-                      className="px-5 py-2 bg-[#F2B705] text-white rounded-md hover:bg-[#d9a305] font-semibold transition-colors shadow-sm text-sm disabled:opacity-60"
+                      className="px-5 py-2 bg-[#F2B705] text-white rounded-md hover:bg-[#D69E00] font-semibold transition-colors shadow-sm text-sm disabled:opacity-60"
                     >
                       Guardar
                     </button>
@@ -564,7 +564,7 @@ const Vendedor = () => {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="px-5 py-2 bg-[#F2B705] text-white rounded-md hover:bg-[#d9a305] font-semibold transition-colors shadow-sm text-sm disabled:opacity-60"
+                  className="px-5 py-2 bg-[#F2B705] text-white rounded-md hover:bg-[#D69E00] font-semibold transition-colors shadow-sm text-sm disabled:opacity-60"
                 >
                   Crear perfil
                 </button>

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { FaBriefcase, FaPlus, FaTimes, FaSave } from 'react-icons/fa';
+import { FaPlus, FaTimes, FaSave } from 'react-icons/fa';
 import jobService from '../services/jobService';
 import {
   CAREER_STAGE_OPTIONS,
@@ -135,9 +135,9 @@ const CreateJobOffer = () => {
 
   return (
     <div className="create-job">
-      <SEO title="Crear Oferta Laboral" description="Publica una nueva oferta de práctica profesional o empleo" />
+      <SEO title="Crear oferta Laboral" description="Publica una nueva oferta de práctica profesional o empleo" />
 
-      <h1 className="create-job__title"><FaBriefcase /> Publicar Oferta</h1>
+      <h1 className="create-job__title">Publicar oferta</h1>
       <p className="create-job__subtitle">La oferta será revisada por la universidad antes de publicarse</p>
 
       <form className="create-job__form" onSubmit={handleSubmit}>
@@ -161,7 +161,7 @@ const CreateJobOffer = () => {
             <div className="create-job__field">
               <label htmlFor="type">Tipo de vinculación *</label>
               <select id="type" name="type" value={form.type} onChange={handleChange}>
-                <option value="practica">Práctica Profesional</option>
+                <option value="practica">Práctica profesional</option>
                 <option value="empleo">Empleo</option>
                 <option value="voluntariado">Voluntariado</option>
                 <option value="investigacion">Investigación</option>
@@ -199,7 +199,7 @@ const CreateJobOffer = () => {
           </div>
 
           <div className="create-job__field">
-            <label htmlFor="originUniversity">Universidad de origen / convenio (opcional — Antioquia)</label>
+            <label htmlFor="originUniversity">Universidad de origen / convenio (opcional)</label>
             <select id="originUniversity" name="originUniversity" value={form.originUniversity} onChange={handleChange}>
               <option value="">Abierto a cualquier universidad</option>
               {EDU_UNIVERSITY_OPTIONS.map((u) => (
@@ -215,7 +215,7 @@ const CreateJobOffer = () => {
                 checked={form.isUrgentReplacement}
                 onChange={(e) => setForm((prev) => ({ ...prev, isUrgentReplacement: e.target.checked }))}
               />
-              Marcar como Cobertura Docente Inmediata (24h) — ideal para suplencias académicas o vacantes prioritarias en colegios
+              Cobertura docente en 24 horas, para suplencias o vacantes urgentes
             </label>
           </div>
         </section>

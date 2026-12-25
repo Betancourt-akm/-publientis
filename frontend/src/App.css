@@ -1,7 +1,7 @@
 
 /* Sombra elegante para elementos */
 .customShadow {
-    box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+    box-shadow: var(--shadow-card);
   }
   
   /*** Tabla de usuarios ***/

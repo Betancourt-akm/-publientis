@@ -2,7 +2,7 @@
 
 .faculty-dashboard {
   min-height: 100vh;
-  background: linear-gradient(135deg, #f8fafc 0%, #faf5ff 100%);
+  background: var(--gray-50);
   padding: 2rem;
 }
 
@@ -16,245 +16,233 @@
 }
 
 /* Header */
-.dashboard-header.level-1 {
-  background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);
-  border-radius: 1rem;
-  padding: 2rem;
-  margin-bottom: 2rem;
-  box-shadow: 0 8px 24px rgba(124, 58, 237, 0.25);
-}
 
 /* Knowledge Areas */
-.knowledge-areas-section {
-  background: white;
-  border-radius: 1rem;
+.faculty-dashboard .knowledge-areas-section {
+  background: #fff;
+  border-radius: 12px;
   padding: 1.5rem;
   margin-bottom: 2rem;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  box-shadow: var(--shadow-card);
 }
 
-.knowledge-areas-section h3 {
+.faculty-dashboard .knowledge-areas-section h3 {
   font-size: 1.25rem;
-  font-weight: 700;
-  color: #1e293b;
+  font-weight: 600;
+  color: var(--gray-800);
   margin: 0 0 1rem 0;
 }
 
-.knowledge-areas-grid {
+.faculty-dashboard .knowledge-areas-grid {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
 }
 
-.knowledge-area-badge {
+.faculty-dashboard .knowledge-area-badge {
   padding: 0.625rem 1.25rem;
-  background: linear-gradient(135deg, #ede9fe 0%, #ddd6fe 100%);
-  color: #5b21b6;
+  background: var(--ink-50);
+  color: var(--ink-700);
   border-radius: 0.5rem;
   font-size: 0.875rem;
   font-weight: 600;
-  border: 2px solid #c4b5fd;
+  border: 1px solid var(--ink-200);
 }
 
 /* Charts Section */
-.charts-section {
+.faculty-dashboard .charts-section {
   margin-bottom: 2rem;
 }
 
-.chart-card {
-  background: white;
-  border-radius: 1rem;
+.faculty-dashboard .chart-card {
+  background: #fff;
+  border-radius: 12px;
   padding: 1.5rem;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  box-shadow: var(--shadow-card);
 }
 
-.chart-card h3 {
+.faculty-dashboard .chart-card h3 {
   font-size: 1.125rem;
-  font-weight: 700;
-  color: #1e293b;
+  font-weight: 600;
+  color: var(--gray-800);
   margin: 0 0 1.5rem 0;
 }
 
 /* Programs Table */
-.programs-table-section {
-  background: white;
-  border-radius: 1rem;
+.faculty-dashboard .programs-table-section {
+  background: #fff;
+  border-radius: 12px;
   padding: 1.5rem;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  box-shadow: var(--shadow-card);
   margin-bottom: 2rem;
 }
 
-.section-header {
+.faculty-dashboard .section-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 1.5rem;
 }
 
-.section-header h3 {
+.faculty-dashboard .section-header h3 {
   font-size: 1.25rem;
-  font-weight: 700;
-  color: #1e293b;
+  font-weight: 600;
+  color: var(--gray-800);
   margin: 0;
 }
 
-.action-btn.primary {
+.faculty-dashboard .action-btn.primary {
   padding: 0.75rem 1.5rem;
-  background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);
-  color: white;
+  background: var(--ink-500);
+  color: #fff;
   border: none;
   border-radius: 0.5rem;
   font-size: 0.9375rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
 }
 
-.action-btn.primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.3);
+.faculty-dashboard .action-btn.primary:hover {
+  box-shadow: var(--shadow-card-hover);
 }
 
-.programs-table {
+.faculty-dashboard .programs-table {
   width: 100%;
   border-collapse: collapse;
 }
 
-.programs-table thead {
-  background: #f8fafc;
+.faculty-dashboard .programs-table thead {
+  background: var(--gray-50);
 }
 
-.programs-table th {
+.faculty-dashboard .programs-table th {
   padding: 1rem;
   text-align: left;
   font-size: 0.875rem;
   font-weight: 600;
-  color: #475569;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  border-bottom: 2px solid #e2e8f0;
+  color: var(--gray-600);
+  border-bottom: 2px solid var(--gray-200);
 }
 
-.programs-table td {
+.faculty-dashboard .programs-table td {
   padding: 1rem;
   font-size: 0.9375rem;
-  color: #1e293b;
-  border-bottom: 1px solid #e2e8f0;
+  color: var(--gray-800);
+  border-bottom: 1px solid var(--gray-200);
 }
 
-.programs-table tbody tr:hover {
-  background: #faf5ff;
+.faculty-dashboard .programs-table tbody tr:hover {
+  background: var(--ink-50);
 }
 
-.program-name {
+.faculty-dashboard .program-name {
   font-weight: 600;
 }
 
-.level-badge-small {
+.faculty-dashboard .level-badge-small {
   display: inline-block;
   padding: 0.25rem 0.75rem;
-  background: #dbeafe;
-  color: #1e40af;
+  background: var(--ink-100);
+  color: var(--ink-700);
   border-radius: 0.375rem;
   font-size: 0.8125rem;
   font-weight: 600;
 }
 
-.coordinator-badge {
-  color: #059669;
+.faculty-dashboard .coordinator-badge {
+  color: var(--green-600);
   font-weight: 600;
   font-size: 0.875rem;
 }
 
-.no-coordinator {
-  color: #f59e0b;
+.faculty-dashboard .no-coordinator {
+  color: var(--marker-500);
   font-size: 0.875rem;
 }
 
-.action-buttons {
+.faculty-dashboard .action-buttons {
   display: flex;
   gap: 0.5rem;
 }
 
-.action-btn-small {
+.faculty-dashboard .action-btn-small {
   padding: 0.5rem 1rem;
   border: none;
   border-radius: 0.375rem;
   font-size: 0.8125rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
 }
 
-.action-btn-small.primary {
-  background: #7c3aed;
-  color: white;
+.faculty-dashboard .action-btn-small.primary {
+  background: var(--ink-500);
+  color: #fff;
 }
 
-.action-btn-small.primary:hover {
-  background: #6d28d9;
+.faculty-dashboard .action-btn-small.primary:hover {
+  background: var(--ink-600);
 }
 
-.action-btn-small.secondary {
-  background: #f1f5f9;
-  color: #475569;
+.faculty-dashboard .action-btn-small.secondary {
+  background: var(--gray-100);
+  color: var(--gray-600);
 }
 
-.action-btn-small.secondary:hover {
-  background: #e2e8f0;
+.faculty-dashboard .action-btn-small.secondary:hover {
+  background: var(--gray-200);
 }
 
-.empty-state {
+.faculty-dashboard .empty-state {
   text-align: center;
   padding: 3rem 1rem;
 }
 
-.empty-state p {
-  color: #64748b;
+.faculty-dashboard .empty-state p {
+  color: var(--gray-500);
   margin-bottom: 1.5rem;
 }
 
 /* Contact Section */
-.contact-section {
-  background: white;
-  border-radius: 1rem;
+.faculty-dashboard .contact-section {
+  background: #fff;
+  border-radius: 12px;
   padding: 1.5rem;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  box-shadow: var(--shadow-card);
 }
 
-.contact-section h3 {
+.faculty-dashboard .contact-section h3 {
   font-size: 1.125rem;
-  font-weight: 700;
-  color: #1e293b;
+  font-weight: 600;
+  color: var(--gray-800);
   margin: 0 0 1rem 0;
 }
 
-.contact-grid {
+.faculty-dashboard .contact-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
   gap: 1rem;
 }
 
-.contact-item {
+.faculty-dashboard .contact-item {
   display: flex;
   flex-direction: column;
   gap: 0.375rem;
   padding: 1rem;
-  background: #f8fafc;
+  background: var(--gray-50);
   border-radius: 0.5rem;
 }
 
-.contact-label {
+.faculty-dashboard .contact-label {
   font-size: 0.8125rem;
   font-weight: 600;
-  color: #64748b;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
+  color: var(--gray-500);
 }
 
-.contact-value {
+.faculty-dashboard .contact-value {
   font-size: 0.9375rem;
-  color: #1e293b;
+  color: var(--gray-800);
   font-weight: 500;
 }
 
@@ -264,22 +252,29 @@
     padding: 1rem;
   }
 
-  .section-header {
+  .faculty-dashboard .section-header {
     flex-direction: column;
     align-items: flex-start;
     gap: 1rem;
   }
 
-  .action-btn.primary {
+  .faculty-dashboard .action-btn.primary {
     width: 100%;
   }
 
-  .action-buttons {
+  .faculty-dashboard .action-buttons {
     flex-direction: column;
     width: 100%;
   }
 
-  .action-btn-small {
+  .faculty-dashboard .action-btn-small {
     width: 100%;
   }
+}
+
+.faculty-dashboard .section-header .action-btn.primary { width: auto; height: auto; min-height: 44px; flex-shrink: 0; white-space: nowrap; background: var(--ink-600); }
+
+@media (max-width: 860px) {
+  .faculty-dashboard .programs-table { display: block; overflow-x: auto; white-space: nowrap; }
+  .faculty-dashboard .section-header { flex-wrap: wrap; gap: 12px; }
 }
