@@ -2,9 +2,7 @@ import React, { useState, useEffect, useContext } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { Context } from '../../context';
 import { usePlatformConfig } from '../../context/PlatformConfigContext';
-import {
-  FaSearch, FaSlidersH, FaTimes, FaExclamationTriangle, FaRedo, FaMapMarkerAlt
-} from 'react-icons/fa';
+import { FaSearch, FaSlidersH, FaTimes, FaExclamationTriangle, FaRedo, FaMapMarkerAlt, FaUserGraduate, FaSchool } from 'react-icons/fa';
 import axiosInstance from '../../utils/axiosInstance';
 import SEO from '../../components/SEO';
 import {
@@ -14,6 +12,11 @@ import {
 import TalentoCard from '../../components/marketplace/TalentoCard';
 import VacanteCard from '../../components/marketplace/VacanteCard';
 import './TalentMarketplace.css';
+
+const STEPS = [
+  { title: 'Si buscas práctica o empleo', steps: ['Crea tu perfil', 'Postúlate a una oferta', 'Sigue el estado de tu postulación'] },
+  { title: 'Si representas una institución', steps: ['Registra tu institución', 'Publica una oferta y la revisamos', 'Elige entre quienes se postulan'] },
+];
 
 const TalentMarketplace = () => {
   const { user } = useContext(Context);
@@ -240,27 +243,38 @@ const TalentMarketplace = () => {
       <SEO />
 
       {/* ── HERO ── */}
-      <section className="mp-hero">
+      <section className={`mp-hero ${user ? 'mp-hero--compact' : ''}`}>
         <div className="mp-hero__inner">
-          <h1 className="mp-hero__title">
-            {isOrg ? 'Encuentra talento para tu institución' : 'Encuentra tu lugar de práctica o tu empleo'}
-          </h1>
-          <div className="mp-hero__cta-row">
-            {academicAndJobsEnabled && (
-              <Link to={isOrg ? '/jobs/create' : '/jobs'} className="mp-hero__cta mp-hero__cta--primary">
-                {isOrg ? 'Publicar vacante' : 'Ver prácticas y empleos'}
-              </Link>
-            )}
+          <div className="mp-hero__text">
+            <h1 className="mp-hero__title">
+              {isOrg ? 'Encuentra talento para tu institución' : 'Encuentra tu lugar de práctica o tu empleo'}
+            </h1>
             {!user && (
-              <Link to="/sign-up?role=STUDENT" className="mp-hero__cta mp-hero__cta--outline">
-                Crear mi perfil
+              <p className="mp-hero__lead">
+                Conectamos a practicantes y profesionales de la educación con colegios e instituciones.
+              </p>
+            )}
+            {academicAndJobsEnabled && (
+              <Link to={isOrg ? '/jobs/create' : '/jobs'} className="mp-hero__cta">
+                {isOrg ? 'Publicar vacante' : 'Ver prácticas y empleos'}
               </Link>
             )}
           </div>
           {!user && (
-            <Link to="/sign-up?role=ORGANIZATION" className="mp-hero__textlink">
-              Busco talento para mi institución
-            </Link>
+            <div className="mp-doors">
+              <Link to="/sign-up?role=STUDENT" className="mp-door mp-door--light">
+                <FaUserGraduate className="mp-door__icon" aria-hidden="true" />
+                <span className="mp-door__title">Busco práctica o empleo</span>
+                <span className="mp-door__text">Crea tu perfil y postúlate</span>
+                <span className="mp-door__go">Crear mi perfil</span>
+              </Link>
+              <Link to="/sign-up?role=ORGANIZATION" className="mp-door mp-door--tint">
+                <FaSchool className="mp-door__icon" aria-hidden="true" />
+                <span className="mp-door__title">Busco talento</span>
+                <span className="mp-door__text">Publica tu oferta y elige</span>
+                <span className="mp-door__go">Registrar institución</span>
+              </Link>
+            </div>
           )}
         </div>
       </section>
@@ -469,6 +483,22 @@ const TalentMarketplace = () => {
       </section>
 
 
+      {!user && (
+        <section className="mp-steps" aria-labelledby="mp-steps-title">
+          <div className="mp-steps__inner">
+            <h2 id="mp-steps-title" className="mp-heading">Cómo funciona</h2>
+            <div className="mp-steps__cols">
+              {STEPS.map(group => (
+                <div key={group.title}>
+                  <h3>{group.title}</h3>
+                  <ol>{group.steps.map(step => <li key={step}>{step}</li>)}</ol>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* ── MAIN CONTENT ── */}
       <div className="mp-content">
 
@@ -538,11 +568,6 @@ const TalentMarketplace = () => {
                 {hasSearched && activeTab === 'talent' ? `Talento: ${searchResults.length} ${searchResults.length === 1 ? 'resultado' : 'resultados'}` : 'Talento'}
               </h2>
             </div>
-            {!hasSearched && (
-              <Link to="/jobs" className="mp-section__link">
-                Ver todos
-              </Link>
-            )}
           </div>
 
           {contentLoading && !hasSearched ? (
