@@ -251,7 +251,7 @@ const AcademicProfilePage = () => {
                 alt={pUser.name}
                 className="profile-head__photo"
                 onError={(e) => {
-                  if (!e.target.src.endsWith('/default-avatar.png')) e.target.src = '/default-avatar.png';
+                  e.target.src = '/default-avatar.png';
                 }}
               />
             ) : (

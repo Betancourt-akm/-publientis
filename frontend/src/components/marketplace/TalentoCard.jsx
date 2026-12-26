@@ -98,7 +98,7 @@ const TalentoCard = ({ talent, onAction, jobOfferId }) => {
           alt=""
           className="tc__photo"
           onError={(e) => {
-            if (!e.target.src.endsWith('/default-avatar.png')) e.target.src = '/default-avatar.png';
+            e.target.src = '/default-avatar.png';
           }}
         />
         <div className="min-w-0">

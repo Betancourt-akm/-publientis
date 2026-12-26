@@ -1,11 +1,11 @@
-import React from 'react';
-import { useSelector } from 'react-redux';
+import React, { useContext } from 'react';
 import { Navigate } from 'react-router-dom';
 import UniversityDashboard from '../pages/dashboards/UniversityDashboard';
 import FacultyDashboard from '../pages/dashboards/FacultyDashboard';
 import ProgramDashboard from '../pages/dashboards/ProgramDashboard';
 import ProtectedRoute from '../components/auth/ProtectedRoute';
 import { canAccessDashboard } from '../utils/dashboardSwitcher';
+import { Context } from '../context';
 
 /**
  * Rutas de Dashboards Adaptativos
@@ -17,9 +17,8 @@ import { canAccessDashboard } from '../utils/dashboardSwitcher';
  */
 
 const DashboardGuard = ({ children, level }) => {
-  // Mismo usuario que valida ProtectedRoute: el del contexto llega después y al recargar redirigía al inicio
-  const user = useSelector((state) => state.user.user);
-
+  const { user } = useContext(Context);
+  
   if (!canAccessDashboard(user, level)) {
     return <Navigate to="/" replace />;
   }

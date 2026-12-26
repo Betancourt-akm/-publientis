@@ -223,7 +223,7 @@ export default function SignUp() {
               />
               <label className="button-line cursor-pointer focus-within:ring-2 focus-within:ring-ink-600">
                 {data.profilePic ? 'Cambiar foto' : 'Subir foto'}
-                <input type="file" accept="image/*" className="sr-only" onChange={handleUploadPic} />
+                <input type="file" className="sr-only" onChange={handleUploadPic} />
               </label>
               <span className="text-sm text-gray-500">Opcional</span>
             </div>

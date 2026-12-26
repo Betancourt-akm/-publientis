@@ -22,10 +22,8 @@ const FacultyDashboard = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (user?.facultyRef || user?.faculty) {
+    if (user?.faculty) {
       fetchFacultyData();
-    } else if (user) {
-      setLoading(false);
     }
   }, [user]);
 
@@ -35,7 +33,7 @@ const FacultyDashboard = () => {
       const { data } = await axiosInstance.get(`/api/hierarchy/full/${user.university}`);
       
       // Filtrar solo la facultad del usuario
-      const userFaculty = data.hierarchy.faculties.find(f => f._id === (user.facultyRef?._id || user.facultyRef || user.faculty));
+      const userFaculty = data.hierarchy.faculties.find(f => f._id === user.faculty);
       
       if (userFaculty) {
         setFaculty(userFaculty);

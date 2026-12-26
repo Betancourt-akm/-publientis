@@ -28,24 +28,20 @@ const ProgramDashboard = () => {
   const [jobMatches, setJobMatches] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  const programId = user?.academicProgramRef?._id || user?.academicProgramRef || user?.academicProgram;
-
   useEffect(() => {
-    if (programId) {
+    if (user?.academicProgram) {
       fetchProgramData();
-    } else if (user) {
-      setLoading(false);
     }
   }, [user]);
 
   const fetchProgramData = async () => {
     try {
       // Obtener datos del programa
-      const programRes = await axiosInstance.get(`/api/programs/${programId}`);
+      const programRes = await axiosInstance.get(`/api/programs/${user.academicProgram}`);
       setProgram(programRes.data.program);
 
       // Obtener estudiantes del programa
-      const studentsRes = await axiosInstance.get(`/api/users/by-program/${programId}`);
+      const studentsRes = await axiosInstance.get(`/api/users/by-program/${user.academicProgram}`);
       setStudents(studentsRes.data.students || []);
 
       // Obtener validaciones pendientes
@@ -57,7 +53,7 @@ const ProgramDashboard = () => {
 
       // Obtener profesores vinculados
       if (programRes.data.program?.professors) {
-        const professorsRes = await axiosInstance.get(`/api/users/professors/${programId}`);
+        const professorsRes = await axiosInstance.get(`/api/users/professors/${user.academicProgram}`);
         setProfessors(professorsRes.data.professors || []);
       }
 

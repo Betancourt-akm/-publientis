@@ -49,6 +49,7 @@ const TalentMarketplace = () => {
 
   const [featuredTalent, setFeaturedTalent] = useState([]);
   const [featuredJobs, setFeaturedJobs] = useState([]);
+  const [, setStats] = useState({ totalTalent: 0, totalJobs: 0, totalOrgs: 0, verifiedTalent: 0 });
   const [contentLoading, setContentLoading] = useState(true);
   const [loadError, setLoadError] = useState('');
 
@@ -72,6 +73,7 @@ const TalentMarketplace = () => {
 
   useEffect(() => {
     fetchFeaturedContent();
+    fetchStats();
     fetchPrograms();
   }, [studentShowcaseEnabled, academicAndJobsEnabled]);
 
@@ -109,6 +111,15 @@ const TalentMarketplace = () => {
       setLoadError('Ocurrió un error al cargar el contenido. Intenta nuevamente.');
     } finally {
       setContentLoading(false);
+    }
+  };
+
+  const fetchStats = async () => {
+    try {
+      const { data } = await axiosInstance.get('/api/marketplace/stats');
+      if (data.stats) setStats(data.stats);
+    } catch (error) {
+      console.error('Error cargando stats:', error);
     }
   };
 
