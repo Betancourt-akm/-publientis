@@ -2,7 +2,7 @@ import React, { useContext, useState, useEffect, useRef } from 'react';
 import {
   FaRegUserCircle, FaBars, FaTimes, FaUserShield, FaSignInAlt,
   FaUser, FaSearch, FaGraduationCap, FaBriefcase, FaUsers,
-  FaHandshake, FaUserGraduate, FaSignOutAlt, FaChevronDown,
+  FaHandshake, FaHome, FaSignOutAlt, FaChevronDown,
   FaEdit, FaCog, FaNewspaper, FaPlus, FaBuilding, FaWhatsapp,
 } from 'react-icons/fa';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
@@ -75,11 +75,11 @@ const Header = () => {
 
   /* ── nav items ── */
   const navItems = isOrganization ? [
-    ...(studentShowcaseEnabled ? [{ name: 'Talento',      path: '/',               icon: FaUserGraduate }] : []),
+    { name: 'Inicio', path: '/', icon: FaHome },
     ...(academicAndJobsEnabled ? [{ name: 'Mis ofertas',  path: '/jobs/my-offers', icon: FaBriefcase }] : []),
     ...(academicAndJobsEnabled ? [{ name: 'Publicar',     path: '/jobs/create',    icon: FaPlus }] : []),
   ] : [
-    ...(studentShowcaseEnabled ? [{ name: 'Talento', path: '/',        icon: FaUserGraduate }] : []),
+    { name: 'Inicio', path: '/', icon: FaHome },
     ...(academicAndJobsEnabled ? [{ name: 'Prácticas y empleos', path: '/jobs',   icon: FaBriefcase }] : []),
     ...(user?._id && socialNetworkEnabled ? [{ name: 'Comunidad', path: '/comunidad',      icon: FaUsers }] : []),
     ...(isFaculty && academicAndJobsEnabled ? [{ name: 'Matchmaking', path: '/dashboard/matchmaking', icon: FaHandshake }] : []),
@@ -165,10 +165,11 @@ const Header = () => {
               target="_blank"
               rel="noopener noreferrer"
               className="header-concierge-btn"
-              title="¿Buscas talento para tu institución? Escríbenos por WhatsApp"
+              title="Escríbenos por WhatsApp"
+              aria-label="Escríbenos por WhatsApp"
             >
               <FaWhatsapp />
-              <span>Busco talento</span>
+              <span>Escríbenos</span>
             </a>
 
             {/* Mobile: search toggle */}
