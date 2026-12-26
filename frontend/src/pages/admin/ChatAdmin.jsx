@@ -2,24 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useSelector } from 'react-redux';
 import { io } from 'socket.io-client';
 import getBackendUrl from '../../utils/getBackendUrl';
-import { 
-  FaComments, 
-  FaPaperPlane, 
-  FaUser, 
-  FaRobot, 
-  FaClock, 
-  FaCheck,
-  FaCheckDouble,
-  FaTimes,
-  FaCircle,
-  FaSearch,
-  FaFilter,
-  FaExclamationCircle,
-  FaCheckCircle,
-  FaTimesCircle,
-  FaEye,
-  FaEyeSlash
-} from 'react-icons/fa';
+import { FaComments, FaPaperPlane, FaUser, FaRobot, FaCheckDouble, FaTimes, FaSearch, FaExclamationCircle, FaCheckCircle, FaTimesCircle, FaEye } from 'react-icons/fa';
 import { MdClose } from 'react-icons/md';
 import { toast } from 'react-toastify';
 
@@ -301,7 +284,7 @@ const ChatAdmin = () => {
       <div className="flex items-center justify-center min-h-screen">
         <div className="text-center">
           <FaTimes className="text-6xl text-red-500 mx-auto mb-4" />
-          <h2 className="text-2xl font-bold text-gray-900 mb-2">Acceso Denegado</h2>
+          <h2 className="text-2xl font-bold text-gray-900 mb-2">Acceso denegado</h2>
           <p className="text-gray-600">Solo administradores pueden acceder a esta página</p>
         </div>
       </div>
@@ -313,12 +296,12 @@ const ChatAdmin = () => {
       {/* Sidebar - Lista de Chats */}
       <div className="w-96 bg-white border-r flex flex-col">
         {/* Header */}
-        <div className="p-4 border-b bg-gradient-to-r from-[#1F3C88] to-[#F2B705]">
+        <div className="p-4 border-b bg-gradient-to-r from-[#1F3C88] to-[#1F3C88]">
           <div className="flex items-center justify-between text-white mb-4">
             <div>
               <h1 className="text-xl font-bold flex items-center gap-2">
                 <FaComments />
-                Chat Admin
+                Chat admin
               </h1>
               <p className="text-xs opacity-90">
                 {isConnected ? '🟢 Conectado' : '🔴 Desconectado'}
@@ -352,7 +335,7 @@ const ChatAdmin = () => {
                 onClick={() => setFilterStatus(status)}
                 className={`px-3 py-1.5 rounded-full font-medium transition-colors ${
                   filterStatus === status
-                    ? 'bg-[#F2B705] text-white'
+                    ? 'bg-[#1F3C88] text-white'
                     : 'bg-white text-gray-600 hover:bg-gray-100'
                 }`}
               >
@@ -376,7 +359,7 @@ const ChatAdmin = () => {
                 onClick={() => handleSelectChat(chat)}
                 className={`p-4 border-b cursor-pointer transition-colors ${
                   selectedChat?._id === chat._id
-                    ? 'bg-[#FFF9E6] border-l-4 border-l-[#F2B705]'
+                    ? 'bg-[#F6F7F9] border-l-4 border-l-[#1F3C88]'
                     : 'hover:bg-gray-50'
                 }`}
               >
@@ -438,7 +421,7 @@ const ChatAdmin = () => {
                     className="px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition-colors flex items-center gap-2"
                   >
                     <MdClose />
-                    Cerrar Chat
+                    Cerrar chat
                   </button>
                 )}
               </div>
@@ -508,12 +491,12 @@ const ChatAdmin = () => {
                     onChange={(e) => setInputMessage(e.target.value)}
                     placeholder="Escribe un mensaje..."
                     disabled={!isConnected}
-                    className="flex-1 px-4 py-3 border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-[#F2B705] focus:border-transparent"
+                    className="flex-1 px-4 py-3 border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-[#1F3C88] focus:border-transparent"
                   />
                   <button
                     type="submit"
                     disabled={!inputMessage.trim() || !isConnected}
-                    className="bg-[#F2B705] text-white rounded-full px-6 py-3 hover:bg-[#d9a305] transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+                    className="bg-[#1F3C88] text-white rounded-full px-6 py-3 hover:bg-[#182F6C] transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
                   >
                     <FaPaperPlane />
                     Enviar

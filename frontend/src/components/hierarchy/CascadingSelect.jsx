@@ -140,16 +140,12 @@ const CascadingSelect = ({
   return (
     <div className="cascading-select-container">
       <div className="cascading-select-header">
-        <h3>Información Académica</h3>
-        <p className="cascading-select-description">
-          Selecciona tu universidad, facultad y programa académico
-        </p>
+        <h3>Información académica</h3>
       </div>
 
       {/* Nivel 0: Universidad */}
       <div className="select-level">
         <label htmlFor="university" className="select-label">
-          <span className="level-badge level-0">Nivel 0</span>
           Universidad {required && <span className="required">*</span>}
         </label>
         <select
@@ -169,15 +165,11 @@ const CascadingSelect = ({
             </option>
           ))}
         </select>
-        {!selectedUniversity && (
-          <p className="select-hint">👆 Comienza seleccionando tu universidad</p>
-        )}
       </div>
 
       {/* Nivel 1: Facultad */}
       <div className={`select-level ${!selectedUniversity ? 'disabled' : ''}`}>
         <label htmlFor="faculty" className="select-label">
-          <span className="level-badge level-1">Nivel 1</span>
           Facultad {required && <span className="required">*</span>}
         </label>
         <select
@@ -202,15 +194,14 @@ const CascadingSelect = ({
           ))}
         </select>
         {selectedUniversity && faculties.length === 0 && !loading.faculties && (
-          <p className="select-warning">⚠️ Esta universidad no tiene facultades registradas</p>
+          <p className="select-warning">Esta universidad no tiene facultades registradas</p>
         )}
       </div>
 
       {/* Nivel 2: Programa Académico */}
       <div className={`select-level ${!selectedFaculty ? 'disabled' : ''}`}>
         <label htmlFor="program" className="select-label">
-          <span className="level-badge level-2">Nivel 2</span>
-          Programa Académico {required && <span className="required">*</span>}
+          Programa académico {required && <span className="required">*</span>}
         </label>
         <select
           id="program"
@@ -234,60 +225,9 @@ const CascadingSelect = ({
           ))}
         </select>
         {selectedFaculty && programs.length === 0 && !loading.programs && (
-          <p className="select-warning">⚠️ Esta facultad no tiene programas registrados</p>
+          <p className="select-warning">Esta facultad no tiene programas registrados</p>
         )}
       </div>
-
-      {/* Indicador de progreso */}
-      <div className="cascading-progress">
-        <div className="progress-bar">
-          <div
-            className="progress-fill"
-            style={{
-              width: `${
-                (selectedUniversity ? 33.33 : 0) +
-                (selectedFaculty ? 33.33 : 0) +
-                (selectedProgram ? 33.34 : 0)
-              }%`
-            }}
-          />
-        </div>
-        <p className="progress-text">
-          {selectedProgram
-            ? '✅ Selección completa'
-            : selectedFaculty
-            ? '⏳ Selecciona tu programa académico'
-            : selectedUniversity
-            ? '⏳ Selecciona tu facultad'
-            : '⏳ Comienza seleccionando tu universidad'}
-        </p>
-      </div>
-
-      {/* Resumen de selección */}
-      {selectedProgram && (
-        <div className="selection-summary">
-          <h4>📋 Resumen de Selección</h4>
-          <div className="summary-item">
-            <span className="summary-label">Universidad:</span>
-            <span className="summary-value">
-              {universities.find(u => u._id === selectedUniversity)?.name}
-            </span>
-          </div>
-          <div className="summary-item">
-            <span className="summary-label">Facultad:</span>
-            <span className="summary-value">
-              {faculties.find(f => f._id === selectedFaculty)?.name}
-            </span>
-          </div>
-          <div className="summary-item">
-            <span className="summary-label">Programa:</span>
-            <span className="summary-value">
-              {programs.find(p => p._id === selectedProgram)?.name} (
-              {programs.find(p => p._id === selectedProgram)?.level})
-            </span>
-          </div>
-        </div>
-      )}
     </div>
   );
 };

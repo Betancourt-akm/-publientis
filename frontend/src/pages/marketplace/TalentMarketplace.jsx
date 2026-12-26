@@ -3,32 +3,23 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { Context } from '../../context';
 import { usePlatformConfig } from '../../context/PlatformConfigContext';
 import {
-  FaSearch, FaSlidersH, FaTimes, FaGraduationCap, FaBuilding,
-  FaHandshake, FaCheckCircle, FaBriefcase, FaUserGraduate, FaArrowRight,
-  FaUsers, FaBookOpen, FaLightbulb, FaExclamationTriangle, FaRedo,
-  FaMapMarkerAlt, FaWhatsapp, FaBolt
+  FaSearch, FaSlidersH, FaTimes, FaExclamationTriangle, FaRedo, FaMapMarkerAlt
 } from 'react-icons/fa';
 import axiosInstance from '../../utils/axiosInstance';
 import SEO from '../../components/SEO';
 import {
   CAREER_STAGE_OPTIONS,
-  ENTITY_TYPE_OPTIONS,
   EDU_UNIVERSITY_OPTIONS
 } from '../../common/eduTaxonomy';
 import TalentoCard from '../../components/marketplace/TalentoCard';
 import VacanteCard from '../../components/marketplace/VacanteCard';
 import './TalentMarketplace.css';
 
-const WHATSAPP_CONCIERGE_URL =
-  'https://wa.me/573053550028?text=' +
-  encodeURIComponent(
-    'Hola Publientis, busco un profe o practicante urgente para nuestra institución. Área/Materia: ___ | Ciudad: ___ | Modalidad (cobertura docente 24h / práctica / vinculación directa): ___'
-  );
-
 const TalentMarketplace = () => {
   const { user } = useContext(Context);
   const { isModuleEnabled } = usePlatformConfig();
   const navigate = useNavigate();
+  const isOrg = user?.role === 'ORGANIZATION';
   const [searchParams] = useSearchParams();
 
   const academicAndJobsEnabled = isModuleEnabled('academicAndJobsEnabled');
@@ -58,7 +49,7 @@ const TalentMarketplace = () => {
 
   const [featuredTalent, setFeaturedTalent] = useState([]);
   const [featuredJobs, setFeaturedJobs] = useState([]);
-  const [stats, setStats] = useState({ totalTalent: 0, totalJobs: 0, totalOrgs: 0, verifiedTalent: 0 });
+  const [, setStats] = useState({ totalTalent: 0, totalJobs: 0, totalOrgs: 0, verifiedTalent: 0 });
   const [contentLoading, setContentLoading] = useState(true);
   const [loadError, setLoadError] = useState('');
 
@@ -251,41 +242,31 @@ const TalentMarketplace = () => {
       {/* ── HERO ── */}
       <section className="mp-hero">
         <div className="mp-hero__inner">
-          <div className="mp-hero__badge">
-            <FaHandshake />
-            <span>Publientis · Red de Talento Docente y Prácticas Educativas (Antioquia)</span>
-          </div>
           <h1 className="mp-hero__title">
-            Conecta tu colegio, jardín o academia con <span className="mp-hero__highlight">practicantes, tesistas y licenciados</span>
+            {isOrg ? 'Encuentra talento para tu institución' : 'Encuentra tu lugar de práctica o tu empleo'}
           </h1>
-          <p className="mp-hero__sub">
-            Plataforma de vinculación universitaria especializada en <strong>Educación</strong>: encuentra talento
-            de <strong>UdeA, UPB, San Buenaventura y UNAL Medellín</strong> para <strong>prácticas académicas</strong>,
-            <strong> cobertura docente inmediata (24h)</strong> y <strong>contratación directa</strong>.
-          </p>
-
           <div className="mp-hero__cta-row">
-            <a
-              href={WHATSAPP_CONCIERGE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mp-hero__cta mp-hero__cta--whatsapp"
-            >
-              <FaWhatsapp /> ¿Buscas profe o practicante urgente? Pídelo por WhatsApp
-            </a>
             {academicAndJobsEnabled && (
-              <Link to="/jobs?type=practica" className="mp-hero__cta mp-hero__cta--primary">
-                <FaBriefcase /> Explorar prácticas y empleos
+              <Link to={isOrg ? '/jobs/create' : '/jobs'} className="mp-hero__cta mp-hero__cta--primary">
+                {isOrg ? 'Publicar vacante' : 'Ver prácticas y empleos'}
               </Link>
             )}
-            <Link
-              to={user?.role === 'ORGANIZATION' ? '/jobs/create' : '/sign-up?role=ORGANIZATION'}
-              className="mp-hero__cta mp-hero__cta--outline"
-            >
-              <FaBuilding /> {user?.role === 'ORGANIZATION' ? 'Publicar vacante o práctica' : 'Soy Colegio / Entidad'}
-            </Link>
+            {!user && (
+              <Link to="/sign-up?role=STUDENT" className="mp-hero__cta mp-hero__cta--outline">
+                Crear mi perfil
+              </Link>
+            )}
           </div>
+          {!user && (
+            <Link to="/sign-up?role=ORGANIZATION" className="mp-hero__textlink">
+              Busco talento para mi institución
+            </Link>
+          )}
+        </div>
+      </section>
 
+      <section className="mp-finder" aria-label="Buscar en Publientis">
+        <div className="mp-finder__inner">
           {/* Search tabs + Buscador Dual */}
           {(studentShowcaseEnabled || academicAndJobsEnabled) && (
           <div className="mp-search">
@@ -296,7 +277,7 @@ const TalentMarketplace = () => {
                   className={`mp-search__tab ${searchScope !== 'talent' ? 'active' : ''}`}
                   onClick={() => { setActiveTab('jobs'); setSearchScope('all_jobs'); setHasSearched(false); }}
                 >
-                  <FaBriefcase /> Prácticas y Empleos
+                  Prácticas y empleos
                 </button>
               )}
               {studentShowcaseEnabled && (
@@ -305,7 +286,7 @@ const TalentMarketplace = () => {
                   className={`mp-search__tab ${searchScope === 'talent' ? 'active' : ''}`}
                   onClick={() => { setActiveTab('talent'); setSearchScope('talent'); setHasSearched(false); }}
                 >
-                  <FaUserGraduate /> Talento y Procesos
+                  Talento
                 </button>
               )}
             </div>
@@ -317,10 +298,11 @@ const TalentMarketplace = () => {
                   type="text"
                   value={searchQuery}
                   onChange={e => setSearchQuery(e.target.value)}
+                  aria-label="Qué buscas"
                   placeholder={
                     searchScope === 'talent'
-                      ? 'Cargo, habilidad o programa académico...'
-                      : 'Cargo, habilidad, área o programa...'
+                      ? 'Área o programa'
+                      : 'Cargo o área'
                   }
                   className="mp-dual-search__input"
                 />
@@ -337,7 +319,8 @@ const TalentMarketplace = () => {
                   type="text"
                   value={locationQuery}
                   onChange={e => setLocationQuery(e.target.value)}
-                  placeholder="Ciudad, Remoto o Híbrido"
+                  placeholder="Ciudad"
+                  aria-label="Ciudad o modalidad"
                   className="mp-dual-search__input"
                   list="mp-location-suggestions"
                 />
@@ -365,15 +348,15 @@ const TalentMarketplace = () => {
                 >
                   {academicAndJobsEnabled && (
                     <>
-                      <option value="all_jobs">Todas las prácticas y empleos</option>
-                      <option value="reemplazo_urgente">Cobertura Docente Inmediata (24h)</option>
+                      <option value="all_jobs">Todos los tipos</option>
+                      <option value="reemplazo_urgente">Suplencia</option>
                       <option value="practica_patrocinada">Práctica con patrocinio</option>
                       <option value="practica_academica">Práctica sin patrocinio</option>
                       <option value="empleo">Empleo directo</option>
                     </>
                   )}
                   {studentShowcaseEnabled && (
-                    <option value="talent">Talento y procesos</option>
+                    <option value="talent">Talento</option>
                   )}
                 </select>
               </div>
@@ -386,6 +369,7 @@ const TalentMarketplace = () => {
                 className={`mp-search__filter-btn ${showFilters ? 'active' : ''}`}
                 onClick={() => setShowFilters(!showFilters)}
                 aria-label="Filtros avanzados"
+                aria-expanded={showFilters}
               >
                 <FaSlidersH />
               </button>
@@ -395,25 +379,25 @@ const TalentMarketplace = () => {
               <div className="mp-filters">
                 <div className="mp-filters__grid">
                   <div className="mp-filters__group">
-                    <label>Programa Académico</label>
+                    <label>Programa académico</label>
                     <select value={filters.programId} onChange={e => setFilters({ ...filters, programId: e.target.value })}>
                       <option value="">Todos los programas</option>
                       {programs.map(p => <option key={p._id} value={p._id}>{p.name}</option>)}
                     </select>
                   </div>
                   <div className="mp-filters__group">
-                    <label>Ciudad / Ubicación</label>
+                    <label>Ciudad / ubicación</label>
                     <input type="text" placeholder="Ej: Medellín" value={filters.location} onChange={e => setFilters({ ...filters, location: e.target.value })} />
                   </div>
                   {activeTab === 'jobs' && (
                     <div className="mp-filters__group">
-                      <label>Tipo de Vinculación</label>
+                      <label>Tipo de vinculación</label>
                       <select value={filters.jobType} onChange={e => setFilters({ ...filters, jobType: e.target.value })}>
                         <option value="">Todos</option>
-                        <option value="practica">Práctica Profesional</option>
+                        <option value="practica">Práctica profesional</option>
                         <option value="empleo">Empleo</option>
-                        <option value="freelance">Freelance / Tutoría</option>
-                        <option value="temporal">Temporal / Suplencia</option>
+                        <option value="freelance">Freelance / tutoría</option>
+                        <option value="temporal">Temporal / suplencia</option>
                       </select>
                     </div>
                   )}
@@ -460,7 +444,7 @@ const TalentMarketplace = () => {
                 </div>
                 {activeTab === 'talent' && (
                   <div className="mp-filters__emphasis">
-                    <label>Área de Énfasis</label>
+                    <label>Área de énfasis</label>
                     <div className="mp-filters__chips">
                       {emphasisOptions.map(em => (
                         <button
@@ -475,7 +459,7 @@ const TalentMarketplace = () => {
                   </div>
                 )}
                 <button className="mp-filters__apply" onClick={handleSearch}>
-                  Aplicar Filtros
+                  Aplicar filtros
                 </button>
               </div>
             )}
@@ -484,133 +468,10 @@ const TalentMarketplace = () => {
         </div>
       </section>
 
-      {/* ── STATS BAR ── */}
-      <section className="mp-stats">
-        <div className="mp-stats__inner">
-          <div className="mp-stats__item">
-            <FaUserGraduate className="mp-stats__icon" />
-            <div>
-              <strong>{stats.totalTalent || 0}+</strong>
-              <span>Egresados y Practicantes</span>
-            </div>
-          </div>
-          <div className="mp-stats__divider" />
-          <div className="mp-stats__item">
-            <FaBriefcase className="mp-stats__icon" />
-            <div>
-              <strong>{stats.totalJobs || 0}</strong>
-              <span>Oportunidades Activas</span>
-            </div>
-          </div>
-          <div className="mp-stats__divider" />
-          <div className="mp-stats__item">
-            <FaBuilding className="mp-stats__icon" />
-            <div>
-              <strong>{stats.totalOrgs || 0}</strong>
-              <span>Instituciones y Empresas</span>
-            </div>
-          </div>
-          <div className="mp-stats__divider" />
-          <div className="mp-stats__item">
-            <FaCheckCircle className="mp-stats__icon mp-stats__icon--green" />
-            <div>
-              <strong>100% Gratuito</strong>
-              <span>Para todos sin excepción</span>
-            </div>
-          </div>
-        </div>
-      </section>
 
       {/* ── MAIN CONTENT ── */}
       <div className="mp-content">
 
-        {/* BLOQUE DOS CAMINOS PARA COLEGIOS E INSTITUCIONES */}
-        <section className="mp-paths" aria-label="Dos caminos para colegios e instituciones">
-          <div className="mp-paths__header">
-            <h2>Dos caminos rápidos para rectores, colegios y entidades</h2>
-            <p>Elige la modalidad que mejor se ajuste a tu necesidad inmediata o de semestre.</p>
-          </div>
-          <div className="mp-paths__grid">
-            <article className="mp-paths__card mp-paths__card--fast">
-              <div className="mp-paths__tag"><FaBolt /> Vinculación inmediata</div>
-              <h3>1. Egresados, contratación directa o cobertura docente</h3>
-              <p>
-                Gestiona suplencias académicas, cobertura docente inmediata (24h), horas cátedra o vacantes de planta con
-                licenciados y profesionales verificados, <strong>sin trámites universitarios previos</strong>.
-              </p>
-              <div className="mp-paths__actions">
-                <a
-                  href={WHATSAPP_CONCIERGE_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mp-paths__btn mp-paths__btn--whatsapp"
-                >
-                  <FaWhatsapp /> Pedir por WhatsApp
-                </a>
-                {academicAndJobsEnabled && (
-                  <Link to="/jobs?urgent=true" className="mp-paths__btn mp-paths__btn--ghost">
-                    Ver cobertura docente (24h) <FaArrowRight />
-                  </Link>
-                )}
-              </div>
-            </article>
-
-            <article className="mp-paths__card mp-paths__card--academic">
-              <div className="mp-paths__tag"><FaGraduationCap /> Con respaldo académico</div>
-              <h3>2. Practicantes académicos (con o sin patrocinio)</h3>
-              <p>
-                Revisa procesos, planes de aula y evidencias reales de practicantes, realiza una
-                <strong> preselección ágil en Publientis</strong> y sigue nuestra guía paso a paso para
-                formalizar la carta o convenio con la facultad.
-              </p>
-              <div className="mp-paths__actions">
-                {academicAndJobsEnabled && (
-                  <Link to="/jobs?type=practica" className="mp-paths__btn mp-paths__btn--primary">
-                    Explorar prácticas <FaArrowRight />
-                  </Link>
-                )}
-                <Link to="/contacto" className="mp-paths__btn mp-paths__btn--ghost">
-                  Solicitar guía de convenio
-                </Link>
-              </div>
-            </article>
-          </div>
-        </section>
-
-        {/* ECOSISTEMA PRIVADO Y NO FORMAL EDUCATIVO */}
-        {academicAndJobsEnabled && (
-          <section className="mp-ecosystem" aria-label="Sector privado y no formal educativo">
-            <div className="mp-ecosystem__head">
-              <h3>Contratación directa en el sector privado y no formal educativo</h3>
-              <p>Explora vacantes y prácticas según el tipo de institución en Antioquia y Colombia:</p>
-            </div>
-            <div className="mp-ecosystem__chips">
-              {ENTITY_TYPE_OPTIONS.map((ent) => (
-                <Link
-                  key={ent.value}
-                  to={`/jobs?entityType=${ent.value}`}
-                  className="mp-ecosystem__chip"
-                >
-                  <FaBuilding /> {ent.label}
-                </Link>
-              ))}
-            </div>
-            <div className="mp-ecosystem__head" style={{ marginTop: '14px' }}>
-              <p style={{ marginBottom: '8px' }}>Facultades de Educación en Antioquia (catálogo inicial extensible):</p>
-            </div>
-            <div className="mp-ecosystem__chips">
-              {EDU_UNIVERSITY_OPTIONS.map((uni) => (
-                <Link
-                  key={uni.value}
-                  to={`/jobs?institution=${uni.value}`}
-                  className="mp-ecosystem__chip"
-                >
-                  <FaGraduationCap /> {uni.label}
-                </Link>
-              ))}
-            </div>
-          </section>
-        )}
 
         {loadError && (
           <div className="mp-error-banner" role="alert">
@@ -624,66 +485,18 @@ const TalentMarketplace = () => {
           </div>
         )}
 
-        {/* TALENT SECTION */}
-        {studentShowcaseEnabled && (
-        <section className="mp-section">
-          <div className="mp-section__header">
-            <div>
-              <h2 className="mp-section__title">
-                <FaUserGraduate className="mp-section__title-icon" />
-                {hasSearched && activeTab === 'talent' ? `${searchResults.length} resultado(s) — Talento` : 'Talento Disponible'}
-              </h2>
-              <p className="mp-section__sub">
-                Profesionales en formación y egresados listos para vincularse
-              </p>
-            </div>
-            {!hasSearched && (
-              <Link to="/jobs" className="mp-section__link">
-                Ver todos <FaArrowRight />
-              </Link>
-            )}
-          </div>
-
-          {contentLoading && !hasSearched ? (
-            <div className="mp-loading">
-              <div className="mp-spinner" /><span>Cargando talento...</span>
-            </div>
-          ) : searchLoading && hasSearched && activeTab === 'talent' ? (
-            <div className="mp-loading">
-              <div className="mp-spinner" /><span>Buscando...</span>
-            </div>
-          ) : displayTalent.length > 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {displayTalent.map(talent => (
-                <TalentoCard key={talent._id} talent={talent} />
-              ))}
-            </div>
-          ) : (
-            <div className="mp-empty">
-              <FaUserGraduate className="mp-empty__icon" />
-              <p>{hasSearched ? 'No se encontraron perfiles con esos criterios.' : 'Aún no hay perfiles disponibles. ¡Sé el primero en registrarte!'}</p>
-              {!user && <Link to="/sign-up?role=STUDENT" className="mp-empty__cta">Crear mi Perfil</Link>}
-            </div>
-          )}
-        </section>
-        )}
-
         {/* OPPORTUNITIES SECTION */}
         {academicAndJobsEnabled && (
         <section className="mp-section">
           <div className="mp-section__header">
             <div>
               <h2 className="mp-section__title">
-                <FaBriefcase className="mp-section__title-icon mp-section__title-icon--green" />
-                {hasSearched && activeTab === 'jobs' ? `${searchResults.length} resultado(s) — Oportunidades` : 'Oportunidades de Vinculación'}
+                {hasSearched && activeTab === 'jobs' ? `Oportunidades: ${searchResults.length} ${searchResults.length === 1 ? 'resultado' : 'resultados'}` : 'Empleos y prácticas'}
               </h2>
-              <p className="mp-section__sub">
-                Empleos, prácticas, voluntariados e investigación — para cualquier carrera
-              </p>
             </div>
             {!hasSearched && (
               <Link to="/jobs" className="mp-section__link">
-                Ver todas <FaArrowRight />
+                Ver todas
               </Link>
             )}
           </div>
@@ -704,11 +517,10 @@ const TalentMarketplace = () => {
             </div>
           ) : (
             <div className="mp-empty">
-              <FaBriefcase className="mp-empty__icon" />
               <p>{hasSearched ? 'No se encontraron oportunidades con esos criterios.' : 'Aún no hay oportunidades publicadas.'}</p>
               {(user?.role === 'ORGANIZATION' || !user) && (
                 <Link to={user ? '/jobs/create' : '/sign-up?role=ORGANIZATION'} className="mp-empty__cta">
-                  {user ? 'Publicar Oportunidad' : 'Registrar mi Institución'}
+                  {user ? 'Publicar oportunidad' : 'Registrar mi institución'}
                 </Link>
               )}
             </div>
@@ -716,92 +528,55 @@ const TalentMarketplace = () => {
         </section>
         )}
 
-        {/* HOW IT WORKS */}
-        <section className="mp-how">
-          <h2 className="mp-how__title">¿Cómo funciona Publientis?</h2>
-          <div className="mp-how__grid">
-            <div className="mp-how__card">
-              <div className="mp-how__step mp-how__step--blue">1</div>
-              <FaUserGraduate className="mp-how__icon" />
-              <h3>Crea tu Perfil</h3>
-              <p>Sube tu portafolio, certificaciones y experiencias. Tu universidad puede verificar tu perfil.</p>
+
+        {/* TALENT SECTION */}
+        {studentShowcaseEnabled && (
+        <section className="mp-section">
+          <div className="mp-section__header">
+            <div>
+              <h2 className="mp-section__title">
+                {hasSearched && activeTab === 'talent' ? `Talento: ${searchResults.length} ${searchResults.length === 1 ? 'resultado' : 'resultados'}` : 'Talento'}
+              </h2>
             </div>
-            <div className="mp-how__arrow" />
-            <div className="mp-how__card">
-              <div className="mp-how__step mp-how__step--indigo">2</div>
-              <FaSearch className="mp-how__icon" />
-              <h3>Conecta</h3>
-              <p>Empresas e instituciones te encuentran, o tú buscas oportunidades que se adaptan a tu perfil.</p>
-            </div>
-            <div className="mp-how__arrow" />
-            <div className="mp-how__card">
-              <div className="mp-how__step mp-how__step--green">3</div>
-              <FaHandshake className="mp-how__icon" />
-              <h3>Vincúlate</h3>
-              <p>Postúlate, recibe invitaciones directas y construye tu carrera con respaldo universitario.</p>
-            </div>
+            {!hasSearched && (
+              <Link to="/jobs" className="mp-section__link">
+                Ver todos
+              </Link>
+            )}
           </div>
+
+          {contentLoading && !hasSearched ? (
+            <div className="mp-loading">
+              <div className="mp-spinner" /><span>Cargando talento...</span>
+            </div>
+          ) : searchLoading && hasSearched && activeTab === 'talent' ? (
+            <div className="mp-loading">
+              <div className="mp-spinner" /><span>Buscando...</span>
+            </div>
+          ) : displayTalent.length > 0 ? (
+            <div className="mp-grid mp-grid--talent">
+              {displayTalent.map(talent => (
+                <TalentoCard key={talent._id} talent={talent} />
+              ))}
+            </div>
+          ) : (
+            <div className="mp-empty">
+              <p>{hasSearched ? 'No se encontraron perfiles con esos criterios.' : 'Aún no hay perfiles publicados.'}</p>
+              {!user && <Link to="/sign-up?role=STUDENT" className="mp-empty__cta">Crear mi perfil</Link>}
+            </div>
+          )}
         </section>
-
-        {/* FOR WHOM SECTION */}
-        <section className="mp-forwho">
-          <h2 className="mp-forwho__title">Un espacio para todo el ecosistema universitario</h2>
-          <div className="mp-forwho__grid">
-            <div className="mp-forwho__card mp-forwho__card--blue">
-              <FaGraduationCap className="mp-forwho__icon" />
-              <h3>Egresados</h3>
-              <ul>
-                <li><FaCheckCircle /> Publica tu portafolio profesional</li>
-                <li><FaCheckCircle /> Obtén verificación institucional</li>
-                <li><FaCheckCircle /> Recibe invitaciones directas</li>
-                <li><FaCheckCircle /> Descarga tu CV profesional en PDF</li>
-              </ul>
-              <Link to="/sign-up?role=STUDENT" className="mp-forwho__btn mp-forwho__btn--white">
-                Registrar mi perfil <FaArrowRight />
-              </Link>
-            </div>
-
-            <div className="mp-forwho__card mp-forwho__card--teal">
-              <FaBookOpen className="mp-forwho__icon" />
-              <h3>Practicantes</h3>
-              <ul>
-                <li><FaCheckCircle /> Prácticas con o sin patrocinio económico</li>
-                <li><FaCheckCircle /> Muestra tus procesos y evidencias reales</li>
-                <li><FaCheckCircle /> Con o sin convenio universitario</li>
-                <li><FaCheckCircle /> Seguimiento y evaluación de práctica</li>
-              </ul>
-              <Link to="/jobs?type=practica" className="mp-forwho__btn mp-forwho__btn--white">
-                Buscar práctica <FaArrowRight />
-              </Link>
-            </div>
-
-            <div className="mp-forwho__card mp-forwho__card--green">
-              <FaBuilding className="mp-forwho__icon" />
-              <h3>Empresas y Entidades</h3>
-              <ul>
-                <li><FaCheckCircle /> Revisa procesos y evidencias estudiantiles</li>
-                <li><FaCheckCircle /> Publica prácticas o empleo directo</li>
-                <li><FaCheckCircle /> Guarda candidatos y descarga su CV</li>
-                <li><FaCheckCircle /> Evalúa el desempeño post-práctica</li>
-              </ul>
-              <Link to={user?.role === 'ORGANIZATION' ? '/jobs/create' : '/sign-up?role=ORGANIZATION'} className="mp-forwho__btn mp-forwho__btn--white">
-                Publicar oportunidad <FaArrowRight />
-              </Link>
-            </div>
-          </div>
-        </section>
+        )}
 
         {/* COMMUNITY HINT — solo visible si el módulo social está activo */}
         {socialNetworkEnabled && (
           <section className="mp-community">
             <div className="mp-community__inner">
-              <FaUsers className="mp-community__icon" />
               <div>
-                <h3>Además, una comunidad académica activa</h3>
-                <p>Comparte publicaciones, proyectos, investigaciones y conecta con colegas de tu área.</p>
+                <h3>Comunidad académica</h3>
               </div>
               <Link to={user ? '/comunidad' : '/sign-up'} className="mp-community__btn">
-                <FaLightbulb /> Explorar Comunidad
+                Explorar comunidad
               </Link>
             </div>
           </section>

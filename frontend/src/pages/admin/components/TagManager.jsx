@@ -28,7 +28,6 @@ const TagManager = ({ tags, onAddTag, onDeleteTag }) => {
     <section className="tag-manager">
       <div className="tag-manager__header">
         <h2>Tags de especialidad</h2>
-        <p>Crea o elimina etiquetas que luego podrán usar los estudiantes en su perfil.</p>
       </div>
 
       <form className="tag-manager__form" onSubmit={handleSubmit}>

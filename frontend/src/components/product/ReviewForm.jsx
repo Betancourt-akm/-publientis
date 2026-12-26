@@ -154,7 +154,7 @@ const ReviewForm = ({ productId, productName, onSuccess }) => {
                 key={star}
                 type="button"
                 onClick={() => handleRatingClick(star)}
-                className="text-3xl transition-transform hover:scale-110"
+                className="text-3xl transition-transform "
               >
                 {star <= formData.rating ? (
                   <FaStar className="text-yellow-500" />

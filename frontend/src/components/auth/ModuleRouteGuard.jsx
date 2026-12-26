@@ -39,8 +39,7 @@ const ModuleRouteGuard = ({ flag, moduleName, redirectTo = null, children }) => 
           <span className="module-guard-badge">Módulo en pausa</span>
           <h1 className="module-guard-title">{label} no está activo actualmente</h1>
           <p className="module-guard-text">
-            La administración de Publientis mantiene esta sección desactivada temporalmente
-            para enfocar la plataforma en prácticas académicas, empleabilidad y procesos estudiantiles.
+            Esta sección está desactivada por ahora.
           </p>
           <div className="module-guard-actions">
             <Link to="/jobs" className="module-guard-btn module-guard-btn--primary">

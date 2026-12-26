@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
-import { FaChartLine, FaUserGraduate, FaCheckCircle, FaClock, FaBriefcase, FaCalendar, FaDownload } from 'react-icons/fa';
+import { FaDownload } from 'react-icons/fa';
 import EmploymentFunnel from '../../../components/charts/EmploymentFunnel';
 import axiosInstance from '../../../utils/axiosInstance';
 import './EmployabilityDashboard.css';
@@ -105,14 +105,12 @@ const EmployabilityDashboard = () => {
     <div className="employability-dashboard">
       <div className="dashboard-header">
         <div className="header-content">
-          <FaChartLine className="header-icon" />
           <div>
-            <h1>Dashboard de Empleabilidad</h1>
-            <p>Métricas y análisis para acreditación de alta calidad</p>
+            <h1>Empleabilidad</h1>
           </div>
         </div>
         <button className="export-button" onClick={handleExportPDF}>
-          <FaDownload /> Exportar Informe
+          <FaDownload /> Exportar informe
         </button>
       </div>
 
@@ -120,61 +118,43 @@ const EmployabilityDashboard = () => {
       {kpis && (
         <div className="kpis-grid">
           <div className="kpi-card">
-            <div className="kpi-icon students">
-              <FaUserGraduate />
-            </div>
             <div className="kpi-content">
-              <span className="kpi-label">Estudiantes Activos</span>
+              <span className="kpi-label">Estudiantes activos</span>
               <span className="kpi-value">{kpis.totalStudents}</span>
             </div>
           </div>
 
           <div className="kpi-card">
-            <div className="kpi-icon placed">
-              <FaCheckCircle />
-            </div>
             <div className="kpi-content">
-              <span className="kpi-label">Vinculados Exitosamente</span>
+              <span className="kpi-label">Vinculados exitosamente</span>
               <span className="kpi-value">{kpis.totalPlaced}</span>
             </div>
           </div>
 
           <div className="kpi-card highlight">
-            <div className="kpi-icon rate">
-              <FaChartLine />
-            </div>
             <div className="kpi-content">
-              <span className="kpi-label">Tasa de Empleabilidad</span>
+              <span className="kpi-label">Tasa de empleabilidad</span>
               <span className="kpi-value">{kpis.employabilityRate}%</span>
             </div>
           </div>
 
           <div className="kpi-card">
-            <div className="kpi-icon time">
-              <FaClock />
-            </div>
             <div className="kpi-content">
-              <span className="kpi-label">Tiempo Promedio</span>
+              <span className="kpi-label">Tiempo promedio</span>
               <span className="kpi-value">{kpis.avgTimeToPlacement} días</span>
             </div>
           </div>
 
           <div className="kpi-card">
-            <div className="kpi-icon offers">
-              <FaBriefcase />
-            </div>
             <div className="kpi-content">
-              <span className="kpi-label">Ofertas Activas</span>
+              <span className="kpi-label">Ofertas activas</span>
               <span className="kpi-value">{kpis.activeOffers}</span>
             </div>
           </div>
 
           <div className="kpi-card">
-            <div className="kpi-icon applications">
-              <FaCalendar />
-            </div>
             <div className="kpi-content">
-              <span className="kpi-label">Postulaciones este Mes</span>
+              <span className="kpi-label">Postulaciones este mes</span>
               <span className="kpi-value">{kpis.applicationsThisMonth}</span>
             </div>
           </div>
@@ -187,16 +167,16 @@ const EmployabilityDashboard = () => {
       {/* Línea de tiempo de vinculaciones */}
       {timeline.length > 0 && (
         <div className="timeline-chart">
-          <h3>Vinculaciones por Mes (Últimos 12 meses)</h3>
+          <h3>Vinculaciones por mes (Últimos 12 meses)</h3>
           <ResponsiveContainer width="100%" height={300}>
             <LineChart data={timeline} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-              <XAxis dataKey="month" tick={{ fill: '#64748b', fontSize: 12 }} />
-              <YAxis tick={{ fill: '#64748b', fontSize: 12 }} />
+              <CartesianGrid strokeDasharray="3 3" stroke="#DFE3EA" />
+              <XAxis dataKey="month" tick={{ fill: '#5B6579', fontSize: 12 }} />
+              <YAxis tick={{ fill: '#5B6579', fontSize: 12 }} />
               <Tooltip
                 contentStyle={{
                   backgroundColor: 'white',
-                  border: '1px solid #e2e8f0',
+                  border: '1px solid #DFE3EA',
                   borderRadius: '0.5rem',
                   padding: '0.75rem'
                 }}
@@ -219,12 +199,12 @@ const EmployabilityDashboard = () => {
       {/* Ranking de programas académicos */}
       {programStats.length > 0 && (
         <div className="programs-ranking">
-          <h3>Ranking de Programas Académicos por Empleabilidad</h3>
+          <h3>Ranking de programas académicos por empleabilidad</h3>
           <div className="programs-table">
             <div className="table-header">
               <span>Programa</span>
               <span>Facultad</span>
-              <span>Total Estudiantes</span>
+              <span>Total estudiantes</span>
               <span>Vinculados</span>
               <span>Tasa</span>
               <span>Tiempo Prom.</span>
@@ -251,7 +231,7 @@ const EmployabilityDashboard = () => {
       {/* Top instituciones */}
       {topInstitutions.length > 0 && (
         <div className="top-institutions">
-          <h3>Instituciones con Más Contrataciones</h3>
+          <h3>Instituciones con más contrataciones</h3>
           <div className="institutions-grid">
             {topInstitutions.map((institution, index) => (
               <div key={index} className="institution-card">
@@ -269,21 +249,6 @@ const EmployabilityDashboard = () => {
           </div>
         </div>
       )}
-
-      {/* Nota para acreditación */}
-      <div className="accreditation-note">
-        <h4>📋 Uso para Acreditación</h4>
-        <p>
-          Estos datos proporcionan evidencia cuantitativa del seguimiento a egresados y la
-          pertinencia de los programas académicos, requisitos clave para procesos de acreditación
-          de alta calidad ante el CNA (Consejo Nacional de Acreditación).
-        </p>
-        <ul>
-          <li>Tasa de empleabilidad: indicador de pertinencia del programa</li>
-          <li>Tiempo de vinculación: efectividad de la formación pedagógica</li>
-          <li>Seguimiento continuo: demostración de acompañamiento institucional</li>
-        </ul>
-      </div>
     </div>
   );
 };

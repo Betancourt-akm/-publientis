@@ -19,7 +19,7 @@ const EngagementModal = ({ actionType, customMessage, onRegister, onLogin, onClo
       case 'view':
         return {
           icon: <FaUserGraduate className="modal-main-icon" />,
-          title: '¡Descubre el Talento Universitario Completo!',
+          title: '¡Descubre el talento universitario completo!',
           message: customMessage || 'Accede al perfil completo, portafolio, certificados y experiencia profesional de este egresado. Conecta con el mejor talento universitario.',
           benefits: [
             'Ver portafolio profesional completo',
@@ -45,7 +45,7 @@ const EngagementModal = ({ actionType, customMessage, onRegister, onLogin, onClo
       case 'save':
         return {
           icon: <FaStar className="modal-main-icon" />,
-          title: 'Guarda tus Candidatos Favoritos',
+          title: 'Guarda tus candidatos favoritos',
           message: customMessage || 'Crea listas personalizadas de talento, agrega notas y organiza tu proceso de contratación.',
           benefits: [
             'Guardar candidatos con notas',
@@ -58,7 +58,7 @@ const EngagementModal = ({ actionType, customMessage, onRegister, onLogin, onClo
       case 'download':
         return {
           icon: <FaRocket className="modal-main-icon" />,
-          title: 'Descarga CV Profesionales',
+          title: 'Descarga CV profesionales',
           message: customMessage || 'Accede a currículums pedagógicos en formato institucional listos para descargar.',
           benefits: [
             'CV con formato profesional',
@@ -71,7 +71,7 @@ const EngagementModal = ({ actionType, customMessage, onRegister, onLogin, onClo
       default:
         return {
           icon: <FaBuilding className="modal-main-icon" />,
-          title: 'Únete a la Red de Vinculación Pedagógica',
+          title: 'Únete a la Red de vinculación pedagógica',
           message: customMessage || 'Regístrate para acceder a todas las funcionalidades de Publientis y conectar con talento e instituciones.',
           benefits: [
             'Acceso completo a perfiles',
@@ -113,7 +113,7 @@ const EngagementModal = ({ actionType, customMessage, onRegister, onLogin, onClo
         <div className="engagement-modal-actions">
           <button className="action-button primary" onClick={onRegister}>
             <FaRocket />
-            Crear Cuenta Gratis
+            Crear cuenta gratis
           </button>
           <button className="action-button secondary" onClick={onLogin}>
             Ya tengo cuenta

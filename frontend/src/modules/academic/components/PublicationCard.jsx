@@ -1,6 +1,6 @@
 import React, { useContext, useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { FaHeart, FaRegHeart, FaComment, FaShare, FaEllipsisH, FaEdit, FaTrash, FaTimes, FaSpinner, FaBookmark, FaRegBookmark } from 'react-icons/fa';
+import { FaHeart, FaRegHeart, FaComment, FaEllipsisH, FaEdit, FaTrash, FaTimes, FaSpinner, FaBookmark, FaRegBookmark } from 'react-icons/fa';
 import { Context } from '../../../context';
 import axiosInstance from '../../../utils/axiosInstance';
 
@@ -124,7 +124,7 @@ const PublicationCard = ({ publication, onLike, onDelete, onUpdate, showActions 
                 className="w-10 h-10 rounded-full hover:opacity-90 transition-opacity"
               />
             ) : (
-              <div className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center text-white font-semibold">
+              <div className="w-10 h-10 rounded-full bg-blue-500 flex items-center justify-center text-white font-semibold">
                 {publication.authorId?.name?.charAt(0) || 'U'}
               </div>
             )}

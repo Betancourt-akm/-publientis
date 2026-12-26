@@ -66,7 +66,7 @@ const VerticalCardProduct = ({ category, heading }) => {
                                 <div className="h-40 bg-gray-100 flex items-center justify-center rounded-t-md overflow-hidden relative">
                                     <img
                                         src={product.productImage[0]}
-                                        className="object-cover h-full w-full transform hover:scale-105 transition-transform duration-300"
+                                        className="object-cover h-full w-full transform transition-transform duration-300"
                                         alt={product.productName || 'Imagen del Producto'}
                                     />
                                     {/* Botón de favoritos */}
@@ -91,7 +91,7 @@ const VerticalCardProduct = ({ category, heading }) => {
                                                 className="go-to-cart-btn bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-md text-sm font-medium transition-colors duration-200 flex items-center gap-2"
                                                 onClick={(e) => e.stopPropagation()}
                                             >
-                                                🛒 Ir al Carrito
+                                                Ir al Carrito
                                             </Link>
                                         ) : (
                                             <button

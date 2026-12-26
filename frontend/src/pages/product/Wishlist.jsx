@@ -157,7 +157,7 @@ const Wishlist = () => {
           </p>
           <Link
             to="/login"
-            className="bg-[#1F3C88] text-white px-6 py-3 rounded-lg hover:bg-[#162D66] transition-colors font-medium"
+            className="bg-[#1F3C88] text-white px-6 py-3 rounded-lg hover:bg-[#0E1B3F] transition-colors font-medium"
           >
             Iniciar Sesión
           </Link>
@@ -201,7 +201,7 @@ const Wishlist = () => {
       <div className="max-w-7xl mx-auto px-4 py-8">
         {loading && wishlistItems.length === 0 ? (
           <div className="flex justify-center items-center py-20">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#F2B705]"></div>
+            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#1F3C88]"></div>
           </div>
         ) : wishlistItems.length === 0 ? (
           <div className="text-center py-20">
@@ -214,7 +214,7 @@ const Wishlist = () => {
             </p>
             <Link
               to="/productos"
-              className="bg-[#1F3C88] text-white px-6 py-3 rounded-lg hover:bg-[#162D66] transition-colors font-medium inline-block"
+              className="bg-[#1F3C88] text-white px-6 py-3 rounded-lg hover:bg-[#0E1B3F] transition-colors font-medium inline-block"
             >
               Explorar Productos
             </Link>
@@ -238,7 +238,7 @@ const Wishlist = () => {
                         <img
                           src={product.images?.[0] || '/placeholder-product.jpg'}
                           alt={product.name}
-                          className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
+                          className="w-full h-48 object-cover group-transition-transform duration-300"
                         />
                       </Link>
                       
@@ -267,7 +267,7 @@ const Wishlist = () => {
                     {/* Product Info */}
                     <div className="p-4">
                       <div className="mb-2">
-                        <span className="text-xs text-[#1F3C88] font-medium bg-[#FFF9E6] px-2 py-1 rounded">
+                        <span className="text-xs text-[#1F3C88] font-medium bg-[#F6F7F9] px-2 py-1 rounded">
                           {product.category}
                         </span>
                       </div>
@@ -324,7 +324,7 @@ const Wishlist = () => {
                       {/* Add to Cart Button */}
                       <button
                         onClick={() => addToCart(product._id)}
-                        className="w-full bg-[#F2B705] text-white py-2 px-4 rounded-lg hover:bg-[#d9a305] transition-colors font-medium flex items-center justify-center space-x-2"
+                        className="w-full bg-[#1F3C88] text-white py-2 px-4 rounded-lg hover:bg-[#4A5366] transition-colors font-medium flex items-center justify-center space-x-2"
                       >
                         <FaShoppingCart />
                         <span>Agregar al Carrito</span>

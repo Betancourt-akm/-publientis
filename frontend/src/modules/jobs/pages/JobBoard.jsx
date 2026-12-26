@@ -1,29 +1,11 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useSelector } from 'react-redux';
-import {
-  FaBriefcase,
-  FaMapMarkerAlt,
-  FaClock,
-  FaSearch,
-  FaFilter,
-  FaBuilding,
-  FaMoneyBillWave,
-  FaGraduationCap,
-  FaLaptopHouse,
-  FaHandshake,
-  FaCheckCircle,
-  FaCalendarAlt,
-  FaBell,
-  FaTrash,
-  FaBolt
-} from 'react-icons/fa';
+import { FaMapMarkerAlt, FaSearch, FaFilter, FaCheckCircle, FaBell, FaTrash } from 'react-icons/fa';
 import axiosInstance from '../../../utils/axiosInstance';
 import {
   CAREER_STAGE_OPTIONS,
-  CAREER_STAGE_SHORT,
   ENTITY_TYPE_OPTIONS,
-  ENTITY_TYPE_LABELS,
   EDU_UNIVERSITY_OPTIONS
 } from '../../../common/eduTaxonomy';
 import jobService from '../services/jobService';
@@ -50,12 +32,12 @@ const FACULTIES = [
 const getJobBadge = (job) => {
   if (job.type === 'practica') {
     if (job.compensation?.type === 'remunerada') {
-      return { label: 'Práctica Patrocinada', modifier: 'sponsored' };
+      return { label: 'Práctica con patrocinio', modifier: 'sponsored' };
     }
-    return { label: 'Práctica Académica', modifier: 'practica' };
+    return { label: 'Práctica académica', modifier: 'practica' };
   }
   if (job.type === 'empleo') {
-    return { label: 'Empleo Directo', modifier: 'empleo' };
+    return { label: 'Empleo directo', modifier: 'empleo' };
   }
   if (job.type === 'voluntariado') {
     return { label: 'Voluntariado', modifier: 'voluntariado' };
@@ -68,12 +50,12 @@ const getJobBadge = (job) => {
 
 const formatCompensation = (job) => {
   const comp = job.compensation;
-  if (!comp) return 'Apoyo / salario a convenir';
+  if (!comp) return 'A convenir';
   if (comp.type === 'no_remunerada') {
     return job.type === 'practica' ? 'Práctica sin patrocinio' : 'No remunerada';
   }
   if (comp.type === 'por_definir') {
-    return 'Apoyo / salario a convenir';
+    return 'A convenir';
   }
   if (comp.amount > 0) {
     const formatted = new Intl.NumberFormat('es-CO', {
@@ -81,22 +63,9 @@ const formatCompensation = (job) => {
       currency: comp.currency || 'COP',
       maximumFractionDigits: 0
     }).format(comp.amount);
-    return job.type === 'practica' ? `Apoyo: ${formatted}` : `Salario: ${formatted}`;
+    return formatted;
   }
   return job.type === 'practica' ? 'Con apoyo económico' : 'Remunerada';
-};
-
-const formatRelativeDate = (dateStr) => {
-  if (!dateStr) return '';
-  const diffMs = Date.now() - new Date(dateStr).getTime();
-  const hours = Math.floor(diffMs / (1000 * 60 * 60));
-  if (hours < 1) return 'Publicada hace unos minutos';
-  if (hours < 24) return `Hace ${hours} hora${hours > 1 ? 's' : ''}`;
-  const days = Math.floor(hours / 24);
-  if (days === 1) return 'Hace 1 día';
-  if (days < 30) return `Hace ${days} días`;
-  const months = Math.floor(days / 30);
-  return `Hace ${months} mes${months > 1 ? 'es' : ''}`;
 };
 
 const JobBoard = () => {
@@ -310,23 +279,6 @@ const JobBoard = () => {
     setSearchParams({});
   };
 
-  const getTypeIcon = (jobType) => {
-    switch (jobType) {
-      case 'practica': return <FaGraduationCap />;
-      case 'empleo': return <FaBriefcase />;
-      case 'voluntariado': return <FaBuilding />;
-      case 'investigacion': return <FaSearch />;
-      default: return <FaBriefcase />;
-    }
-  };
-
-  const getModalityIcon = (mod) => {
-    switch (mod) {
-      case 'remoto': return <FaLaptopHouse />;
-      default: return <FaMapMarkerAlt />;
-    }
-  };
-
   const getDaysRemaining = (deadline) => {
     if (!deadline) return null;
     const days = Math.ceil((new Date(deadline) - new Date()) / (1000 * 60 * 60 * 24));
@@ -341,17 +293,12 @@ const JobBoard = () => {
   return (
     <div className="job-board">
       <SEO
-        title="Prácticas y Empleos"
+        title="Prácticas y empleos"
         description="Encuentra prácticas académicas (con o sin patrocinio económico) y empleos directos para estudiantes y egresados en Publientis"
       />
 
       <header className="job-board__header">
-        <h1 className="job-board__title">
-          <FaBriefcase /> Prácticas y Empleos
-        </h1>
-        <p className="job-board__subtitle">
-          Explora prácticas académicas (con o sin patrocinio económico) y vinculación laboral directa
-        </p>
+        <h1 className="job-board__title">Prácticas y empleos</h1>
       </header>
 
       {/* Barra de búsqueda dual */}
@@ -360,7 +307,8 @@ const JobBoard = () => {
           <FaSearch className="job-board__search-icon" />
           <input
             type="text"
-            placeholder="Cargo, habilidad, programa académico o palabra clave..."
+            placeholder="Cargo o área"
+            aria-label="Qué buscas"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             className="job-board__search-input"
@@ -370,7 +318,8 @@ const JobBoard = () => {
           <FaMapMarkerAlt className="job-board__search-icon" />
           <input
             type="text"
-            placeholder="Ciudad o departamento..."
+            placeholder="Ciudad"
+            aria-label="Ciudad o departamento"
             value={location}
             onChange={(e) => setLocation(e.target.value)}
             className="job-board__search-input"
@@ -381,6 +330,7 @@ const JobBoard = () => {
           type="button"
           className="job-board__filter-btn"
           onClick={() => setShowFilters(!showFilters)}
+          aria-expanded={showFilters}
         >
           <FaFilter /> Filtros{activeFilterCount > 0 ? ` (${activeFilterCount})` : ''}
         </button>
@@ -400,28 +350,28 @@ const JobBoard = () => {
           className={`job-board__chip job-board__chip--urgent ${urgent ? 'job-board__chip--active' : ''}`}
           onClick={() => applyQuickFilter({ type: '', sponsorship: '', urgent: !urgent })}
         >
-          <FaBolt /> Suplencias Académicas (24h)
+          Suplencias
         </button>
         <button
           type="button"
           className={`job-board__chip ${type === 'practica' && sponsorship === 'patrocinada' ? 'job-board__chip--active' : ''}`}
           onClick={() => applyQuickFilter({ type: 'practica', sponsorship: 'patrocinada', urgent: false })}
         >
-          Práctica Patrocinada
+          Práctica pagada
         </button>
         <button
           type="button"
           className={`job-board__chip ${type === 'practica' && sponsorship === 'sin_patrocinio' ? 'job-board__chip--active' : ''}`}
           onClick={() => applyQuickFilter({ type: 'practica', sponsorship: 'sin_patrocinio', urgent: false })}
         >
-          Práctica sin patrocinio
+          Práctica sin pago
         </button>
         <button
           type="button"
           className={`job-board__chip ${type === 'empleo' ? 'job-board__chip--active' : ''}`}
           onClick={() => applyQuickFilter({ type: 'empleo', sponsorship: '', urgent: false })}
         >
-          Empleo Directo
+          Empleo
         </button>
         <button
           type="button"
@@ -439,14 +389,14 @@ const JobBoard = () => {
             <label>Tipo de vinculación</label>
             <select value={type} onChange={(e) => setType(e.target.value)}>
               <option value="">Todos</option>
-              <option value="practica">Práctica Académica</option>
-              <option value="empleo">Empleo Directo</option>
+              <option value="practica">Práctica académica</option>
+              <option value="empleo">Empleo directo</option>
               <option value="voluntariado">Voluntariado</option>
               <option value="investigacion">Investigación</option>
             </select>
           </div>
           <div className="job-board__filter-group">
-            <label>Patrocinio / Apoyo</label>
+            <label>Patrocinio / apoyo</label>
             <select value={sponsorship} onChange={(e) => setSponsorship(e.target.value)}>
               <option value="">Cualquiera</option>
               <option value="patrocinada">Con patrocinio / remunerada</option>
@@ -525,7 +475,7 @@ const JobBoard = () => {
             onClick={handleSaveAlert}
             disabled={savingAlert}
           >
-            <FaBell /> {savingAlert ? 'Guardando...' : 'Crear alerta con estos filtros'}
+            <FaBell /> {savingAlert ? 'Guardando' : 'Crear alerta con estos filtros'}
           </button>
           {user?._id && alerts.length > 0 && (
             <button
@@ -603,9 +553,8 @@ const JobBoard = () => {
         </div>
       ) : !errorMsg && jobs.length === 0 ? (
         <div className="job-board__empty">
-          <FaBriefcase className="job-board__empty-icon" />
-          <h3>No hay ofertas disponibles con estos filtros</h3>
-          <p>Prueba ampliando la búsqueda o limpiando los filtros activos</p>
+          <h3>Sin resultados</h3>
+          <p>Prueba con menos filtros.</p>
           {activeFilterCount > 0 && (
             <button type="button" className="job-board__clear-filters" onClick={clearFilters}>
               Ver todas las oportunidades
@@ -617,11 +566,7 @@ const JobBoard = () => {
           {jobs.map((job) => {
             const badge = getJobBadge(job);
             const compText = formatCompensation(job);
-            const relDate = formatRelativeDate(job.createdAt);
             const isVerified = job.organization?.profileStatus === 'verified';
-            const programs = job.targetPrograms || [];
-            const stageTag = CAREER_STAGE_SHORT[job.targetStage] || '';
-            const entityTag = ENTITY_TYPE_LABELS[job.organizationType || job.organization?.organizationType] || '';
 
             return (
               <article
@@ -634,15 +579,15 @@ const JobBoard = () => {
               >
                 <div className="job-card__header">
                   <span className={`job-card__type job-card__type--${badge.modifier}`}>
-                    {getTypeIcon(job.type)} {badge.label}
+                    {badge.label}
                   </span>
                   {job.isUrgentReplacement && (
                     <span className="job-card__urgent-badge">
-                      <FaBolt /> Cobertura 24h
+                      Suplencia
                     </span>
                   )}
                   <span className="job-card__modality">
-                    {getModalityIcon(job.modality)} {MODALITY_LABELS[job.modality] || job.modality}
+                    {MODALITY_LABELS[job.modality] || job.modality}
                   </span>
                 </div>
 
@@ -657,19 +602,17 @@ const JobBoard = () => {
                         navigate(`/empresa/${job.organization._id}`);
                       }
                     }}
-                    style={job.organization?._id ? { cursor: 'pointer', textDecoration: 'underline' } : undefined}
                     title={job.organization?._id ? 'Ver ficha pública de la empresa' : undefined}
                   >
-                    <FaBuilding />
                     <span>{job.organization?.name || 'Organización'}</span>
                   </div>
                   {job.university ? (
                     <span className="job-card__trust-badge job-card__trust-badge--agreement">
-                      <FaHandshake /> Con convenio
+                      Con convenio
                     </span>
                   ) : isVerified ? (
                     <span className="job-card__trust-badge job-card__trust-badge--verified">
-                      <FaCheckCircle /> Verificada
+                      <FaCheckCircle role="img" aria-label="Institución verificada" title="Institución verificada" />
                     </span>
                   ) : null}
                 </div>
@@ -677,7 +620,6 @@ const JobBoard = () => {
                 <div className="job-card__meta-grid">
                   {job.location?.city && (
                     <div className="job-card__location">
-                      <FaMapMarkerAlt />
                       <span>
                         {job.location.city}
                         {job.location.state ? `, ${job.location.state}` : ''}
@@ -685,45 +627,16 @@ const JobBoard = () => {
                     </div>
                   )}
                   <div className="job-card__compensation">
-                    <FaMoneyBillWave />
                     <span>{compText}</span>
                   </div>
                 </div>
 
-                <p className="job-card__description">
-                  {job.description?.length > 130
-                    ? `${job.description.substring(0, 130)}...`
-                    : job.description}
-                </p>
-
-                {(stageTag || entityTag || programs.length > 0 || job.targetFaculties?.length > 0) && (
-                  <div className="job-card__faculties">
-                    {entityTag && <span className="job-card__entity-tag">{entityTag}</span>}
-                    {stageTag && <span className="job-card__stage-tag">{stageTag}</span>}
-                    {programs.slice(0, 2).map((p) => (
-                      <span key={p._id || p} className="job-card__program-tag">
-                        {typeof p === 'object' ? p.name : p}
-                      </span>
-                    ))}
-                    {programs.length === 0 &&
-                      job.targetFaculties.slice(0, 3).map((f) => (
-                        <span key={f} className="job-card__faculty-tag">{f}</span>
-                      ))}
-                  </div>
-                )}
-
                 <div className="job-card__footer">
-                  <span className="job-card__published">
-                    <FaCalendarAlt /> {relDate || 'Reciente'}
-                  </span>
                   {job.applicationDeadline && (
                     <span className="job-card__deadline">
-                      <FaClock /> {getDaysRemaining(job.applicationDeadline)}
+                      {getDaysRemaining(job.applicationDeadline)}
                     </span>
                   )}
-                  <span className="job-card__slots">
-                    {job.slots} vacante{job.slots !== 1 ? 's' : ''}
-                  </span>
                 </div>
               </article>
             );

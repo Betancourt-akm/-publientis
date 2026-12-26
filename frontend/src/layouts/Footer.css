@@ -1,9 +1,8 @@
 /* Estilos generales del footer */
 .footer {
-  background-color: #1e1f23; /* color de fondo oscuro */
-  color: #ffffff;           /* texto en blanco */
+  background-color: var(--gray-900); /* color de fondo oscuro */
+  color: #fff;           /* texto en blanco */
   padding: 40px 0;
-  font-family: sans-serif;
 }
 
 /* Contenedor principal para acomodar columnas */
@@ -26,13 +25,13 @@
 /* Logo o nombre de la empresa */
 .footer-logo {
   font-size: 1.8rem;
-  font-weight: bold;
+  font-weight: 600;
   margin-bottom: 15px;
 }
 
 /* Texto descriptivo en la columna izquierda */
 .footer-left p {
-  color: #ccc;
+  color: var(--gray-300);
   line-height: 1.6;
   max-width: 300px;
 }
@@ -42,7 +41,6 @@
 .footer-right h3 {
   font-size: 1.2rem;
   margin-bottom: 15px;
-  text-transform: uppercase;
 }
 
 /* Lista de enlaces en la columna central */
@@ -57,7 +55,7 @@
 }
 
 .footer-center ul li a {
-  color: #ccc;
+  color: var(--gray-300);
   text-decoration: none;
 }
 
@@ -67,7 +65,7 @@
 
 /* Sección de suscripción */
 .footer-right p {
-  color: #ccc;
+  color: var(--gray-300);
   margin-bottom: 15px;
   max-width: 300px;
 }
@@ -81,7 +79,6 @@
   padding: 8px;
   border: none;
   border-radius: 4px 0 0 4px;
-  outline: none;
   font-size: 1rem;
 }
 
@@ -89,23 +86,23 @@
   padding: 8px 16px;
   border: none;
   border-radius: 0 4px 4px 0;
-  background-color: #007bff;
+  background-color: var(--ink-600);
   color: #fff;
   cursor: pointer;
   font-size: 1rem;
 }
 
 .footer-subscribe button:hover {
-  background-color: #0056b3;
+  background-color: var(--ink-800);
 }
 
 /* Sección inferior (copyright) */
 .footer-bottom {
   margin-top: 40px;
-  border-top: 1px solid #333;
+  border-top: 1px solid var(--gray-800);
   padding-top: 20px;
   text-align: center;
-  color: #ccc;
+  color: var(--gray-300);
 }
 
 /* Responsivo para pantallas pequeñas */

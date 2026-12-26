@@ -105,14 +105,14 @@ const TrackOrder = () => {
 
   const getStatusBadge = (status) => {
     const statusConfig = {
-      'Pendiente': { color: 'bg-yellow-100 text-yellow-800', icon: '⏳' },
-      'Procesando': { color: 'bg-blue-100 text-blue-800', icon: '⚙️' },
-      'Enviado': { color: 'bg-purple-100 text-purple-800', icon: '🚚' },
-      'Entregado': { color: 'bg-green-100 text-green-800', icon: '✅' },
-      'Cancelado': { color: 'bg-red-100 text-red-800', icon: '❌' },
+      'Pendiente': { color: 'bg-yellow-100 text-yellow-800', icon: '' },
+      'Procesando': { color: 'bg-blue-100 text-blue-800', icon: '' },
+      'Enviado': { color: 'bg-purple-100 text-purple-800', icon: '' },
+      'Entregado': { color: 'bg-green-100 text-green-800', icon: '' },
+      'Cancelado': { color: 'bg-red-100 text-red-800', icon: '' },
     };
 
-    const config = statusConfig[status] || { color: 'bg-gray-100 text-gray-800', icon: '📦' };
+    const config = statusConfig[status] || { color: 'bg-gray-100 text-gray-800', icon: '' };
 
     return (
       <span className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold ${config.color}`}>
@@ -174,7 +174,7 @@ const TrackOrder = () => {
           </form>
 
           <div className="mt-4 text-sm text-gray-500">
-            <p>💡 <strong>Tip:</strong> El número de orden lo encuentras en el email de confirmación</p>
+            <p><strong>Tip:</strong> El número de orden lo encuentras en el email de confirmación</p>
           </div>
         </div>
 
@@ -182,7 +182,7 @@ const TrackOrder = () => {
         {error && !loading && (
           <div className="bg-red-50 border border-red-200 rounded-lg p-6 mb-8">
             <div className="flex items-start gap-3">
-              <div className="flex-shrink-0 text-red-500 text-2xl">❌</div>
+              <div className="flex-shrink-0 text-red-500 text-2xl"></div>
               <div>
                 <h3 className="text-lg font-semibold text-red-800 mb-1">
                   No se pudo encontrar el pedido
@@ -223,7 +223,7 @@ const TrackOrder = () => {
                       <FaBox className="text-blue-600 text-2xl" />
                       <div>
                         <p className="text-sm font-medium text-blue-900">Número de Seguimiento</p>
-                        <p className="text-lg font-bold text-blue-700 tracking-wide">
+                        <p className="text-lg font-bold text-blue-700 ">
                           {trackingData.order.trackingNumber}
                         </p>
                       </div>
@@ -257,12 +257,12 @@ const TrackOrder = () => {
                       </p>
                       {trackingData.tracking.currentLocation && (
                         <p className="text-sm text-purple-700 mt-1">
-                          📍 {trackingData.tracking.currentLocation}
+                          {trackingData.tracking.currentLocation}
                         </p>
                       )}
                       {trackingData.tracking.estimatedDelivery && (
                         <p className="text-sm text-purple-600 mt-2">
-                          🕐 Entrega estimada: {new Date(trackingData.tracking.estimatedDelivery).toLocaleDateString('es-CO', {
+                          Entrega estimada: {new Date(trackingData.tracking.estimatedDelivery).toLocaleDateString('es-CO', {
                             weekday: 'long',
                             year: 'numeric',
                             month: 'long',
@@ -297,7 +297,7 @@ const TrackOrder = () => {
             {/* Timeline Card */}
             <div className="bg-white rounded-lg shadow-md p-6">
               <h3 className="text-xl font-bold text-gray-900 mb-6 flex items-center gap-2">
-                <span className="text-2xl">📋</span>
+                <span className="text-2xl"></span>
                 Historial del Pedido
               </h3>
               <OrderTimeline timeline={trackingData.timeline} />
@@ -314,7 +314,7 @@ const TrackOrder = () => {
                   href="mailto:soporte@publientis.online"
                   className="inline-flex items-center gap-2 px-4 py-2 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors text-sm font-medium"
                 >
-                  📧 Enviar Email
+                  Enviar Email
                 </a>
                 <a
                   href="https://wa.me/573001234567"
@@ -322,7 +322,7 @@ const TrackOrder = () => {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors text-sm font-medium"
                 >
-                  💬 WhatsApp
+                  WhatsApp
                 </a>
               </div>
             </div>

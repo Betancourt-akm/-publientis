@@ -145,7 +145,7 @@ const ProductosAdmin = () => {
       if (editingProduct) {
         response = await fetch(SummaryApi.updateProduct(editingProduct._id).url, {
           method: SummaryApi.updateProduct(editingProduct._id).method,
-          credentials: 'include', // ✅ Usar cookies httpOnly
+          credentials: 'include', // Usar cookies httpOnly
           headers: {
             'Content-Type': 'application/json',
           },
@@ -154,7 +154,7 @@ const ProductosAdmin = () => {
       } else {
         response = await fetch(SummaryApi.createProduct.url, {
           method: SummaryApi.createProduct.method,
-          credentials: 'include', // ✅ Usar cookies httpOnly
+          credentials: 'include', // Usar cookies httpOnly
           headers: {
             'Content-Type': 'application/json',
           },
@@ -280,22 +280,22 @@ const ProductosAdmin = () => {
           <table className="w-full">
             <thead className="bg-gray-50">
               <tr>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 ">
                   Producto
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 ">
                   Categoría
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 ">
                   Precio
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 ">
                   Stock
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 ">
                   Estado
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 ">
                   Acciones
                 </th>
               </tr>

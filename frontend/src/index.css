@@ -1,4 +1,6 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap');
+@import './styles/tokens.css';
+@import './styles/panel.css';
+@import './styles/pages.css';
 
 @tailwind base;
 @tailwind components;
@@ -10,6 +12,14 @@
   }
   h1, h2, h3, h4, h5, h6 {
     @apply font-heading;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ink-600);
+    outline-offset: 2px;
+  }
+  table {
+    font-variant-numeric: tabular-nums;
   }
   code {
     font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
@@ -19,7 +29,7 @@
 @layer components {
   /* Botones */
   .btn {
-    @apply inline-flex items-center justify-center px-4 py-2 font-medium tracking-wide transition-colors duration-200 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2;
+    @apply inline-flex items-center justify-center px-4 py-2 font-medium transition-colors duration-200 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2;
   }
   .btn-primary {
     @apply bg-accent text-white hover:bg-accent-hover focus-visible:ring-accent;
@@ -36,7 +46,7 @@
 
   /* Formularios */
   .form-input {
-    @apply block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-accent focus:border-accent sm:text-sm;
+    @apply block w-full px-3 py-2 bg-white border border-gray-300 rounded-lg placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-ink-200 focus:border-accent text-base sm:text-sm;
   }
   .form-input-error {
     @apply border-status-error focus:ring-status-error focus:border-status-error;
@@ -56,7 +66,7 @@
     font-display: swap;
 }
 
-/* Animaciones personalizadas para PayPal */
+
 @keyframes pulse-slow {
   0%, 100% {
     opacity: 1;
@@ -85,4 +95,18 @@
 
 .animate-fade-in {
   animation: fade-in 0.5s ease-out;
+}
+
+/* Énfasis: solo peso, sin fondo de color. */
+.marker { font-weight: 600; color: var(--gray-900); }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { FaGraduationCap, FaCheckCircle, FaTimesCircle, FaBuilding, FaMapMarkerAlt, FaEye, FaClock, FaUsers } from 'react-icons/fa';
+import { FaCheckCircle, FaTimesCircle, FaBuilding, FaMapMarkerAlt, FaEye, FaClock, FaUsers } from 'react-icons/fa';
 import jobService from '../services/jobService';
 import SEO from '../../../components/common/SEO';
 import './JobApprovalPanel.css';
@@ -80,13 +80,10 @@ const JobApprovalPanel = () => {
 
   return (
     <div className="approval-panel">
-      <SEO title="Aprobación de Ofertas" description="Panel de aprobación de ofertas laborales para la universidad" />
+      <SEO title="Aprobación de ofertas" description="Panel de aprobación de ofertas laborales para la universidad" />
 
       <header className="approval-panel__header">
-        <h1 className="approval-panel__title"><FaGraduationCap /> Aprobación de Ofertas</h1>
-        <p className="approval-panel__subtitle">
-          Revisa y aprueba las ofertas de organizaciones antes de publicarlas a los estudiantes
-        </p>
+        <h1 className="approval-panel__title">Aprobación de ofertas</h1>
         <div className="approval-panel__counter">
           <FaClock /> {pagination.total} oferta{pagination.total !== 1 ? 's' : ''} pendiente{pagination.total !== 1 ? 's' : ''}
         </div>

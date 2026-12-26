@@ -2,7 +2,7 @@
 
 .upgrade-pro-page {
   min-height: 100vh;
-  background: linear-gradient(135deg, #F8FAFC 0%, #E0E7FF 100%);
+  background: var(--gray-50);
   padding: 3rem 1rem;
 }
 
@@ -18,14 +18,14 @@
 
 .upgrade-header h1 {
   font-size: 2.5rem;
-  font-weight: 700;
-  color: #1F3C88;
+  font-weight: 600;
+  color: var(--gray-900);
   margin-bottom: 0.5rem;
 }
 
 .upgrade-subtitle {
   font-size: 1.125rem;
-  color: #64748B;
+  color: var(--gray-500);
 }
 
 /* Comparación de Planes */
@@ -37,37 +37,36 @@
 }
 
 .plan-card {
-  background: #FFFFFF;
-  border-radius: 16px;
+  background: #fff;
+  border-radius: 12px;
   padding: 2rem;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  box-shadow: var(--shadow-card);
   position: relative;
-  transition: all 0.3s;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .plan-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  box-shadow: var(--shadow-card-hover);
 }
 
 .plan-free {
-  border: 2px solid #E2E8F0;
+  border: 1px solid var(--gray-200);
 }
 
 .plan-pro {
-  border: 3px solid #1F3C88;
-  box-shadow: 0 8px 32px rgba(31, 60, 136, 0.2);
+  border: 1px solid var(--ink-600);
+  box-shadow: var(--shadow-card);
 }
 
 .plan-badge {
   position: absolute;
   top: -12px;
   right: 20px;
-  background: linear-gradient(135deg, #FFD700, #FFA500);
-  color: #333;
+  background: var(--marker-500);
+  color: var(--gray-800);
   padding: 0.5rem 1rem;
-  border-radius: 20px;
-  font-weight: 700;
+  border-radius: 6px;
+  font-weight: 600;
   font-size: 0.875rem;
 }
 
@@ -75,13 +74,13 @@
   text-align: center;
   margin-bottom: 2rem;
   padding-bottom: 1.5rem;
-  border-bottom: 2px solid #E0E7FF;
+  border-bottom: 2px solid var(--ink-100);
 }
 
 .plan-header h3 {
   font-size: 1.5rem;
-  font-weight: 700;
-  color: #1F3C88;
+  font-weight: 600;
+  color: var(--gray-900);
   margin-bottom: 1rem;
 }
 
@@ -94,19 +93,19 @@
 
 .price-amount {
   font-size: 3rem;
-  font-weight: 700;
-  color: #1F3C88;
+  font-weight: 600;
+  color: var(--ink-600);
 }
 
 .price-period {
   font-size: 1rem;
-  color: #64748B;
+  color: var(--gray-500);
 }
 
 .price-note {
   margin-top: 0.5rem;
   font-size: 0.875rem;
-  color: #64748B;
+  color: var(--gray-500);
 }
 
 .plan-features {
@@ -122,24 +121,24 @@
 }
 
 .feature.featured {
-  background: #E0E7FF;
+  background: var(--ink-100);
   padding: 0.75rem;
   border-radius: 8px;
 }
 
 .feature-icon {
-  color: #10B981;
+  color: var(--green-500);
   font-size: 1.25rem;
   flex-shrink: 0;
   margin-top: 0.25rem;
 }
 
 .feature.featured .feature-icon {
-  color: #1F3C88;
+  color: var(--ink-600);
 }
 
 .feature span {
-  color: #334155;
+  color: var(--gray-700);
   line-height: 1.5;
 }
 
@@ -151,8 +150,8 @@
 
 .benefits-section h2 {
   font-size: 2rem;
-  font-weight: 700;
-  color: #1F3C88;
+  font-weight: 600;
+  color: var(--gray-900);
   margin-bottom: 2rem;
 }
 
@@ -163,44 +162,44 @@
 }
 
 .benefit-card {
-  background: #FFFFFF;
+  background: #fff;
   padding: 2rem;
   border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  box-shadow: var(--shadow-card);
 }
 
 .benefit-icon {
   font-size: 2.5rem;
-  color: #1F3C88;
+  color: var(--ink-600);
   margin-bottom: 1rem;
 }
 
 .benefit-card h4 {
   font-size: 1.25rem;
-  font-weight: 700;
-  color: #334155;
+  font-weight: 600;
+  color: var(--gray-700);
   margin-bottom: 0.5rem;
 }
 
 .benefit-card p {
-  color: #64748B;
+  color: var(--gray-500);
   line-height: 1.6;
 }
 
 /* Sección de Pago */
 .payment-section {
-  background: #FFFFFF;
-  border-radius: 16px;
+  background: #fff;
+  border-radius: 12px;
   padding: 2.5rem;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  box-shadow: var(--shadow-card);
   margin-bottom: 2rem;
   text-align: center;
 }
 
 .payment-section h3 {
   font-size: 1.5rem;
-  font-weight: 700;
-  color: #1F3C88;
+  font-weight: 600;
+  color: var(--gray-900);
   margin-bottom: 2rem;
 }
 
@@ -213,23 +212,23 @@
 
 .payment-method {
   padding: 1rem 1.5rem;
-  border: 2px solid #CBD5E1;
+  border: 1px solid var(--gray-300);
   border-radius: 8px;
-  background: #F8FAFC;
-  color: #334155;
+  background: var(--gray-50);
+  color: var(--gray-700);
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .payment-method.active {
-  border-color: #1F3C88;
-  background: #E0E7FF;
-  color: #1F3C88;
+  border-color: var(--ink-600);
+  background: var(--ink-100);
+  color: var(--ink-600);
 }
 
 .payment-method:hover {
-  border-color: #1F3C88;
+  border-color: var(--ink-600);
 }
 
 .payment-info {
@@ -237,7 +236,7 @@
 }
 
 .payment-info p {
-  color: #10B981;
+  color: var(--green-500);
   font-weight: 500;
   margin-bottom: 0.5rem;
 }
@@ -246,32 +245,31 @@
   width: 100%;
   max-width: 400px;
   padding: 1.25rem 2rem;
-  background: #1F3C88;
-  color: #FFFFFF;
+  background: var(--ink-600);
+  color: #fff;
   border: none;
   border-radius: 12px;
   font-size: 1.125rem;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
-  transition: all 0.3s;
-  box-shadow: 0 4px 16px rgba(31, 60, 136, 0.3);
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+  box-shadow: var(--shadow-card);
 }
 
 .btn-upgrade:hover:not(:disabled) {
-  background: #16306D;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(31, 60, 136, 0.4);
+  background: var(--ink-900);
+  box-shadow: var(--shadow-card-hover);
 }
 
 .btn-upgrade:disabled {
-  background: #CBD5E1;
+  background: var(--gray-300);
   cursor: not-allowed;
   transform: none;
 }
 
 .cancel-note {
   margin-top: 1rem;
-  color: #64748B;
+  color: var(--gray-500);
   font-size: 0.875rem;
 }
 
@@ -283,7 +281,7 @@
 .link-btn {
   background: transparent;
   border: none;
-  color: #64748B;
+  color: var(--gray-500);
   font-size: 1rem;
   cursor: pointer;
   text-decoration: underline;
@@ -291,45 +289,45 @@
 }
 
 .link-btn:hover {
-  color: #334155;
+  color: var(--gray-700);
 }
 
 /* Error State */
 .upgrade-error {
-  background: #FFFFFF;
-  border-radius: 16px;
+  background: #fff;
+  border-radius: 12px;
   padding: 3rem;
   text-align: center;
   max-width: 500px;
   margin: 4rem auto;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  box-shadow: var(--shadow-card);
 }
 
 .upgrade-error h2 {
-  color: #EF4444;
+  color: var(--red-500);
   font-size: 1.75rem;
   margin-bottom: 1rem;
 }
 
 .upgrade-error p {
-  color: #64748B;
+  color: var(--gray-500);
   margin-bottom: 2rem;
 }
 
 .btn-secondary {
   padding: 0.75rem 1.5rem;
   background: transparent;
-  color: #334155;
-  border: 2px solid #CBD5E1;
+  color: var(--gray-700);
+  border: 1px solid var(--gray-300);
   border-radius: 8px;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .btn-secondary:hover {
-  background: #F1F5F9;
-  border-color: #94A3B8;
+  background: var(--gray-100);
+  border-color: var(--gray-400);
 }
 
 /* Responsive */
@@ -362,3 +360,9 @@
     width: 100%;
   }
 }
+
+.upgrade-header,
+.upgrade-header h1 { text-align: left; }
+.plan-badge { background: var(--marker-300); color: var(--gray-900); }
+.plan-pro .feature.featured { padding: 6px 0; background: none; border: 0; }
+.payment-info p { color: var(--gray-600); }

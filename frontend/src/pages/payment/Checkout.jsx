@@ -145,7 +145,7 @@ const Checkout = () => {
   if (loading) {
     return (
       <div className="flex justify-center items-center min-h-screen">
-        <div className="animate-spin rounded-full h-16 w-16 border-b-2 border-[#F2B705]"></div>
+        <div className="animate-spin rounded-full h-16 w-16 border-b-2 border-[#1F3C88]"></div>
       </div>
     );
   }
@@ -291,7 +291,7 @@ const Checkout = () => {
                   <label
                     key={method.value}
                     className={`flex items-center p-4 border-2 rounded-lg cursor-pointer hover:bg-gray-50 transition-colors ${
-                      formData.paymentMethod === method.value ? 'border-[#F2B705] bg-[#FFF9E6]' : 'border-gray-300'
+                      formData.paymentMethod === method.value ? 'border-[#1F3C88] bg-[#F6F7F9]' : 'border-gray-300'
                     }`}
                   >
                     <input

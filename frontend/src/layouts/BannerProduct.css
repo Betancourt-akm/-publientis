@@ -16,7 +16,7 @@
     font-size: 2rem;
     cursor: pointer;
     z-index: 2;
-    color: #333;
+    color: var(--gray-800);
   }
   
   .slides {
@@ -46,8 +46,8 @@
     left: 50%;
     transform: translateX(-50%);
     padding: 10px 20px;
-    background-color: #007bff;
-    color: white;
+    background-color: var(--ink-600);
+    color: #fff;
     border: none;
     border-radius: 5px;
     font-size: 16px;
@@ -57,7 +57,7 @@
   }
   
   .banner-button:hover {
-    background-color: #0056b3;
+    background-color: var(--ink-800);
   }
   
   @media (max-width: 768px) {

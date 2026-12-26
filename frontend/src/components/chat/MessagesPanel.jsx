@@ -127,7 +127,7 @@ const MessagesPanel = ({ otherUser, onClose }) => {
                 className="w-10 h-10 rounded-full"
               />
             ) : (
-              <div className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center text-white font-semibold">
+              <div className="w-10 h-10 rounded-full bg-blue-500 flex items-center justify-center text-white font-semibold">
                 {otherUser.name?.charAt(0)}
               </div>
             )}

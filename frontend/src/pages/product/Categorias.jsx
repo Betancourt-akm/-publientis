@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { FaSearch, FaCut, FaBox, FaStar } from 'react-icons/fa';
+import { FaSearch, FaBox, FaStar } from 'react-icons/fa';
 import SummaryApi from '../../common';
 import { toast } from 'react-toastify';
 import { ProductWishlistButton } from '../../components/product/WishlistButton';
@@ -145,7 +145,7 @@ const Categorias = () => {
                 className="bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden"
               >
                 {/* Header de la categoría */}
-                <div className="bg-gradient-to-r from-gray-800 to-gray-900 text-white p-6 text-center">
+                <div className="bg-gray-800 text-white p-6 text-center">
                   <div className="mb-4">
                     {getCategoryIcon(category)}
                   </div>
@@ -169,7 +169,7 @@ const Categorias = () => {
                             <img
                               src={product.images?.[0] || '/placeholder-product.jpg'}
                               alt={product.name}
-                              className="w-full h-24 object-cover group-hover:scale-105 transition-transform duration-300"
+                              className="w-full h-24 object-cover group-transition-transform duration-300"
                             />
                             <div className="p-2">
                               <h4 className="text-xs font-medium text-gray-800 line-clamp-2 group-hover:text-teal-600">
@@ -233,7 +233,7 @@ const Categorias = () => {
                       <img
                         src={product.images?.[0] || '/placeholder-product.jpg'}
                         alt={product.name}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                        className="w-full h-full object-cover group-transition-transform duration-300"
                       />
                       {/* Botón de favoritos flotante */}
                       <ProductWishlistButton productId={product._id} />

@@ -109,7 +109,7 @@ const FinancieroPanel = () => {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <div className="bg-white rounded-lg shadow-md p-6 border-l-4 border-green-500">
+        <div className="bg-white rounded-lg shadow-md p-6 ">
           <div className="flex items-center justify-between mb-4">
             <div className="bg-green-100 p-3 rounded-full">
               <FaMoneyBillWave className="text-2xl text-green-600" />
@@ -120,7 +120,7 @@ const FinancieroPanel = () => {
           <p className="text-3xl font-bold text-gray-800">{formatPrice(financialData.ingresos)}</p>
         </div>
 
-        <div className="bg-white rounded-lg shadow-md p-6 border-l-4 border-red-500">
+        <div className="bg-white rounded-lg shadow-md p-6 ">
           <div className="flex items-center justify-between mb-4">
             <div className="bg-red-100 p-3 rounded-full">
               <FaCalculator className="text-2xl text-red-600" />
@@ -131,7 +131,7 @@ const FinancieroPanel = () => {
           <p className="text-3xl font-bold text-gray-800">{formatPrice(financialData.costos)}</p>
         </div>
 
-        <div className="bg-gradient-to-br from-teal-500 to-teal-600 rounded-lg shadow-lg p-6 text-white">
+        <div className="bg-teal-500 rounded-lg shadow-lg p-6 text-white">
           <div className="flex items-center justify-between mb-4">
             <div className="bg-white/20 p-3 rounded-full">
               <FaChartLine className="text-2xl" />

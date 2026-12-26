@@ -5,21 +5,14 @@ import academicApi from '../services/academicApi';
 import axiosInstance from '../../../utils/axiosInstance';
 import { openChatWith } from '../../../components/chat/GlobalChatManager';
 import PublicationCard from '../components/PublicationCard';
-import {
-  FaUserGraduate, FaBuilding, FaChalkboardTeacher, FaCheckCircle,
-  FaBriefcase, FaFileAlt, FaEdit, FaLinkedin, FaGlobe, FaGithub, FaTwitter,
-  FaMapMarkerAlt, FaUniversity, FaBookOpen, FaArrowLeft,
-  FaGraduationCap, FaLanguage, FaPlane, FaHome, FaClock,
-  FaFilePdf, FaUserCog, FaUserPlus, FaUserCheck, FaCommentDots, FaSpinner,
-  FaBook, FaFlask, FaChalkboard, FaNewspaper
-} from 'react-icons/fa';
+import { FaUserGraduate, FaChalkboardTeacher, FaCheckCircle, FaBriefcase, FaFileAlt, FaEdit, FaLinkedin, FaGlobe, FaGithub, FaTwitter, FaBookOpen, FaArrowLeft, FaGraduationCap, FaLanguage, FaClock, FaFilePdf, FaUserCog, FaUserPlus, FaUserCheck, FaCommentDots, FaSpinner, FaBook, FaFlask, FaChalkboard, FaNewspaper } from 'react-icons/fa';
 
 const ROLE_LABEL = {
-  STUDENT:      { label: 'Egresado / Estudiante', icon: FaUserGraduate, color: 'bg-blue-100 text-blue-800' },
-  USER:         { label: 'Egresado / Estudiante', icon: FaUserGraduate, color: 'bg-blue-100 text-blue-800' },
-  ORGANIZATION: { label: 'Empresa / Institución', icon: FaBuilding,     color: 'bg-green-100 text-green-800' },
-  FACULTY:      { label: 'Docente / Facultad',    icon: FaChalkboardTeacher, color: 'bg-purple-100 text-purple-800' },
-  DOCENTE:      { label: 'Docente / Facultad',    icon: FaChalkboardTeacher, color: 'bg-purple-100 text-purple-800' },
+  STUDENT:      { label: 'Egresado / estudiante' },
+  USER:         { label: 'Egresado / estudiante' },
+  ORGANIZATION: { label: 'Empresa / institución' },
+  FACULTY:      { label: 'Docente / facultad',    icon: FaChalkboardTeacher, color: 'bg-purple-100 text-purple-800' },
+  DOCENTE:      { label: 'Docente / facultad',    icon: FaChalkboardTeacher, color: 'bg-purple-100 text-purple-800' },
   ADMIN:        { label: 'Administrador',          icon: FaUserGraduate, color: 'bg-gray-100 text-gray-800' },
 };
 
@@ -129,7 +122,6 @@ const AcademicProfilePage = () => {
   const pUser   = profile?.userId || {};
   const role    = pUser.role || 'STUDENT';
   const roleInfo = ROLE_LABEL[role] || ROLE_LABEL.STUDENT;
-  const RoleIcon = roleInfo.icon;
   const avatar   = profile?.photo || pUser.profilePic;
   const cl = pUser?.verificationChecklist || {};
   const hasFullChecklist = Boolean(
@@ -143,7 +135,7 @@ const AcademicProfilePage = () => {
   ].filter(Boolean);
   const recurrentAvail = pUser?.availability || {};
   const recurrentAvailLabels = [
-    recurrentAvail.availableForSubstitutions && 'Suplencias académicas (24h)',
+    recurrentAvail.availableForSubstitutions && 'Suplencias',
     recurrentAvail.availableForTutoring && 'Tutorías / clases particulares',
     recurrentAvail.availableForHourly && 'Horas cátedra / media jornada'
   ].filter(Boolean);
@@ -170,11 +162,24 @@ const AcademicProfilePage = () => {
   const isEmpty    = !profile?.bio && !profile?.headline && skills.length === 0 && practices.length === 0 && certs.length === 0 && publications.length === 0 && education.length === 0;
 
   const AVAIL_LABEL = {
-    immediate:     { label: 'Disponibilidad inmediata', color: 'bg-green-100 text-green-800' },
-    '1_month':     { label: 'Disponible en 1 mes',      color: 'bg-yellow-100 text-yellow-800' },
-    '3_months':    { label: 'Disponible en 3 meses',    color: 'bg-orange-100 text-orange-800' },
-    not_available: { label: 'No disponible',            color: 'bg-gray-100 text-gray-600' },
+    immediate:     'Disponibilidad inmediata',
+    '1_month':     'Disponible en 1 mes',
+    '3_months':    'Disponible en 3 meses',
+    not_available: 'No disponible',
   };
+
+  const profileFacts = [
+    ['Rol', roleInfo.label],
+    ['Etapa', careerStageLabel],
+    ['Horas de práctica en aula', practiceHours > 0 && practiceHours],
+    ['Universidad', profile?.university],
+    ['Facultad', profile?.faculty || pUser.facultyRef?.name],
+    ['Programa', pUser.academicProgramRef?.name],
+    ['Ubicación', [profile?.location?.city, profile?.location?.country].filter(Boolean).join(', ')],
+    ['Disponibilidad', AVAIL_LABEL[profile?.availability]],
+    ['Movilidad', [profile?.willingToTravel && 'Dispuesto a viajar', profile?.willingToRelocate && 'Abierto a reubicarse'].filter(Boolean).join(', ')],
+    ['Énfasis pedagógico', emphasis.join(', ')]
+  ].filter(([, value]) => Boolean(value));
 
   const LANG_LEVEL = { basico: 'Básico', intermedio: 'Intermedio', avanzado: 'Avanzado', nativo: 'Nativo' };
 
@@ -195,235 +200,121 @@ const AcademicProfilePage = () => {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      {/* Banner */}
-      <div className="h-40 bg-gradient-to-r from-blue-600 to-indigo-700 relative">
-        <button onClick={() => navigate(-1)} className="absolute top-4 left-4 flex items-center gap-2 text-white/80 hover:text-white text-sm transition-colors">
-          <FaArrowLeft /> Volver
-        </button>
-        {isOwnProfile ? (
-          <div className="absolute top-4 right-4 flex items-center gap-2">
-            <Link to="/perfil" className="flex items-center gap-2 bg-white/15 hover:bg-white/25 text-white text-sm px-3 py-2 rounded-lg transition-colors">
-              <FaUserCog /> Mi cuenta
-            </Link>
-            <Link to="/academic/edit-profile" className="flex items-center gap-2 bg-white/20 hover:bg-white/30 text-white text-sm px-4 py-2 rounded-lg transition-colors">
-              <FaEdit /> Editar perfil
-            </Link>
-          </div>
-        ) : currentUser?._id && (
-          <div className="absolute top-4 right-4 flex items-center gap-2">
-            {friendshipStatus === 'accepted' ? (
-              <>
-                <button
-                  onClick={() => openChatWith({ _id: userId, name: pUser.name, profilePic: avatar })}
-                  className="flex items-center gap-2 bg-white/20 hover:bg-white/30 text-white text-sm px-4 py-2 rounded-lg transition-colors"
-                >
-                  <FaCommentDots /> Mensaje
-                </button>
-                <span className="flex items-center gap-2 bg-white/15 text-white text-sm px-4 py-2 rounded-lg">
-                  <FaUserCheck /> Amigos
-                </span>
-              </>
-            ) : friendshipStatus === 'pending' ? (
-              <span className="flex items-center gap-2 bg-white/15 text-white/80 text-sm px-4 py-2 rounded-lg">
-                <FaClock /> Solicitud enviada
-              </span>
-            ) : (
-              <button
-                onClick={handleSendRequest}
-                disabled={friendLoading}
-                className="flex items-center gap-2 bg-white/20 hover:bg-white/30 text-white text-sm px-4 py-2 rounded-lg transition-colors disabled:opacity-50"
-              >
-                {friendLoading ? <FaSpinner className="animate-spin" /> : <FaUserPlus />}
-                Agregar amigo
-              </button>
-            )}
-          </div>
-        )}
-      </div>
-
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-
-        {/* Card de cabecera */}
-        <div className="bg-white rounded-2xl shadow-sm -mt-16 mb-6 p-6">
-          <div className="flex flex-col sm:flex-row gap-5">
-            {/* Avatar */}
-            <div className="relative shrink-0">
-              {avatar ? (
-                <img src={avatar} alt={pUser.name} className="w-28 h-28 rounded-2xl object-cover border-4 border-white shadow-lg" onError={e => { e.target.src = '/default-avatar.png'; }} />
+        <div className="flex flex-wrap items-center justify-between gap-2 py-5">
+          <button onClick={() => navigate(-1)} className="flex items-center gap-2 py-2 text-sm font-medium text-ink-600 hover:underline">
+            <FaArrowLeft /> Volver
+          </button>
+          {isOwnProfile ? (
+            <div className="flex items-center gap-2">
+              <Link to="/perfil" className="button-line">
+                <FaUserCog /> Mi cuenta
+              </Link>
+              <Link to="/academic/edit-profile" className="button">
+                <FaEdit /> Editar perfil
+              </Link>
+            </div>
+          ) : currentUser?._id && (
+            <div className="flex items-center gap-2">
+              {friendshipStatus === 'accepted' ? (
+                <>
+                  <span className="flex items-center gap-2 px-3 text-sm text-gray-600">
+                    <FaUserCheck /> Amigos
+                  </span>
+                  <button
+                    onClick={() => openChatWith({ _id: userId, name: pUser.name, profilePic: avatar })}
+                    className="button"
+                  >
+                    <FaCommentDots /> Mensaje
+                  </button>
+                </>
+              ) : friendshipStatus === 'pending' ? (
+                <span className="flex items-center gap-2 px-3 text-sm text-gray-600">
+                  <FaClock /> Solicitud enviada
+                </span>
               ) : (
-                <div className="w-28 h-28 rounded-2xl border-4 border-white shadow-lg bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white text-4xl font-bold">
-                  {pUser.name?.charAt(0)?.toUpperCase() || 'U'}
-                </div>
-              )}
-              {isVerified && (
-                <span className="absolute -bottom-1 -right-1 bg-green-500 text-white rounded-full p-1">
-                  <FaCheckCircle className="text-xs" />
-                </span>
+                <button onClick={handleSendRequest} disabled={friendLoading} className="button-line">
+                  {friendLoading ? <FaSpinner className="animate-spin" /> : <FaUserPlus />}
+                  Agregar amigo
+                </button>
               )}
             </div>
+          )}
+        </div>
 
-            {/* Info principal */}
-            <div className="flex-1 min-w-0">
-              {isVerified && (
-                <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '6px', marginBottom: '8px' }}>
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', background: '#dcfce7', color: '#166534', padding: '3px 10px', borderRadius: '999px', fontSize: '0.78rem', fontWeight: 700 }}>
-                    <FaCheckCircle /> Sello de Perfil Verificado
-                  </span>
-                  {verifiedCriteria.map((label) => (
-                    <span key={label} style={{ background: '#f0fdf4', color: '#15803d', border: '1px solid #bbf7d0', padding: '2px 8px', borderRadius: '6px', fontSize: '0.72rem', fontWeight: 600 }}>
-                      ✓ {label}
-                    </span>
-                  ))}
-                </div>
-              )}
-              {(careerStageLabel || practiceHours > 0) && (
-                <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '6px', marginBottom: '8px' }}>
-                  {careerStageLabel && (
-                    <span style={{ background: '#dbeafe', color: '#1e40af', padding: '3px 10px', borderRadius: '999px', fontSize: '0.76rem', fontWeight: 700 }}>
-                      {careerStageLabel}
-                    </span>
-                  )}
-                  {practiceHours > 0 && (
-                    <span style={{ background: '#f3e8ff', color: '#6b21a8', padding: '3px 10px', borderRadius: '999px', fontSize: '0.76rem', fontWeight: 700 }}>
-                      ⏱ {practiceHours} horas de práctica en aula
-                    </span>
-                  )}
-                </div>
-              )}
+        {/* Cabecera */}
+        <div className="profile-head">
+          <div className="profile-head__top">
+            {avatar ? (
+              <img
+                src={avatar}
+                alt={pUser.name}
+                className="profile-head__photo"
+                onError={(e) => {
+                  e.target.src = '/default-avatar.png';
+                }}
+              />
+            ) : (
+              <div className="profile-head__photo" aria-hidden="true">
+                {pUser.name?.charAt(0)?.toUpperCase() || 'U'}
+              </div>
+            )}
+            <div className="min-w-0">
+              <h1>{pUser.name || 'Usuario'}</h1>
+              <p>{profile?.headline || roleInfo.label}</p>
               {recurrentAvailLabels.length > 0 && (
-                <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '6px', marginBottom: '8px' }}>
-                  {recurrentAvailLabels.map((item) => (
-                    <span key={item} style={{ background: '#fef3c7', color: '#92400e', padding: '2px 9px', borderRadius: '999px', fontSize: '0.74rem', fontWeight: 700 }}>
-                      ⚡ {item}
-                    </span>
-                  ))}
-                  {recurrentAvail.scheduleNotes && (
-                    <span style={{ fontSize: '0.76rem', color: '#475569' }}>
-                      · {recurrentAvail.scheduleNotes}
-                    </span>
-                  )}
-                </div>
-              )}
-              <div className="flex flex-wrap items-start gap-2 mb-1">
-                <h1 className="text-2xl font-bold text-gray-900">{pUser.name || 'Usuario'}</h1>
-                {isVerified && (
-                  <span className="flex items-center gap-1 text-xs bg-green-100 text-green-800 px-2 py-1 rounded-full font-medium mt-1">
-                    <FaCheckCircle /> Verificado
-                  </span>
-                )}
-              </div>
-
-              {/* Headline */}
-              {profile?.headline && (
-                <p className="text-base text-gray-700 font-medium mb-2">{profile.headline}</p>
-              )}
-
-              <div className="flex flex-wrap gap-2 mb-2">
-                <span className={`inline-flex items-center gap-1 text-xs px-3 py-1 rounded-full font-medium ${roleInfo.color}`}>
-                  <RoleIcon /> {roleInfo.label}
-                </span>
-                {profile?.availability && AVAIL_LABEL[profile.availability] && (
-                  <span className={`inline-flex items-center gap-1 text-xs px-3 py-1 rounded-full font-medium ${AVAIL_LABEL[profile.availability].color}`}>
-                    <FaClock /> {AVAIL_LABEL[profile.availability].label}
-                  </span>
-                )}
-              </div>
-
-              {/* Ubicación */}
-              {(profile?.location?.city || profile?.location?.country) && (
-                <p className="flex items-center gap-2 text-sm text-gray-600 mb-1">
-                  <FaMapMarkerAlt className="text-red-400 shrink-0" />
-                  {[profile.location.city, profile.location.country].filter(Boolean).join(', ')}
+                <p className="profile-head__avail">
+                  <span className="marker">{recurrentAvailLabels.join(', ')}</span>
+                  {recurrentAvail.scheduleNotes && <small>{recurrentAvail.scheduleNotes}</small>}
                 </p>
               )}
-
-              {(profile?.university || pUser.facultyRef?.name) && (
-                <p className="flex items-center gap-2 text-sm text-gray-600 mb-1">
-                  <FaUniversity className="text-indigo-400 shrink-0" />
-                  <span>
-                    {profile?.university || ''}
-                    {profile?.faculty || pUser.facultyRef?.name ? ` — ${profile?.faculty || pUser.facultyRef?.name}` : ''}
-                  </span>
-                </p>
-              )}
-
-              {pUser.academicProgramRef?.name && (
-                <p className="flex items-center gap-2 text-sm text-gray-600 mb-1">
-                  <FaBookOpen className="text-blue-400 shrink-0" />
-                  {pUser.academicProgramRef.name}
-                </p>
-              )}
-
-              {/* Movilidad */}
-              <div className="flex flex-wrap gap-2 mt-2">
-                {profile?.willingToTravel && (
-                  <span className="inline-flex items-center gap-1 text-xs bg-sky-50 text-sky-700 px-2 py-0.5 rounded-full">
-                    <FaPlane /> Dispuesto a viajar
-                  </span>
-                )}
-                {profile?.willingToRelocate && (
-                  <span className="inline-flex items-center gap-1 text-xs bg-violet-50 text-violet-700 px-2 py-0.5 rounded-full">
-                    <FaHome /> Abierto a reubicarse
-                  </span>
-                )}
-              </div>
-
-              {/* Énfasis pedagógico */}
-              {emphasis.length > 0 && (
-                <div className="flex flex-wrap gap-1 mt-2">
-                  {emphasis.map((em, i) => (
-                    <span key={i} className="bg-blue-50 text-blue-700 text-xs px-2 py-0.5 rounded-full font-medium">{em}</span>
-                  ))}
-                </div>
-              )}
-            </div>
-
-            {/* Stats rápidos */}
-            <div className="flex sm:flex-col gap-4 sm:gap-2 shrink-0 text-center">
-              <div className="text-center">
-                <p className="text-lg font-bold text-gray-900">{education.length}</p>
-                <p className="text-xs text-gray-500">Formación</p>
-              </div>
-              <div className="text-center">
-                <p className="text-lg font-bold text-gray-900">{practices.length}</p>
-                <p className="text-xs text-gray-500">Experiencia</p>
-              </div>
-              <div className="text-center">
-                <p className="text-lg font-bold text-gray-900">{certs.length}</p>
-                <p className="text-xs text-gray-500">Certs.</p>
-              </div>
-              <div className="text-center">
-                <p className="text-lg font-bold text-gray-900">{publications.length}</p>
-                <p className="text-xs text-gray-500">Publs.</p>
-              </div>
             </div>
           </div>
+
+          {isVerified && (
+            <p className="profile-head__verified">
+              <FaCheckCircle aria-hidden="true" />
+              <span>
+                <strong>Perfil verificado</strong>
+                {verifiedCriteria.length > 0 && `: ${verifiedCriteria.join(', ').replace('Antecedentes', 'antecedentes').replace('Certificado', 'certificado')}`}
+              </span>
+            </p>
+          )}
+
+          <dl className="profile-head__facts">
+            {profileFacts.map(([label, value]) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
 
           {/* Links sociales + CV */}
           {(profile?.socialLinks?.linkedin || profile?.socialLinks?.github || profile?.socialLinks?.portfolio || profile?.socialLinks?.twitter || profile?.cvUrl) && (
             <div className="flex flex-wrap gap-4 mt-4 pt-4 border-t border-gray-100">
               {profile.socialLinks?.linkedin && (
-                <a href={profile.socialLinks.linkedin} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-blue-700 hover:text-blue-900 text-sm font-medium">
+                <a href={profile.socialLinks.linkedin} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-ink-600 hover:underline text-sm font-medium">
                   <FaLinkedin /> LinkedIn
                 </a>
               )}
               {profile.socialLinks?.github && (
-                <a href={profile.socialLinks.github} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-gray-800 hover:text-black text-sm font-medium">
+                <a href={profile.socialLinks.github} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-ink-600 hover:underline text-sm font-medium">
                   <FaGithub /> GitHub
                 </a>
               )}
               {profile.socialLinks?.portfolio && (
-                <a href={profile.socialLinks.portfolio} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-indigo-600 hover:text-indigo-800 text-sm font-medium">
+                <a href={profile.socialLinks.portfolio} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-ink-600 hover:underline text-sm font-medium">
                   <FaGlobe /> Portafolio
                 </a>
               )}
               {profile.socialLinks?.twitter && (
-                <a href={profile.socialLinks.twitter} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-sky-500 hover:text-sky-700 text-sm font-medium">
+                <a href={profile.socialLinks.twitter} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-ink-600 hover:underline text-sm font-medium">
                   <FaTwitter /> Twitter / X
                 </a>
               )}
               {profile.cvUrl && (
-                <a href={profile.cvUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-red-600 hover:text-red-700 text-sm font-medium">
+                <a href={profile.cvUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-ink-600 hover:underline text-sm font-medium">
                   <FaFilePdf /> Ver CV
                 </a>
               )}
@@ -437,7 +328,6 @@ const AcademicProfilePage = () => {
             <FaEdit className="text-3xl text-blue-500 shrink-0" />
             <div className="flex-1 text-center sm:text-left">
               <h3 className="font-semibold text-blue-900">Tu perfil está vacío</h3>
-              <p className="text-blue-700 text-sm mt-0.5">Completa tu bio, prácticas y habilidades para aparecer en el marketplace y recibir invitaciones de instituciones.</p>
             </div>
             <Link to="/academic/edit-profile" className="bg-blue-600 text-white px-5 py-2 rounded-lg hover:bg-blue-700 transition-colors text-sm font-medium shrink-0">
               Completar perfil
@@ -484,7 +374,7 @@ const AcademicProfilePage = () => {
                     <h3 className="text-base font-semibold text-gray-900 mb-3">Habilidades profesionales</h3>
                     <div className="flex flex-wrap gap-2">
                       {skills.map((s, i) => (
-                        <span key={i} className="px-3 py-1 bg-indigo-50 text-indigo-800 rounded-full text-sm font-medium">{s}</span>
+                        <span key={i} className="px-3 py-1 border border-gray-300 text-gray-800 rounded-md text-sm">{s}</span>
                       ))}
                     </div>
                   </div>
@@ -495,7 +385,7 @@ const AcademicProfilePage = () => {
                     <h3 className="text-base font-semibold text-gray-900 mb-3 flex items-center gap-2"><FaLanguage className="text-blue-500" /> Idiomas</h3>
                     <div className="flex flex-wrap gap-2">
                       {languages.map((l, i) => (
-                        <span key={i} className="px-3 py-1 bg-sky-50 text-sky-800 rounded-full text-sm font-medium">
+                        <span key={i} className="px-3 py-1 border border-gray-300 text-gray-800 rounded-md text-sm">
                           {l.language}{l.level ? ` · ${LANG_LEVEL[l.level] || l.level}` : ''}
                         </span>
                       ))}
@@ -506,14 +396,14 @@ const AcademicProfilePage = () => {
                 {profile?.researchLine && (
                   <div>
                     <h3 className="text-base font-semibold text-gray-900 mb-2">Línea de investigación</h3>
-                    <span className="inline-block px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-sm">🔬 {profile.researchLine}</span>
+                    <span className="text-gray-700">{profile.researchLine}</span>
                   </div>
                 )}
 
                 {profile?.semillero && (
                   <div>
                     <h3 className="text-base font-semibold text-gray-900 mb-2">Semillero</h3>
-                    <span className="inline-block px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm">🌱 {profile.semillero}</span>
+                    <span className="text-gray-700">{profile.semillero}</span>
                   </div>
                 )}
               </div>
@@ -526,15 +416,12 @@ const AcademicProfilePage = () => {
                   <div className="space-y-4">
                     {education.map((edu, i) => (
                       <div key={i} className="flex gap-4 p-4 bg-gray-50 rounded-xl">
-                        <div className="w-10 h-10 rounded-xl bg-indigo-100 flex items-center justify-center shrink-0">
-                          <FaGraduationCap className="text-indigo-600" />
-                        </div>
                         <div className="flex-1 min-w-0">
                           <h4 className="font-semibold text-gray-900">{edu.degree || 'Título'}{edu.field ? ` en ${edu.field}` : ''}</h4>
                           <p className="text-sm text-gray-600">{edu.institution}</p>
                           <p className="text-xs text-gray-400 mt-0.5">
                             {edu.startYear || ''}
-                            {' — '}
+                            {' a '}
                             {edu.current ? 'En curso' : edu.endYear || ''}
                           </p>
                           {edu.description && <p className="text-sm text-gray-600 mt-1">{edu.description}</p>}
@@ -549,7 +436,7 @@ const AcademicProfilePage = () => {
                       {isOwnProfile ? 'Aún no has añadido tu formación académica.' : 'Sin formación registrada aún.'}
                     </p>
                     {isOwnProfile && (
-                      <Link to="/academic/edit-profile" className="text-blue-600 text-sm hover:underline mt-2 inline-block">Añadir formación →</Link>
+                      <Link to="/academic/edit-profile" className="text-blue-600 text-sm hover:underline mt-2 inline-block">Añadir formación</Link>
                     )}
                   </div>
                 )}
@@ -565,9 +452,6 @@ const AcademicProfilePage = () => {
                     <div className="space-y-4">
                       {trajectory.map((t, i) => (
                         <div key={i} className="flex gap-4 p-4 bg-gray-50 rounded-xl">
-                          <div className="w-10 h-10 rounded-xl bg-purple-100 flex items-center justify-center shrink-0">
-                            <FaChalkboardTeacher className="text-purple-600" />
-                          </div>
                           <div className="flex-1 min-w-0">
                             <h4 className="font-semibold text-gray-900">{t.position || 'Cargo docente'}</h4>
                             <p className="text-sm text-gray-600">{t.institution}</p>
@@ -586,7 +470,7 @@ const AcademicProfilePage = () => {
                         {isOwnProfile ? 'Aún no has añadido tu trayectoria.' : 'Sin trayectoria registrada.'}
                       </p>
                       {isOwnProfile && (
-                        <Link to="/academic/edit-profile" className="text-blue-600 text-sm hover:underline mt-2 inline-block">Añadir trayectoria →</Link>
+                        <Link to="/academic/edit-profile" className="text-blue-600 text-sm hover:underline mt-2 inline-block">Añadir trayectoria</Link>
                       )}
                     </div>
                   )
@@ -596,15 +480,12 @@ const AcademicProfilePage = () => {
                     <div className="space-y-4">
                       {practices.map((p, i) => (
                         <div key={i} className="flex gap-4 p-4 bg-gray-50 rounded-xl">
-                          <div className="w-10 h-10 rounded-xl bg-blue-100 flex items-center justify-center shrink-0">
-                            <FaBriefcase className="text-blue-600" />
-                          </div>
                           <div className="flex-1 min-w-0">
                             <h4 className="font-semibold text-gray-900">{p.position || 'Práctica / Experiencia'}</h4>
                             <p className="text-sm text-gray-600">{p.company}</p>
                             <p className="text-xs text-gray-400 mt-0.5">
                               {p.startDate ? new Date(p.startDate).toLocaleDateString('es-ES', { year: 'numeric', month: 'short' }) : ''}
-                              {' — '}
+                              {' a '}
                               {p.current ? 'Presente' : p.endDate ? new Date(p.endDate).toLocaleDateString('es-ES', { year: 'numeric', month: 'short' }) : ''}
                             </p>
                             {p.description && <p className="text-sm text-gray-700 mt-2">{p.description}</p>}
@@ -619,7 +500,7 @@ const AcademicProfilePage = () => {
                         {isOwnProfile ? 'Aún no has añadido experiencias.' : 'Sin experiencia registrada aún.'}
                       </p>
                       {isOwnProfile && (
-                        <Link to="/academic/edit-profile" className="text-blue-600 text-sm hover:underline mt-2 inline-block">Añadir experiencia →</Link>
+                        <Link to="/academic/edit-profile" className="text-blue-600 text-sm hover:underline mt-2 inline-block">Añadir experiencia</Link>
                       )}
                     </div>
                   )
@@ -638,7 +519,7 @@ const AcademicProfilePage = () => {
                         <p className="text-sm text-gray-500">{c.issuer}</p>
                         {c.date && <p className="text-xs text-gray-400 mt-1">{new Date(c.date).toLocaleDateString('es-ES')}</p>}
                         {c.credentialUrl && (
-                          <a href={c.credentialUrl} target="_blank" rel="noopener noreferrer" className="text-blue-600 text-xs hover:underline mt-2 inline-block">Ver credencial →</a>
+                          <a href={c.credentialUrl} target="_blank" rel="noopener noreferrer" className="text-blue-600 text-xs hover:underline mt-2 inline-block">Ver credencial</a>
                         )}
                       </div>
                     ))}
@@ -650,7 +531,7 @@ const AcademicProfilePage = () => {
                       {isOwnProfile ? 'Aún no has añadido certificaciones.' : 'Sin certificaciones registradas.'}
                     </p>
                     {isOwnProfile && (
-                      <Link to="/academic/edit-profile" className="text-blue-600 text-sm hover:underline mt-2 inline-block">Añadir certificación →</Link>
+                      <Link to="/academic/edit-profile" className="text-blue-600 text-sm hover:underline mt-2 inline-block">Añadir certificación</Link>
                     )}
                   </div>
                 )}
@@ -673,7 +554,7 @@ const AcademicProfilePage = () => {
                       {isOwnProfile ? 'Aún no has publicado nada en la comunidad.' : 'Sin publicaciones aún.'}
                     </p>
                     {isOwnProfile && (
-                      <Link to="/comunidad" className="text-blue-600 text-sm hover:underline mt-2 inline-block">Ir a la comunidad →</Link>
+                      <Link to="/comunidad" className="text-blue-600 text-sm hover:underline mt-2 inline-block">Ir a la comunidad</Link>
                     )}
                   </div>
                 )}
@@ -730,7 +611,7 @@ const AcademicProfilePage = () => {
                       {isOwnProfile ? 'Aún no has registrado materias.' : 'Sin materias registradas.'}
                     </p>
                     {isOwnProfile && (
-                      <Link to="/academic/edit-profile" className="text-blue-600 text-sm hover:underline mt-2 inline-block">Añadir materias →</Link>
+                      <Link to="/academic/edit-profile" className="text-blue-600 text-sm hover:underline mt-2 inline-block">Añadir materias</Link>
                     )}
                   </div>
                 )}
@@ -789,7 +670,7 @@ const AcademicProfilePage = () => {
                             )}
                             {jp.url && (
                               <a href={jp.url} target="_blank" rel="noopener noreferrer" className="text-xs text-blue-600 hover:underline">
-                                Ver publicación →
+                                Ver publicación
                               </a>
                             )}
                           </div>
@@ -814,7 +695,7 @@ const AcademicProfilePage = () => {
                           {b.isbn && <p className="text-xs text-gray-500">ISBN: {b.isbn}</p>}
                           {b.url && (
                             <a href={b.url} target="_blank" rel="noopener noreferrer" className="text-xs text-blue-600 hover:underline mt-2 inline-block">
-                              Ver libro →
+                              Ver libro
                             </a>
                           )}
                         </div>
@@ -831,7 +712,7 @@ const AcademicProfilePage = () => {
                       {isOwnProfile ? 'Aún no has registrado investigaciones.' : 'Sin investigaciones registradas.'}
                     </p>
                     {isOwnProfile && (
-                      <Link to="/academic/edit-profile" className="text-blue-600 text-sm hover:underline mt-2 inline-block">Añadir investigación →</Link>
+                      <Link to="/academic/edit-profile" className="text-blue-600 text-sm hover:underline mt-2 inline-block">Añadir investigación</Link>
                     )}
                   </div>
                 )}

@@ -18,7 +18,7 @@
     font-size: 24px;
     font-weight: 600;
     padding-bottom: 16px;
-    color: #333333;
+    color: var(--gray-800);
   }
   
   /* Contenido de las tarjetas */
@@ -31,17 +31,13 @@
   
   /* Tarjeta de producto */
   .product-card {
-    background-color: #ffffff;
+    background-color: #fff;
     border-radius: 8px;
     overflow: hidden;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    box-shadow: var(--shadow-card);
     transition: transform 0.3s ease;
     display: flex;
     flex-direction: column;
-  }
-  
-  .product-card:hover {
-    transform: translateY(-5px);
   }
   
   /* Imagen del producto */
@@ -57,10 +53,6 @@
     transition: transform 0.3s ease;
   }
   
-  .product-image img:hover {
-    transform: scale(1.05);
-  }
-  
   /* Información del producto */
   .product-info {
     padding: 16px;
@@ -73,14 +65,14 @@
   .product-name {
     font-size: 18px;
     font-weight: 600;
-    color: #D4AF37;
+    color: var(--marker-400);
     margin: 0;
   }
   
   .product-category,
   .product-brand {
     font-size: 14px;
-    color: #D4AF37;
+    color: var(--marker-400);
     text-transform: capitalize;
     margin: 0;
   }
@@ -92,13 +84,13 @@
   }
   
   .product-selling-price {
-    color: #D4AF37;
-    font-weight: 700;
+    color: var(--marker-400);
+    font-weight: 600;
     font-size: 16px;
   }
   
   .product-original-price {
-    color: #D4AF37;
+    color: var(--marker-400);
     text-decoration: line-through;
     font-size: 14px;
   }
@@ -114,7 +106,7 @@
   /* Botón de añadir al carrito */
   .add-to-cart-btn {
     background-color: #c0c0c09b ;
-    color: #282828;
+    color: var(--gray-800);
     text-decoration: solid;
     padding: 10px 16px;
     border-radius: 4px;
@@ -125,35 +117,20 @@
   }
   
   .add-to-cart-btn:hover {
-    background-color: #C0C0C0;
+    background-color: var(--gray-300);
   }
   
   /* Placeholder de carga */
-  .loading {
-    animation: pulse 1.5s ease-in-out infinite;
-  }
   
   .product-image-placeholder {
-    background-color: #e2e8f0;
+    background-color: var(--gray-200);
     height: 200px;
     width: 100%;
   }
   
   .loading-placeholder {
-    background-color: #e2e8f0;
+    background-color: var(--gray-200);
     border-radius: 4px;
-  }
-  
-  @keyframes pulse {
-    0% {
-        opacity: 1;
-    }
-    50% {
-        opacity: 0.5;
-    }
-    100% {
-        opacity: 1;
-    }
   }
   
   /* Responsividad */

@@ -132,7 +132,7 @@ const JobApprovalTable = () => {
     <div className="job-approval-container">
       <div className="approval-header">
         <div className="header-info">
-          <h3>📋 Aprobaciones Pendientes</h3>
+          <h3>Aprobaciones pendientes</h3>
           <span className="pending-count">{pendingOffers.length} vacante{pendingOffers.length !== 1 ? 's' : ''}</span>
         </div>
 
@@ -171,9 +171,9 @@ const JobApprovalTable = () => {
                 <th>Título</th>
                 <th>Tipo</th>
                 <th>Institución</th>
-                <th>Fecha Publicación</th>
+                <th>Fecha publicación</th>
                 <th>Vacantes</th>
-                <th>Acciones Rápidas</th>
+                <th>Acciones rápidas</th>
               </tr>
             </thead>
             <tbody>
@@ -186,9 +186,9 @@ const JobApprovalTable = () => {
                   <tr key={offer._id} className={`offer-row ${urgency}`}>
                     <td>
                       <div className={`urgency-badge ${urgency}`}>
-                        {urgency === 'urgent' && '🔴'}
-                        {urgency === 'warning' && '🟡'}
-                        {urgency === 'normal' && '🟢'}
+                        {urgency === 'urgent' && 'Urgente'}
+                        {urgency === 'warning' && 'Pronto'}
+                        {urgency === 'normal' && 'Normal'}
                       </div>
                     </td>
                     <td className="title-cell">
@@ -255,7 +255,7 @@ const JobApprovalTable = () => {
       {rejectionModal && (
         <div className="rejection-modal-overlay">
           <div className="rejection-modal">
-            <h3>Rechazar Vacante</h3>
+            <h3>Rechazar vacante</h3>
             <p className="modal-subtitle">{selectedOffer?.title}</p>
 
             <label>Motivo del rechazo (será enviado a la institución):</label>

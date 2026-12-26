@@ -31,7 +31,7 @@ const ResendVerificationEmail = () => {
         <section id='resend-verification'>
             <div className='mx-auto container p-4 mt-12'>
                 <div className='bg-white p-6 w-full max-w-md mx-auto shadow-lg rounded-md'>
-                    <h2 className='text-2xl font-bold mb-4 text-center'>Reenviar Correo de Verificación</h2>
+                    <h2 className='text-2xl font-bold mb-4 text-center'>Reenviar correo de verificación</h2>
                     <p className='mb-6 text-center text-gray-600'>Si no recibiste el correo de verificación o el enlace expiró, puedes solicitar uno nuevo aquí.</p>
                     <form onSubmit={handleSubmit} className='flex flex-col gap-4'>
                         <div className='grid'>
@@ -52,7 +52,7 @@ const ResendVerificationEmail = () => {
                         </div>
                         <button 
                             disabled={loading}
-                            className='bg-red-600 hover:bg-red-700 text-white px-6 py-2 w-full rounded-md hover:scale-105 transition-all mt-4 disabled:bg-slate-400 disabled:cursor-not-allowed'
+                            className='bg-red-600 hover:bg-red-700 text-white px-6 py-2 w-full rounded-md transition-colors mt-4 disabled:bg-slate-400 disabled:cursor-not-allowed'
                         >
                             {loading ? 'Enviando...' : 'Reenviar Correo'}
                         </button>

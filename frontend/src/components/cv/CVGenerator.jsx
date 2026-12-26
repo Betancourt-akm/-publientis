@@ -56,7 +56,7 @@ const CVGenerator = ({ onClose }) => {
 
         <div className="modal-header">
           <FaFilePdf className="header-icon" />
-          <h2>Generar CV Pedagógico</h2>
+          <h2>Generar CV pedagógico</h2>
           <p>Exporta tu perfil profesional en formato PDF</p>
         </div>
 
@@ -68,35 +68,35 @@ const CVGenerator = ({ onClose }) => {
                 <li>
                   <FaCheckCircle className="check-icon" />
                   <div>
-                    <strong>Información de Contacto</strong>
+                    <strong>Información de contacto</strong>
                     <span>Nombre, email, teléfono, programa académico</span>
                   </div>
                 </li>
                 <li>
                   <FaCheckCircle className="check-icon" />
                   <div>
-                    <strong>Perfil Profesional</strong>
+                    <strong>Perfil profesional</strong>
                     <span>Áreas de especialización pedagógica</span>
                   </div>
                 </li>
                 <li>
                   <FaCheckCircle className="check-icon" />
                   <div>
-                    <strong>Formación Académica</strong>
+                    <strong>Formación académica</strong>
                     <span>Universidad, facultad, nivel académico</span>
                   </div>
                 </li>
                 <li>
                   <FaCheckCircle className="check-icon" />
                   <div>
-                    <strong>Experiencia Pedagógica</strong>
+                    <strong>Experiencia pedagógica</strong>
                     <span>Prácticas y vinculaciones realizadas</span>
                   </div>
                 </li>
                 <li>
                   <FaCheckCircle className="check-icon" />
                   <div>
-                    <strong>Portafolio Pedagógico</strong>
+                    <strong>Portafolio pedagógico</strong>
                     <span>Planes de aula, certificados, proyectos</span>
                   </div>
                 </li>
@@ -128,15 +128,14 @@ const CVGenerator = ({ onClose }) => {
           {success && (
             <div className="success-state">
               <FaCheckCircle className="success-icon" />
-              <h3>¡CV Generado Exitosamente!</h3>
+              <h3>¡CV generado exitosamente!</h3>
               <p>Tu CV se ha descargado automáticamente</p>
             </div>
           )}
 
           {error && (
             <div className="error-state">
-              <div className="error-icon">⚠️</div>
-              <h3>Error al Generar CV</h3>
+              <h3>Error al generar CV</h3>
               <p>{error}</p>
             </div>
           )}
@@ -149,7 +148,7 @@ const CVGenerator = ({ onClose }) => {
                 Cancelar
               </button>
               <button className="generate-btn" onClick={handleGenerateCV}>
-                <FaDownload /> Generar y Descargar
+                <FaDownload /> Generar y descargar
               </button>
             </>
           )}
@@ -160,7 +159,7 @@ const CVGenerator = ({ onClose }) => {
                 Cerrar
               </button>
               <button className="generate-btn" onClick={handleGenerateCV}>
-                <FaDownload /> Intentar de Nuevo
+                <FaDownload /> Intentar de nuevo
               </button>
             </>
           )}

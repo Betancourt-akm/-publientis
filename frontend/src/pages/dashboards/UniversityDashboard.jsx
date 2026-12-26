@@ -1,14 +1,6 @@
 import React, { useState, useEffect, useContext } from 'react';
 import { Context } from '../../context';
-import {
-  FaUniversity,
-  FaUsers,
-  FaGraduationCap,
-  FaBriefcase,
-  FaBuilding,
-  FaChartLine,
-  FaFileContract
-} from 'react-icons/fa';
+
 import axiosInstance from '../../utils/axiosInstance';
 import { LineChart, Line, BarChart, Bar, PieChart, Pie, Cell, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 import './UniversityDashboard.css';
@@ -65,7 +57,7 @@ const UniversityDashboard = () => {
     );
   }
 
-  const COLORS = ['#1F3C88', '#7c3aed', '#10b981', '#f59e0b', '#dc2626'];
+  const COLORS = ['#1F3C88', '#6C86C6', '#9AAEDB', '#C3CFEA', '#4562AE'];
 
   // Datos para gráficas
   const facultyData = hierarchy.faculties.map(faculty => ({
@@ -86,13 +78,9 @@ const UniversityDashboard = () => {
       {/* Header */}
       <div className="dashboard-header level-0">
         <div className="header-content">
-          <div className="header-icon">
-            <FaUniversity />
-          </div>
           <div className="header-info">
-            <span className="level-badge">Nivel 0 - Vista Macro</span>
             <h1>{hierarchy.university.name}</h1>
-            <p>Dashboard de Super Administración</p>
+            <p>Panel de la universidad</p>
           </div>
         </div>
       </div>
@@ -100,56 +88,41 @@ const UniversityDashboard = () => {
       {/* KPIs Globales */}
       <div className="kpis-grid">
         <div className="kpi-card primary">
-          <div className="kpi-icon">
-            <FaBuilding />
-          </div>
           <div className="kpi-content">
             <span className="kpi-value">{stats?.totalFaculties || 0}</span>
-            <span className="kpi-label">Facultades Activas</span>
+            <span className="kpi-label">Facultades activas</span>
             <span className="kpi-trend">Total en la universidad</span>
           </div>
         </div>
 
         <div className="kpi-card purple">
-          <div className="kpi-icon">
-            <FaGraduationCap />
-          </div>
           <div className="kpi-content">
             <span className="kpi-value">{stats?.totalPrograms || 0}</span>
-            <span className="kpi-label">Programas Académicos</span>
+            <span className="kpi-label">Programas académicos</span>
             <span className="kpi-trend">Todos los niveles</span>
           </div>
         </div>
 
         <div className="kpi-card success">
-          <div className="kpi-icon">
-            <FaUsers />
-          </div>
           <div className="kpi-content">
             <span className="kpi-value">{stats?.totalStudents || 0}</span>
-            <span className="kpi-label">Estudiantes Activos</span>
+            <span className="kpi-label">Estudiantes activos</span>
             <span className="kpi-trend">{stats?.totalGraduates || 0} egresados</span>
           </div>
         </div>
 
         <div className="kpi-card warning">
-          <div className="kpi-icon">
-            <FaBriefcase />
-          </div>
           <div className="kpi-content">
             <span className="kpi-value">{stats?.placementRate || 0}%</span>
-            <span className="kpi-label">Tasa Global de Vinculación</span>
+            <span className="kpi-label">Tasa global de vinculación</span>
             <span className="kpi-trend">Todas las facultades</span>
           </div>
         </div>
 
         <div className="kpi-card info">
-          <div className="kpi-icon">
-            <FaFileContract />
-          </div>
           <div className="kpi-content">
             <span className="kpi-value">{stats?.activeConvenios || 0}</span>
-            <span className="kpi-label">Convenios Activos</span>
+            <span className="kpi-label">Convenios activos</span>
             <span className="kpi-trend">Instituciones aliadas</span>
           </div>
         </div>
@@ -159,7 +132,7 @@ const UniversityDashboard = () => {
       <div className="charts-grid">
         {/* Rendimiento por Facultad */}
         <div className="chart-card">
-          <h3>📊 Rendimiento por Facultad</h3>
+          <h3>Rendimiento por facultad</h3>
           <ResponsiveContainer width="100%" height={300}>
             <BarChart data={facultyData}>
               <CartesianGrid strokeDasharray="3 3" />
@@ -168,14 +141,14 @@ const UniversityDashboard = () => {
               <Tooltip />
               <Legend />
               <Bar dataKey="estudiantes" fill="#1F3C88" name="Estudiantes" />
-              <Bar dataKey="egresados" fill="#10b981" name="Egresados" />
+              <Bar dataKey="egresados" fill="#9AAEDB" name="Egresados" />
             </BarChart>
           </ResponsiveContainer>
         </div>
 
         {/* Tasa de Vinculación */}
         <div className="chart-card">
-          <h3>🎯 Tasa de Vinculación por Facultad</h3>
+          <h3>Tasa de vinculación por facultad</h3>
           <ResponsiveContainer width="100%" height={300}>
             <PieChart>
               <Pie
@@ -185,7 +158,7 @@ const UniversityDashboard = () => {
                 labelLine={false}
                 label={({ name, value }) => `${name}: ${value}%`}
                 outerRadius={80}
-                fill="#8884d8"
+                fill="#6C86C6"
                 dataKey="value"
               >
                 {placementData.map((entry, index) => (
@@ -200,7 +173,7 @@ const UniversityDashboard = () => {
 
       {/* Tabla de Facultades */}
       <div className="faculties-table-section">
-        <h3>🏛️ Gestión de Facultades</h3>
+        <h3>Gestión de facultades</h3>
         <div className="table-container">
           <table className="faculties-table">
             <thead>
@@ -232,7 +205,7 @@ const UniversityDashboard = () => {
                     </span>
                   </td>
                   <td>
-                    <button className="action-btn-small">Ver Detalle</button>
+                    <button className="action-btn-small">Ver detalle</button>
                   </td>
                 </tr>
               ))}
@@ -243,7 +216,7 @@ const UniversityDashboard = () => {
 
       {/* Programas por Facultad */}
       <div className="programs-overview">
-        <h3>📚 Programas Académicos por Facultad</h3>
+        <h3>Programas académicos por facultad</h3>
         <div className="programs-grid">
           {hierarchy.faculties.map(faculty => (
             <div key={faculty._id} className="faculty-programs-card">

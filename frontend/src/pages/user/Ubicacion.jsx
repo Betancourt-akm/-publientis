@@ -78,18 +78,18 @@ const Ubicacion = () => {
   if (!user?._id) {
     return (
       <div className="flex justify-center items-center min-h-screen">
-        <div className="animate-spin rounded-full h-16 w-16 border-b-2 border-[#F2B705]"></div>
+        <div className="animate-spin rounded-full h-16 w-16 border-b-2 border-[#1F3C88]"></div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 py-8">
+    <div className="min-h-screen bg-gray-50 py-8">
       <div className="max-w-4xl mx-auto px-4">
         {/* Header con info del usuario */}
         <div className="bg-white rounded-2xl shadow-lg p-6 mb-6">
           <div className="flex items-center gap-4 mb-4">
-            <div className="w-16 h-16 bg-gradient-to-r from-[#1F3C88] to-[#F2B705] rounded-full flex items-center justify-center">
+            <div className="w-16 h-16 bg-[#1F3C88] rounded-full flex items-center justify-center">
               <FaUserCircle className="text-3xl text-white" />
             </div>
             <div>
@@ -99,9 +99,9 @@ const Ubicacion = () => {
           </div>
 
           {detectedLocation && (
-            <div className="bg-[#FFF9E6] border border-[#F2B705]/20 rounded-lg p-4">
+            <div className="bg-[#F6F7F9] border border-[#1F3C88]/20 rounded-lg p-4">
               <p className="text-sm flex items-center gap-2 text-[#1F3C88]">
-                <FaCheckCircle className="text-[#F2B705]" />
+                <FaCheckCircle className="text-[#1F3C88]" />
                 <span>Detectamos que estás en: <strong>{detectedLocation.city}, {detectedLocation.region}</strong></span>
               </p>
             </div>
@@ -111,9 +111,9 @@ const Ubicacion = () => {
         {/* Card principal de selección */}
         <div className="bg-white rounded-2xl shadow-lg overflow-hidden">
           {/* Header del card */}
-          <div className="bg-gradient-to-r from-[#1F3C88] to-[#2A4FA3] p-6 text-white">
+          <div className="bg-[#1F3C88] p-6 text-white">
             <div className="flex items-center gap-3 mb-2">
-              <FaMapMarkerAlt className="text-3xl text-[#F2B705]" />
+              <FaMapMarkerAlt className="text-3xl text-[#1F3C88]" />
               <div>
                 <h2 className="text-2xl font-bold">¿Dónde quieres recibir tus pedidos?</h2>
                 <p className="text-sm opacity-90 mt-1">
@@ -132,7 +132,7 @@ const Ubicacion = () => {
                 placeholder="Busca tu ciudad o departamento..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-12 pr-4 py-4 border-2 border-gray-200 rounded-xl focus:border-[#F2B705] focus:outline-none text-gray-700 placeholder-gray-400 text-lg"
+                className="w-full pl-12 pr-4 py-4 border-2 border-gray-200 rounded-xl focus:border-[#1F3C88] focus:outline-none text-gray-700 placeholder-gray-400 text-lg"
                 autoFocus
               />
             </div>
@@ -149,10 +149,10 @@ const Ubicacion = () => {
                 <button
                   key={city.id}
                   onClick={() => handleCitySelect(city)}
-                  className={`text-left p-5 rounded-xl border-2 transition-all transform hover:scale-[1.02] ${
+                  className={`text-left p-5 rounded-xl border-2 transition-colors transform ${
                     selectedCity?.id === city.id
-                      ? 'border-[#F2B705] bg-[#FFF9E6] shadow-lg scale-[1.02]'
-                      : 'border-gray-200 hover:border-[#F2B705] hover:bg-gray-50 hover:shadow-md'
+                      ? 'border-[#1F3C88] bg-[#F6F7F9] shadow-lg scale-[1.02]'
+                      : 'border-gray-200 hover:border-[#1F3C88] hover:bg-gray-50 hover:shadow-md'
                   }`}
                 >
                   <div className="flex items-start justify-between">
@@ -160,7 +160,7 @@ const Ubicacion = () => {
                       <div className="flex items-center gap-2 mb-1">
                         <h3 className="font-bold text-gray-900 text-lg">{city.name}</h3>
                         {selectedCity?.id === city.id && (
-                          <FaCheckCircle className="text-[#F2B705] text-xl animate-bounce" />
+                          <FaCheckCircle className="text-[#1F3C88] text-xl " />
                         )}
                       </div>
                       <p className="text-sm text-gray-600 mb-3">{city.department}</p>
@@ -205,9 +205,9 @@ const Ubicacion = () => {
               <button
                 onClick={handleConfirm}
                 disabled={!selectedCity}
-                className={`flex-1 px-6 py-4 rounded-xl font-semibold transition-all text-lg ${
+                className={`flex-1 px-6 py-4 rounded-xl font-semibold transition-colors text-lg ${
                   selectedCity
-                    ? 'bg-[#F2B705] text-white hover:bg-[#d9a305] shadow-lg hover:shadow-xl transform hover:-translate-y-1'
+                    ? 'bg-[#1F3C88] text-white hover:bg-[#4A5366] shadow-lg hover:shadow-xl transform '
                     : 'bg-gray-300 text-gray-500 cursor-not-allowed'
                 }`}
               >
@@ -215,9 +215,9 @@ const Ubicacion = () => {
               </button>
             </div>
             
-            <div className="mt-4 p-4 bg-[#FFF9E6] rounded-lg">
+            <div className="mt-4 p-4 bg-[#F6F7F9] rounded-lg">
               <p className="text-sm text-[#1F3C88] text-center font-medium">
-                💡 Envío gratis en compras superiores a $100,000
+                Envío gratis en compras superiores a $100,000
               </p>
             </div>
           </div>

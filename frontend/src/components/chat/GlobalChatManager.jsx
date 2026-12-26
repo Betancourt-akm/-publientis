@@ -3,10 +3,7 @@ import { Context } from '../../context';
 import axiosInstance from '../../utils/axiosInstance';
 import io from 'socket.io-client';
 import getBackendUrl from '../../utils/getBackendUrl';
-import {
-  FaTimes, FaPaperPlane, FaUserFriends, FaChevronDown,
-  FaCircle, FaSearch, FaMinus,
-} from 'react-icons/fa';
+import { FaTimes, FaPaperPlane, FaUserFriends, FaCircle, FaSearch, FaMinus } from 'react-icons/fa';
 
 const MAX_WINDOWS = 3;
 
@@ -43,7 +40,7 @@ const ChatWindow = ({ chat, currentUser, onClose, onMinimize, onSend, onChange, 
             <img src={chat.friend.profilePic} alt={chat.friend.name}
               className="w-8 h-8 rounded-full object-cover" />
           ) : (
-            <div className="w-8 h-8 rounded-full bg-gradient-to-br from-blue-500 to-blue-600
+            <div className="w-8 h-8 rounded-full bg-blue-500
               flex items-center justify-center text-white text-sm font-semibold">
               {chat.friend.name?.charAt(0)}
             </div>
@@ -80,7 +77,7 @@ const ChatWindow = ({ chat, currentUser, onClose, onMinimize, onSend, onChange, 
               <div className="text-center text-gray-400 text-sm mt-16">Cargando…</div>
             ) : chat.messages.length === 0 ? (
               <div className="text-center text-gray-400 text-sm mt-16">
-                Inicia la conversación con {chat.friend.name.split(' ')[0]} 👋
+                Inicia la conversación con {chat.friend.name.split(' ')[0]} 
               </div>
             ) : (
               chat.messages.map((msg, i) => {
@@ -370,7 +367,7 @@ const GlobalChatManager = () => {
                       {f.profilePic ? (
                         <img src={f.profilePic} alt={f.name} className="w-9 h-9 rounded-full object-cover" />
                       ) : (
-                        <div className="w-9 h-9 rounded-full bg-gradient-to-br from-blue-400 to-blue-600
+                        <div className="w-9 h-9 rounded-full bg-blue-400
                           flex items-center justify-center text-white text-sm font-semibold">
                           {f.name?.charAt(0)}
                         </div>

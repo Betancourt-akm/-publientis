@@ -41,7 +41,7 @@ const SessionManager = () => {
       const remainingMinutes = SESSION_TIMEOUT - minutesInactive;
       
       toast.warning(
-        `⚠️ Tu sesión expirará en ${remainingMinutes} minuto${remainingMinutes > 1 ? 's' : ''} por inactividad. Haz clic en cualquier lugar para mantenerla activa.`,
+        `Tu sesión expirará en ${remainingMinutes} minuto${remainingMinutes > 1 ? 's' : ''} por inactividad. Haz clic en cualquier lugar para mantenerla activa.`,
         {
           toastId: 'session-warning',
           autoClose: false,

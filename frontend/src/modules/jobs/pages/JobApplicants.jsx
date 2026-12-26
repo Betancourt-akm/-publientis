@@ -10,13 +10,13 @@ import PortfolioModal from '../../../components/PortfolioModal/PortfolioModal';
 import './JobApplicants.css';
 
 const STATUS_CONFIG = {
-  postulado: { label: 'Postulado', color: '#6366f1', next: ['en_revision', 'rechazado'] },
-  en_revision: { label: 'En revisión', color: '#f59e0b', next: ['preseleccionado', 'rechazado'] },
-  preseleccionado: { label: 'Preseleccionado', color: '#8b5cf6', next: ['entrevista', 'rechazado'] },
-  entrevista: { label: 'Entrevista', color: '#3b82f6', next: ['aceptado', 'rechazado'] },
-  aceptado: { label: 'Aceptado', color: '#10b981', next: [] },
-  rechazado: { label: 'Rechazado', color: '#ef4444', next: [] },
-  retirado: { label: 'Retirado', color: '#9ca3af', next: [] }
+  postulado: { label: 'Postulado', color: '#1F3C88', next: ['en_revision', 'rechazado'] },
+  en_revision: { label: 'En revisión', color: '#4A5366', next: ['preseleccionado', 'rechazado'] },
+  preseleccionado: { label: 'Preseleccionado', color: '#6C86C6', next: ['entrevista', 'rechazado'] },
+  entrevista: { label: 'Entrevista', color: '#4562AE', next: ['aceptado', 'rechazado'] },
+  aceptado: { label: 'Aceptado', color: '#1F3C88', next: [] },
+  rechazado: { label: 'Rechazado', color: '#A8443B', next: [] },
+  retirado: { label: 'Retirado', color: '#6E788C', next: [] }
 };
 
 const JobApplicants = () => {
@@ -150,7 +150,7 @@ const JobApplicants = () => {
 
       {job && (
         <div className="job-applicants__header">
-          <h1 className="job-applicants__title"><FaUsers /> Postulantes</h1>
+          <h1 className="job-applicants__title">Postulantes</h1>
           <p className="job-applicants__job-name">{job.title}</p>
           <div className="job-applicants__stats-row">
             <span><FaUsers /> {job.applicationCount} postulaciones</span>
@@ -219,7 +219,7 @@ const JobApplicants = () => {
                     onClick={() => handleViewPortfolio(app)}
                     className="job-applicants__action-btn job-applicants__action-btn--portfolio"
                   >
-                    <FaFileAlt /> Ver Portafolio
+                    <FaFileAlt /> Ver portafolio
                   </button>
                   {user?.role === 'ORGANIZATION' && (
                     <button

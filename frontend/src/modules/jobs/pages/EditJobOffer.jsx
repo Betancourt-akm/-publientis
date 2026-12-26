@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { FaBriefcase, FaPlus, FaTimes, FaSave, FaArrowLeft } from 'react-icons/fa';
+import { FaPlus, FaTimes, FaSave, FaArrowLeft } from 'react-icons/fa';
 import jobService from '../services/jobService';
 import SEO from '../../../components/common/SEO';
 import './CreateJobOffer.css';
@@ -167,13 +167,13 @@ const EditJobOffer = () => {
 
   return (
     <div className="create-job">
-      <SEO title="Editar Oferta Laboral" description="Modifica tu oferta laboral" />
+      <SEO title="Editar oferta Laboral" description="Modifica tu oferta laboral" />
 
-      <button className="create-job__cancel" onClick={() => navigate(-1)} style={{ marginBottom: '1rem', display: 'inline-flex', alignItems: 'center', gap: '0.5rem', border: 'none', background: 'none', color: '#6366f1', fontWeight: 600, cursor: 'pointer', padding: 0 }}>
+      <button className="create-job__cancel" onClick={() => navigate(-1)} style={{ marginBottom: '1rem', display: 'inline-flex', alignItems: 'center', gap: '0.5rem', border: 'none', background: 'none', color: '#1F3C88', fontWeight: 600, cursor: 'pointer', padding: 0 }}>
         <FaArrowLeft /> Volver
       </button>
 
-      <h1 className="create-job__title"><FaBriefcase /> Editar Oferta</h1>
+      <h1 className="create-job__title">Editar oferta</h1>
       <p className="create-job__subtitle">Si cambias datos significativos, la oferta podría requerir re-aprobación</p>
 
       <form className="create-job__form" onSubmit={handleSubmit}>
@@ -191,7 +191,7 @@ const EditJobOffer = () => {
             <div className="create-job__field">
               <label htmlFor="type">Tipo</label>
               <select id="type" name="type" value={form.type} onChange={handleChange}>
-                <option value="practica">Práctica Profesional</option>
+                <option value="practica">Práctica profesional</option>
                 <option value="empleo">Empleo</option>
                 <option value="voluntariado">Voluntariado</option>
                 <option value="investigacion">Investigación</option>

@@ -25,9 +25,9 @@
   
   .filter-title {
     font-size: 16px;
-    font-weight: bold;
-    color: #607d8b;
-    border-bottom: 1px solid #cfd8dc;
+    font-weight: 600;
+    color: var(--ink-600);
+    border-bottom: 1px solid var(--gray-300);
     padding-bottom: 8px;
   }
   
@@ -50,8 +50,8 @@
   
   .search-results-count {
     font-size: 18px;
-    font-weight: bold;
-    color: #37474f;
+    font-weight: 600;
+    color: var(--gray-700);
     margin-bottom: 16px;
   }
   

@@ -1,10 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useParams, useNavigate } from 'react-router-dom';
-import {
-  FaBriefcase, FaMapMarkerAlt, FaClock, FaBuilding, FaMoneyBillWave,
-  FaGraduationCap, FaLaptopHouse, FaUsers, FaEye, FaPaperPlane,
-  FaArrowLeft, FaCheckCircle, FaCalendarAlt, FaFilePdf, FaLayerGroup, FaUser
-} from 'react-icons/fa';
+import { FaMapMarkerAlt, FaClock, FaGraduationCap, FaLaptopHouse, FaPaperPlane, FaArrowLeft, FaCheckCircle, FaFilePdf, FaLayerGroup, FaUser } from 'react-icons/fa';
 import { useSelector } from 'react-redux';
 import axiosInstance from '../../../utils/axiosInstance';
 import jobService from '../services/jobService';
@@ -14,7 +10,7 @@ import ActionGate from '../../../components/engagement/ActionGate';
 import './JobDetail.css';
 
 const TYPE_LABELS = {
-  practica: 'Práctica Profesional',
+  practica: 'Práctica profesional',
   empleo: 'Empleo',
   voluntariado: 'Voluntariado',
   investigacion: 'Investigación'
@@ -153,7 +149,7 @@ const JobDetail = () => {
         setShowApplyForm(false);
         setApplyFeedback({
           type: 'success',
-          text: '¡Postulación enviada con tu perfil, CV y procesos estudiantiles!'
+          text: 'Postulación enviada con tu perfil, CV y procesos'
         });
       }
     } catch (error) {
@@ -217,7 +213,6 @@ const JobDetail = () => {
 
           <div className="job-detail__meta">
             <span>
-              <FaBuilding />{' '}
               {job.organization?._id ? (
                 <Link to={`/empresa/${job.organization._id}`} className="job-detail__track-link" style={{ display: 'inline', marginTop: 0 }}>
                   {job.organization.name}
@@ -227,10 +222,10 @@ const JobDetail = () => {
               )}
             </span>
             {job.location?.city && (
-              <span><FaMapMarkerAlt /> {job.location.city}{job.location.state ? `, ${job.location.state}` : ''}</span>
+              <span>{job.location.city}{job.location.state ? `, ${job.location.state}` : ''}</span>
             )}
-            <span><FaEye /> {job.viewCount} visualizaciones</span>
-            <span><FaUsers /> {job.applicationCount} postulaciones</span>
+            <span>{job.viewCount} visualizaciones</span>
+            <span>{job.applicationCount} postulaciones</span>
           </div>
 
           <section className="job-detail__section">
@@ -255,7 +250,7 @@ const JobDetail = () => {
 
           {job.targetFaculties?.length > 0 && (
             <section className="job-detail__section">
-              <h2><FaGraduationCap /> Facultades</h2>
+              <h2>Facultades</h2>
               <div className="job-detail__faculties">
                 {job.targetFaculties.map(f => (
                   <span key={f} className="job-detail__faculty-tag">{f}</span>
@@ -266,10 +261,10 @@ const JobDetail = () => {
 
           {job.tags?.length > 0 && (
             <section className="job-detail__section">
-              <h2>Tags</h2>
+              <h2>Temas</h2>
               <div className="job-detail__tags">
                 {job.tags.map(tag => (
-                  <span key={tag} className="job-detail__tag">#{tag}</span>
+                  <span key={tag} className="job-detail__tag">{tag}</span>
                 ))}
               </div>
             </section>
@@ -282,37 +277,37 @@ const JobDetail = () => {
             <h3>Detalles</h3>
 
             <div className="job-detail__info-row">
-              <span className="job-detail__info-label"><FaMoneyBillWave /> Compensación</span>
+              <span className="job-detail__info-label">Compensación</span>
               <span className="job-detail__info-value">
                 {COMPENSATION_LABELS[job.compensation?.type]}
                 {job.compensation?.type === 'remunerada' && job.compensation?.amount > 0 && (
-                  <strong> — ${job.compensation.amount.toLocaleString('es-CO')} {job.compensation.currency}</strong>
+                  <strong>, ${job.compensation.amount.toLocaleString('es-CO')} {job.compensation.currency}</strong>
                 )}
               </span>
             </div>
 
             <div className="job-detail__info-row">
-              <span className="job-detail__info-label"><FaUsers /> Vacantes</span>
+              <span className="job-detail__info-label">Vacantes</span>
               <span className="job-detail__info-value">{job.slots}</span>
             </div>
 
             {job.duration?.value > 0 && (
               <div className="job-detail__info-row">
-                <span className="job-detail__info-label"><FaClock /> Duración</span>
+                <span className="job-detail__info-label">Duración</span>
                 <span className="job-detail__info-value">{job.duration.value} {job.duration.unit}</span>
               </div>
             )}
 
             {job.startDate && (
               <div className="job-detail__info-row">
-                <span className="job-detail__info-label"><FaCalendarAlt /> Inicio</span>
+                <span className="job-detail__info-label">Inicio</span>
                 <span className="job-detail__info-value">{formatDate(job.startDate)}</span>
               </div>
             )}
 
             {job.applicationDeadline && (
               <div className="job-detail__info-row">
-                <span className="job-detail__info-label"><FaClock /> Fecha límite</span>
+                <span className="job-detail__info-label">Fecha límite</span>
                 <span className="job-detail__info-value job-detail__info-value--deadline">
                   {formatDate(job.applicationDeadline)}
                 </span>
@@ -379,7 +374,7 @@ const JobDetail = () => {
                   </div>
                 ) : !showcasePreview.loading && (
                   <p className="job-detail__showcase-tip">
-                    Tip: subir al menos 1 proceso en{' '}
+                    Subir al menos 1 proceso en{' '}
                     <Link to="/perfil/portafolio">Mi portafolio</Link> aumenta tu visibilidad ante empresas.
                   </p>
                 )}
@@ -412,7 +407,7 @@ const JobDetail = () => {
               )}
 
               <textarea
-                placeholder="Mensaje breve opcional — destaca un proyecto o proceso relevante para esta oportunidad..."
+                placeholder="Mensaje breve opcional: un proyecto o proceso relevante para esta oportunidad"
                 value={coverLetter}
                 onChange={(e) => setCoverLetter(e.target.value)}
                 rows={4}
@@ -459,7 +454,7 @@ const JobDetail = () => {
                 type="button"
                 className="job-detail__apply-btn job-detail__apply-btn--full"
               >
-                <FaPaperPlane /> Postularme con mi perfil y procesos
+                <FaPaperPlane /> Postularme
               </button>
             </ActionGate>
           )}

@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useContext } from 'react';
 import { Context } from '../../context';
-import { FaCheckCircle, FaUsers, FaClock, FaBriefcase, FaChartLine, FaExclamationTriangle } from 'react-icons/fa';
+import { FaChartLine, FaExclamationTriangle } from 'react-icons/fa';
 import axiosInstance from '../../utils/axiosInstance';
 import { LineChart, Line, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, Cell, LabelList } from 'recharts';
 import './MatchmakingDashboard.css';
@@ -89,7 +89,7 @@ const MatchmakingDashboard = () => {
     <div className="matchmaking-dashboard">
       <header className="dashboard-header">
         <div className="header-content">
-          <h1>🎯 Dashboard de Matchmaking</h1>
+          <h1>Matchmaking</h1>
           <p className="subtitle">
             {user.role === 'DOCENTE' && 'Vista de Programa'}
             {user.role === 'FACULTY' && 'Vista de Facultad'}
@@ -101,7 +101,7 @@ const MatchmakingDashboard = () => {
             fetchDashboardData();
             fetchAlerts();
           }}>
-            🔄 Actualizar
+            Actualizar
           </button>
         </div>
       </header>
@@ -110,42 +110,30 @@ const MatchmakingDashboard = () => {
       <section className="kpi-section">
         <div className="kpi-grid">
           <div className="kpi-card success">
-            <div className="kpi-icon">
-              <FaCheckCircle />
-            </div>
             <div className="kpi-content">
               <h3>{kpis.indiceVerificacion}%</h3>
-              <p>Índice de Verificación</p>
+              <p>Índice de verificación</p>
               <small>{kpis.estudiantesVerificados} de {kpis.totalEstudiantes} verificados</small>
             </div>
           </div>
 
           <div className="kpi-card info">
-            <div className="kpi-icon">
-              <FaUsers />
-            </div>
             <div className="kpi-content">
               <h3>{kpis.matchesActivos}</h3>
-              <p>Matches Activos</p>
+              <p>Matches activos</p>
               <small>Últimos 7 días</small>
             </div>
           </div>
 
           <div className="kpi-card warning">
-            <div className="kpi-icon">
-              <FaClock />
-            </div>
             <div className="kpi-content">
               <h3>{kpis.tasaRespuestaPromedio}h</h3>
-              <p>Tasa de Respuesta</p>
+              <p>Tasa de respuesta</p>
               <small>Tiempo promedio</small>
             </div>
           </div>
 
           <div className="kpi-card primary">
-            <div className="kpi-icon">
-              <FaBriefcase />
-            </div>
             <div className="kpi-content">
               <h3>{kpis.totalMatches}</h3>
               <p>Total Matches</p>
@@ -159,7 +147,7 @@ const MatchmakingDashboard = () => {
       {alerts.length > 0 && (
         <section className="alerts-section">
           <h2>
-            <FaExclamationTriangle /> Alertas de Match ({alerts.length})
+            Vinculaciones por atender ({alerts.length})
           </h2>
           <div className="alerts-grid">
             {alerts.map((alert) => (
@@ -187,10 +175,10 @@ const MatchmakingDashboard = () => {
 
                 <div className="alert-footer">
                   <button className="btn-secondary" onClick={() => setSelectedAlert(alert)}>
-                    Ver Detalles
+                    Ver detalles
                   </button>
                   <button className="btn-primary" onClick={() => handleFollowUp(alert._id, 'contacted')}>
-                    Marcar Seguimiento
+                    Marcar seguimiento
                   </button>
                 </div>
               </div>
@@ -202,7 +190,7 @@ const MatchmakingDashboard = () => {
       {/* Tabla de Matches Recientes */}
       <section className="matches-section">
         <h2>
-          <FaChartLine /> Matches Recientes
+          Matches recientes
         </h2>
         <div className="table-container">
           <table className="matches-table">
@@ -253,34 +241,34 @@ const MatchmakingDashboard = () => {
       {/* Gráficas de Tendencias */}
       <section className="charts-section">
         <div className="chart-container">
-          <h3>Distribución por Tipo de Acción</h3>
+          <h3>Distribución por tipo de acción</h3>
           {matchesPorAccion && matchesPorAccion.length > 0 ? (
             <ResponsiveContainer width="100%" height={300}>
               <BarChart data={matchesPorAccion} margin={{ top: 20, right: 20, left: 0, bottom: 5 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#DFE3EA" vertical={false} />
                 <XAxis
                   dataKey="_id"
-                  tick={{ fill: '#64748b', fontSize: 11 }}
+                  tick={{ fill: '#5B6579', fontSize: 11 }}
                   axisLine={false}
                   tickLine={false}
                   tickFormatter={(v) => getActionLabel(v)}
                 />
-                <YAxis tick={{ fill: '#94a3b8', fontSize: 11 }} axisLine={false} tickLine={false} />
+                <YAxis tick={{ fill: '#6E788C', fontSize: 11 }} axisLine={false} tickLine={false} />
                 <Tooltip
                   formatter={(value) => [value, 'Cantidad']}
                   labelFormatter={(label) => getActionLabel(label)}
-                  contentStyle={{ borderRadius: 8, border: '1px solid #e2e8f0', fontSize: 12 }}
+                  contentStyle={{ borderRadius: 8, border: '1px solid #DFE3EA', fontSize: 12 }}
                 />
                 <Bar dataKey="count" radius={[6, 6, 0, 0]} maxBarSize={56} name="Interacciones">
-                  <LabelList dataKey="count" position="top" style={{ fill: '#475569', fontSize: 11, fontWeight: 600 }} />
+                  <LabelList dataKey="count" position="top" style={{ fill: '#4A5366', fontSize: 11, fontWeight: 600 }} />
                   {matchesPorAccion.map((entry, index) => (
-                    <Cell key={`cell-${index}`} fill={['#1F3C88','#2563EB','#3B82F6','#60A5FA','#34D399','#10B981'][index % 6]} />
+                    <Cell key={`cell-${index}`} fill="#1F3C88" />
                   ))}
                 </Bar>
               </BarChart>
             </ResponsiveContainer>
           ) : (
-            <div style={{ padding: '2rem', textAlign: 'center', color: '#94a3b8' }}>
+            <div style={{ padding: '2rem', textAlign: 'center', color: '#6E788C' }}>
               No hay datos de acciones registradas aún.
             </div>
           )}
@@ -309,7 +297,7 @@ const MatchmakingDashboard = () => {
                 <p><strong>Programa:</strong> {selectedAlert.student.academicProgramRef?.name}</p>
               </div>
               <div className="detail-section">
-                <h4>Notas de Seguimiento</h4>
+                <h4>Notas de seguimiento</h4>
                 <textarea
                   value={followUpNote}
                   onChange={(e) => setFollowUpNote(e.target.value)}
@@ -323,7 +311,7 @@ const MatchmakingDashboard = () => {
                 Cancelar
               </button>
               <button className="btn-success" onClick={() => handleFollowUp(selectedAlert._id, 'completed')}>
-                Marcar Completado
+                Marcar completado
               </button>
             </div>
           </div>

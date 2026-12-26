@@ -128,7 +128,7 @@ const PublicationComposer = ({ onPublished }) => {
           <div className="flex gap-3 items-center">
             {user.profilePic
               ? <img src={user.profilePic} alt={user.name} className="w-10 h-10 rounded-full object-cover shrink-0" />
-              : <div className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center text-white font-semibold shrink-0">{user.name?.charAt(0)}</div>
+              : <div className="w-10 h-10 rounded-full bg-blue-500 flex items-center justify-center text-white font-semibold shrink-0">{user.name?.charAt(0)}</div>
             }
             <button
               onClick={() => setExpanded(true)}
@@ -162,7 +162,7 @@ const PublicationComposer = ({ onPublished }) => {
           <div className="flex items-center gap-3">
             {user.profilePic
               ? <img src={user.profilePic} alt={user.name} className="w-10 h-10 rounded-full object-cover" />
-              : <div className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center text-white font-semibold">{user.name?.charAt(0)}</div>
+              : <div className="w-10 h-10 rounded-full bg-blue-500 flex items-center justify-center text-white font-semibold">{user.name?.charAt(0)}</div>
             }
             <div>
               <p className="font-semibold text-gray-900 text-sm">{user.name}</p>
@@ -184,7 +184,7 @@ const PublicationComposer = ({ onPublished }) => {
               return (
                 <button key={t.value} type="button"
                   onClick={() => setType(t.value)}
-                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition-all ${
+                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors ${
                     type === t.value ? t.color + ' ring-2 ring-offset-1 ring-current' : 'bg-gray-100 text-gray-600 border-gray-200 hover:bg-gray-200'
                   }`}
                 >

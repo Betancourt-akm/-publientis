@@ -57,7 +57,7 @@ const EmailVerification = () => {
   };
 
   return (
-    <section className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center p-4">
+    <section className="min-h-screen bg-blue-50 flex items-center justify-center p-4">
       <div className="bg-white rounded-2xl shadow-2xl p-8 w-full max-w-md text-center">
         {/* Icono principal */}
         <div className="mb-6">
@@ -81,9 +81,9 @@ const EmailVerification = () => {
         {/* Mensaje principal */}
         <div className="mb-6">
           <p className="text-gray-700 mb-4 text-lg">
-            Tu registro fue exitoso. Para completar el proceso y activar tu cuenta, hemos enviado un email de verificación a:
+            Enviamos un enlace de verificación a:
           </p>
-          <div className="bg-gradient-to-r from-indigo-50 to-blue-50 rounded-lg p-4 mb-4 border border-indigo-200">
+          <div className="bg-indigo-50 rounded-lg p-4 mb-4 border border-indigo-200">
             <p className="font-semibold text-indigo-700 break-all text-lg">
               {email}
             </p>
@@ -96,7 +96,7 @@ const EmailVerification = () => {
               <p className="font-semibold text-yellow-800">Importante:</p>
             </div>
             <p className="text-yellow-700 text-sm">
-              Tu cuenta no estará activa hasta que verifiques tu correo electrónico. No podrás iniciar sesión hasta completar este paso.
+              Ábrelo para activar tu cuenta.
             </p>
           </div>
         </div>
@@ -111,7 +111,7 @@ const EmailVerification = () => {
             </li>
             <li className="flex items-start">
               <span className="bg-blue-200 text-blue-800 rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold mr-3 mt-0.5">2</span>
-              <span>Busca un email de <strong>MachTAI</strong> con el asunto "Verificación de cuenta"</span>
+              <span>Busca un email de <strong>MachTAI</strong> con el asunto "verificación de cuenta"</span>
             </li>
             <li className="flex items-start">
               <span className="bg-blue-200 text-blue-800 rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold mr-3 mt-0.5">3</span>
@@ -162,7 +162,7 @@ const EmailVerification = () => {
               <strong>¿No encuentras el email?</strong>
             </p>
             <div className="text-xs text-gray-500 space-y-1">
-              <p>• Revisa tu carpeta de <strong>spam</strong> o <strong>correo no deseado</strong></p>
+              <p>• revisa tu carpeta de <strong>spam</strong> o <strong>correo no deseado</strong></p>
               <p>• Puede tardar unos minutos en llegar</p>
               <p>• Verifica que escribiste bien tu email</p>
               <p>• Si no llega, usa el botón "Reenviar Email"</p>

@@ -6,12 +6,12 @@ import SEO from '../../../components/common/SEO';
 import './MyOffers.css';
 
 const STATUS_CONFIG = {
-  borrador: { label: 'Borrador', color: '#9ca3af', icon: <FaEdit /> },
-  pendiente_aprobacion: { label: 'Pendiente', color: '#f59e0b', icon: <FaClock /> },
-  activa: { label: 'Activa', color: '#10b981', icon: <FaCheckCircle /> },
-  pausada: { label: 'Pausada', color: '#6b7280', icon: <FaPause /> },
-  cerrada: { label: 'Cerrada', color: '#374151', icon: <FaBan /> },
-  rechazada: { label: 'Rechazada', color: '#ef4444', icon: <FaBan /> }
+  borrador: { label: 'Borrador', color: '#6E788C', icon: <FaEdit /> },
+  pendiente_aprobacion: { label: 'Pendiente', color: '#4A5366', icon: <FaClock /> },
+  activa: { label: 'Activa', color: '#1F3C88', icon: <FaCheckCircle /> },
+  pausada: { label: 'Pausada', color: '#5B6579', icon: <FaPause /> },
+  cerrada: { label: 'Cerrada', color: '#343C4E', icon: <FaBan /> },
+  rechazada: { label: 'Rechazada', color: '#A8443B', icon: <FaBan /> }
 };
 
 const MyOffers = () => {
@@ -63,12 +63,12 @@ const MyOffers = () => {
 
   return (
     <div className="my-offers">
-      <SEO title="Mis Ofertas" description="Gestiona las ofertas laborales de tu organización" />
+      <SEO title="Mis ofertas" description="Gestiona las ofertas laborales de tu organización" />
 
       <div className="my-offers__header">
-        <h1 className="my-offers__title"><FaBriefcase /> Mis Ofertas</h1>
+        <h1 className="my-offers__title">Mis ofertas</h1>
         <button className="my-offers__create-btn" onClick={() => navigate('/jobs/create')}>
-          <FaPlus /> Nueva Oferta
+          <FaPlus /> Nueva oferta
         </button>
       </div>
 
@@ -88,7 +88,6 @@ const MyOffers = () => {
         <div className="my-offers__empty">
           <FaBriefcase className="my-offers__empty-icon" />
           <h3>No tienes ofertas publicadas</h3>
-          <p>Crea tu primera oferta para atraer talento universitario</p>
           <button onClick={() => navigate('/jobs/create')} className="my-offers__create-btn">
             <FaPlus /> Crear oferta
           </button>

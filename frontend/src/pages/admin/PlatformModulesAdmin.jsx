@@ -20,39 +20,35 @@ import './PlatformModulesAdmin.css';
 const MODULE_DEFINITIONS = [
   {
     key: 'academicAndJobsEnabled',
-    title: 'Prácticas Académicas y Empleabilidad',
+    title: 'Prácticas académicas y empleabilidad',
     category: 'Core',
     icon: FaBriefcase,
     description:
-      'Controla prácticas académicas (con o sin patrocinio económico), ofertas de empleo, postulaciones, portafolio, generador de CV, favoritos y evaluaciones post-práctica.',
-    routesHint: '/jobs, /perfil/portafolio, /evaluaciones, /saved-candidates',
+      'Ofertas, postulaciones, portafolio y evaluaciones',
   },
   {
     key: 'studentShowcaseEnabled',
-    title: 'Vitrina de Procesos y Talento Estudiantil',
+    title: 'Vitrina de procesos y talento estudiantil',
     category: 'Core',
     icon: FaGraduationCap,
     description:
-      'Controla la visibilidad de perfiles académicos, evidencias y vitrina pública de talento estudiantil para empresas y entidades.',
-    routesHint: '/academic/profile/*, /academic/publication/*, /api/marketplace',
+      'Perfiles y evidencias públicas',
   },
   {
     key: 'socialNetworkEnabled',
-    title: 'Red Social, Comunidad y Chat P2P',
+    title: 'Red Social, comunidad y chat P2P',
     category: 'Secundario',
     icon: FaUsers,
     description:
-      'Controla el feed social (/comunidad), solicitudes y lista de amigos, y el chat flotante peer-to-peer entre usuarios.',
-    routesHint: '/comunidad, /friends, /api/friends, /api/chat',
+      'Publicaciones, amigos y chat',
   },
   {
     key: 'marketplaceEnabled',
-    title: 'Tienda y Catálogo Comercial (E-commerce)',
+    title: 'Tienda y catálogo comercial (E-commerce)',
     category: 'Secundario',
     icon: FaShoppingCart,
     description:
-      'Controla el catálogo comercial legacy, carrito de compras, lista de deseos, checkout, órdenes, cupones y pasarelas de tienda.',
-    routesHint: '/productos, /cart, /checkout, /mis-ordenes, /api/products',
+      'Productos, carrito y pagos',
   },
 ];
 
@@ -153,12 +149,8 @@ const PlatformModulesAdmin = () => {
         <div className="pm-header__info">
           <div className="pm-header__title-row">
             <FaSlidersH className="pm-header__icon" />
-            <h2>Control de Módulos (Feature Flags)</h2>
+            <h2>Control de módulos (Feature Flags)</h2>
           </div>
-          <p className="pm-header__subtitle">
-            Activa o pausa módulos de Publientis en tiempo real sin eliminar código. Los cambios
-            se aplican tanto en la navegación/rutas del frontend como en la API del backend.
-          </p>
         </div>
 
         <div className="pm-header__actions">
@@ -244,10 +236,6 @@ const PlatformModulesAdmin = () => {
                 </div>
 
                 <p className="pm-card__desc">{mod.description}</p>
-                <div className="pm-card__meta">
-                  <span>Clave: <code>{mod.key}</code></span>
-                  <span>Alcance: {mod.routesHint}</span>
-                </div>
               </div>
             );
           })}

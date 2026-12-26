@@ -106,7 +106,6 @@ const Notifications = () => {
       <div className="notifications-container">
         <div className="notifications-header">
           <div className="header-title">
-            <FaBell className="page-icon" />
             <h1>Notificaciones</h1>
             {unreadCount > 0 && (
               <span className="unread-badge">{unreadCount} sin leer</span>

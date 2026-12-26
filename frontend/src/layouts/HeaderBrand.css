@@ -1,55 +1,82 @@
-/* Identidad ancla y botón Modo Conserje WhatsApp en Header (CSS plano) */
+/* Encabezado: marca, enlaces y botón de WhatsApp */
 .header-brand-link {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  text-decoration: none;
   flex-shrink: 0;
+  text-decoration: none;
 }
 
-.header-brand-subtitle {
-  display: inline-block;
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: #475569;
-  line-height: 1.2;
-  max-width: 175px;
-  border-left: 1px solid #e2e8f0;
-  padding-left: 10px;
+.header-nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 8px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--gray-600);
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.header-nav-link:hover {
+  color: var(--gray-900);
+  background: var(--gray-50);
+}
+
+.header-nav-link--active,
+.header-nav-link--active:hover {
+  color: var(--gray-900);
+  background: transparent;
+}
+
+/* Línea bajo la sección actual */
+.header-nav-link--active::after {
+  content: '';
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 4px;
+  height: 2px;
+  background: var(--ink-600);
 }
 
 .header-concierge-btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  background: #16a34a;
-  color: #ffffff;
-  font-size: 0.78rem;
-  font-weight: 700;
-  padding: 7px 12px;
-  border-radius: 999px;
-  text-decoration: none;
+  justify-content: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--gray-300);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--gray-800);
+  font-size: 0.875rem;
+  font-weight: 500;
   white-space: nowrap;
-  transition: background-color 0.2s ease, transform 0.15s ease;
-  margin-right: 4px;
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.header-concierge-btn svg {
+  font-size: 1.0625rem;
+  color: var(--gray-600);
 }
 
 .header-concierge-btn:hover {
-  background: #15803d;
-  transform: translateY(-1px);
+  background: var(--gray-50);
+  border-color: var(--gray-400);
 }
 
-@media (max-width: 1180px) {
-  .header-brand-subtitle {
-    display: none;
-  }
-}
-
-@media (max-width: 900px) {
+@media (max-width: 1200px) {
+  .header-concierge-btn { width: 40px; min-height: 40px; padding: 0; }
   .header-concierge-btn span {
-    display: none;
-  }
-  .header-concierge-btn {
-    padding: 8px;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
 }

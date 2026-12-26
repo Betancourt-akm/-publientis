@@ -1,6 +1,6 @@
 import React, { useContext, useEffect, useState, useRef } from "react";
 import { Context } from "../../context";
-import { FaUser, FaEnvelope, FaPhone, FaUserTag, FaCalendarAlt, FaCheckCircle, FaTimesCircle, FaEdit, FaGoogle, FaCamera, FaTimes, FaLock, FaHome, FaMapMarkerAlt, FaSave, FaFilePdf } from "react-icons/fa";
+import { FaUser, FaEnvelope, FaPhone, FaUserTag, FaCheckCircle, FaTimesCircle, FaEdit, FaGoogle, FaCamera, FaTimes, FaLock, FaHome, FaSave, FaFilePdf } from "react-icons/fa";
 import { Link, useNavigate } from "react-router-dom";
 import SummaryApi from "../../common";
 import { toast } from "react-toastify";
@@ -281,8 +281,7 @@ const Perfil = () => {
       <div className="max-w-4xl mx-auto px-4">
         {/* Header */}
         <div className="mb-8">
-          <h1 className="text-3xl font-bold text-gray-900 mb-2">Mi Perfil</h1>
-          <p className="text-gray-600">Gestiona tu información personal y configuración de cuenta</p>
+          <h1 className="text-3xl font-bold text-gray-900 mb-2">Mi perfil</h1>
         </div>
 
         <ProfileProcessesProgress user={user} />
@@ -293,7 +292,7 @@ const Perfil = () => {
           <div className="lg:col-span-2 bg-white rounded-xl shadow-sm border border-gray-200 p-6">
             {/* Header de la tarjeta */}
             <div className="flex items-center justify-between mb-6">
-              <h2 className="text-xl font-semibold text-gray-900">Información Personal</h2>
+              <h2 className="text-xl font-semibold text-gray-900">Información personal</h2>
               <div className="flex items-center gap-2">
                 {/* Botón para usuarios Google sin contraseña */}
                 {user.provider === 'google' && !user.password && (
@@ -302,7 +301,7 @@ const Perfil = () => {
                     className="inline-flex items-center gap-2 px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors"
                   >
                     <FaLock className="text-sm" />
-                    Establecer Contraseña
+                    Establecer contraseña
                   </button>
                 )}
                 
@@ -313,7 +312,7 @@ const Perfil = () => {
                     className="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
                   >
                     <FaEdit className="text-sm" />
-                    Cambiar Contraseña
+                    Cambiar contraseña
                   </Link>
                 )}
                 
@@ -324,7 +323,7 @@ const Perfil = () => {
                     className="inline-flex items-center gap-2 px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors"
                   >
                     <FaEdit className="text-sm" />
-                    Editar Perfil
+                    Editar perfil
                   </button>
                 ) : (
                   <div className="flex items-center gap-2">
@@ -436,7 +435,7 @@ const Perfil = () => {
               <div className="space-y-2">
                 <label className="text-sm font-medium text-gray-500 flex items-center gap-2">
                   <FaUser className="text-gray-400" />
-                  Nombre Completo
+                  Nombre completo
                 </label>
                 {isEditing ? (
                   <input
@@ -455,7 +454,7 @@ const Perfil = () => {
               <div className="space-y-2">
                 <label className="text-sm font-medium text-gray-500 flex items-center gap-2">
                   <FaEnvelope className="text-gray-400" />
-                  Correo Electrónico
+                  Correo electrónico
                 </label>
                 {isEditing ? (
                   <input
@@ -558,12 +557,12 @@ const Perfil = () => {
           <div className="space-y-6">
             {/* Estado de la cuenta */}
             <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-              <h3 className="text-lg font-semibold text-gray-900 mb-4">Estado de la Cuenta</h3>
+              <h3 className="text-lg font-semibold text-gray-900 mb-4">Estado de la cuenta</h3>
               
               <div className="space-y-4">
                 {/* Verificación de email */}
                 <div className="flex items-center justify-between">
-                  <span className="text-sm text-gray-600">Email Verificado</span>
+                  <span className="text-sm text-gray-600">Email verificado</span>
                   <div className="flex items-center gap-1">
                     {user.isVerified ? (
                       <>
@@ -583,7 +582,7 @@ const Perfil = () => {
 
             {/* Información adicional simplificada */}
             <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-              <h3 className="text-lg font-semibold text-gray-900 mb-4">Información de Cuenta</h3>
+              <h3 className="text-lg font-semibold text-gray-900 mb-4">Información de cuenta</h3>
               
               <div className="space-y-3 text-sm">
                 <div>
@@ -605,7 +604,7 @@ const Perfil = () => {
       {showPasswordModal && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
           <div className="bg-white rounded-xl p-6 w-full max-w-md mx-4">
-            <h3 className="text-xl font-semibold text-gray-900 mb-4">Establecer Contraseña</h3>
+            <h3 className="text-xl font-semibold text-gray-900 mb-4">Establecer contraseña</h3>
             <p className="text-gray-600 mb-6">
               Agrega una contraseña para poder iniciar sesión con tu email y contraseña, además de Google.
             </p>
@@ -613,7 +612,7 @@ const Perfil = () => {
             <div className="space-y-4">
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Nueva Contraseña
+                  Nueva contraseña
                 </label>
                 <input
                   type="password"
@@ -626,7 +625,7 @@ const Perfil = () => {
               
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Confirmar Contraseña
+                  Confirmar contraseña
                 </label>
                 <input
                   type="password"
@@ -652,7 +651,7 @@ const Perfil = () => {
                 onClick={handleSetPassword}
                 className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors"
               >
-                Establecer Contraseña
+                Establecer contraseña
               </button>
             </div>
           </div>
@@ -661,19 +660,15 @@ const Perfil = () => {
 
       {/* Botón para descargar CV - visible para estudiantes */}
       {['STUDENT', 'USER'].includes(user?.role) && (
-        <div className="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg p-6 border border-blue-200 mt-6 max-w-5xl mx-auto">
+        <div className="bg-white rounded-xl p-6 border border-gray-200 mt-6 mb-12 max-w-4xl mx-auto">
           <div className="flex items-start gap-4">
             <div className="flex-shrink-0">
               <FaFilePdf className="text-4xl text-blue-600" />
             </div>
             <div className="flex-1">
               <h3 className="text-lg font-semibold text-gray-900 mb-2">
-                Genera tu CV Profesional
+                Genera tu CV profesional
               </h3>
-              <p className="text-gray-600 mb-4">
-                Descarga tu currículum profesional en formato PDF con toda tu información académica, 
-                experiencia profesional y portafolio en un diseño institucional.
-              </p>
               <button
                 onClick={() => setShowCVGenerator(true)}
                 className="flex items-center gap-2 px-6 py-3 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors shadow-md"

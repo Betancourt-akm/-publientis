@@ -258,11 +258,11 @@ const ImageUploadExample = () => {
 
       {/* ==================== CARACTERÍSTICAS ==================== */}
       <div className="mt-8 bg-gray-50 rounded-lg p-6">
-        <h4 className="font-semibold mb-3">✨ Características del Sistema:</h4>
+        <h4 className="font-semibold mb-3">✨ características del sistema:</h4>
         <ul className="text-sm space-y-2 text-gray-700">
           <li>✅ Subida segura a través del backend</li>
           <li>✅ API Keys de Cloudinary protegidas</li>
-          <li>✅ Validación de tamaño (máx. 10MB)</li>
+          <li>✅ validación de tamaño (máx. 10MB)</li>
           <li>✅ Solo imágenes permitidas</li>
           <li>✅ Autenticación requerida</li>
           <li>✅ Optimización automática (1000x1000px)</li>

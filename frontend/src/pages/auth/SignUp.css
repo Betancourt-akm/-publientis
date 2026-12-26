@@ -3,14 +3,14 @@
    =================================== */
 :root {
   /* — Colores — */
-  --color-principal:    #23415b;
-  --color-secundario:   #6c757d;
-  --color-fondo:        #ffffff;
-  --color-texto:        #333333;
-  --color-enlace:       #0056b3;
-  --color-enlace-hover: #003f7f;
-  --color-exito:        #28a745;
-  --color-error:        #dc3545;
+  --color-principal:    var(--ink-900);
+  --color-secundario:   var(--gray-500);
+  --color-fondo:        #fff;
+  --color-texto:        var(--gray-800);
+  --color-enlace:       var(--ink-800);
+  --color-enlace-hover: var(--ink-900);
+  --color-exito:        var(--green-500);
+  --color-error:        var(--red-600);
 
   /* — Fuentes — */
   --fuente-principal:   'Arial', sans-serif;
@@ -34,7 +34,7 @@
   --border-radius-md:   8px;
   --border-radius-full: 50%;
   --border-width:       1px;
-  --border-color:       #cccccc;
+  --border-color:       var(--gray-300);
 
   /* — Sombras — */
   --shadow-sm:          0 1px 3px rgba(0,0,0,0.1);
@@ -135,7 +135,7 @@ a:hover {
   gap: var(--space-xs);
 }
 .input-group label {
-  font-weight: bold;
+  font-weight: 600;
   font-size: var(--font-size-h3);
 }
 
@@ -153,10 +153,9 @@ a:hover {
   padding: var(--space-sm) 0;
   font-size: var(--font-size-base);
   color: var(--color-texto);
-  outline: none;
 }
 .input-field::placeholder {
-  color: #666;
+  color: var(--gray-600);
 }
 .toggle-password {
   cursor: pointer;
@@ -177,7 +176,7 @@ a:hover {
   border: var(--border-width) solid var(--border-color);
   border-radius: var(--border-radius-sm);
   font-size: var(--font-size-base);
-  background: #fafafa;
+  background: var(--gray-50);
 }
 
 /* ===================================
@@ -197,7 +196,6 @@ a:hover {
 }
 .signup-button:hover {
   background: var(--color-enlace-hover);
-  transform: scale(1.05);
 }
 
 /* ===================================

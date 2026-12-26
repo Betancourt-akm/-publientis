@@ -10,8 +10,8 @@
 
 .approval-panel__title {
   font-size: 1.75rem;
-  font-weight: 700;
-  color: #1a1a2e;
+  font-weight: 600;
+  color: var(--gray-800);
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -19,7 +19,7 @@
 }
 
 .approval-panel__subtitle {
-  color: #6b7280;
+  color: var(--gray-500);
   margin: 0 0 0.75rem;
 }
 
@@ -28,9 +28,9 @@
   align-items: center;
   gap: 0.4rem;
   padding: 0.4rem 1rem;
-  background: #fef3c7;
-  color: #d97706;
-  border-radius: 20px;
+  background: var(--marker-100);
+  color: var(--marker-600);
+  border-radius: 12px;
   font-size: 0.9rem;
   font-weight: 600;
 }
@@ -43,11 +43,10 @@
 }
 
 .approval-panel__card {
-  background: white;
-  border: 1px solid #e5e7eb;
-  border-radius: 16px;
+  background: #fff;
+  border: 1px solid var(--gray-200);
+  border-radius: 12px;
   padding: 1.25rem 1.5rem;
-  border-left: 4px solid #f59e0b;
 }
 
 .approval-panel__card-top {
@@ -61,36 +60,36 @@
 
 .approval-panel__type {
   padding: 0.25rem 0.75rem;
-  border-radius: 20px;
+  border-radius: 12px;
   font-size: 0.8rem;
   font-weight: 600;
 }
 
-.approval-panel__type--practica { background: #ede9fe; color: #7c3aed; }
-.approval-panel__type--empleo { background: #dbeafe; color: #2563eb; }
-.approval-panel__type--voluntariado { background: #d1fae5; color: #059669; }
-.approval-panel__type--investigacion { background: #fef3c7; color: #d97706; }
+.approval-panel__type--practica { background: var(--ink-50); color: var(--ink-500); }
+.approval-panel__type--empleo { background: var(--ink-100); color: var(--ink-600); }
+.approval-panel__type--voluntariado { background: var(--green-100); color: var(--green-600); }
+.approval-panel__type--investigacion { background: var(--marker-100); color: var(--marker-600); }
 
 .approval-panel__date {
   font-size: 0.8rem;
-  color: #9ca3af;
+  color: var(--gray-400);
   margin-left: 0.75rem;
 }
 
 .approval-panel__card-title {
   font-size: 1.15rem;
-  font-weight: 700;
-  color: #1a1a2e;
+  font-weight: 600;
+  color: var(--gray-800);
   margin: 0 0 0.4rem;
 }
 
-.approval-panel__card-title:hover { color: #6366f1; }
+.approval-panel__card-title:hover { color: var(--ink-600); }
 
 .approval-panel__card-meta {
   display: flex;
   gap: 1.25rem;
   font-size: 0.85rem;
-  color: #6b7280;
+  color: var(--gray-500);
   flex-wrap: wrap;
   margin-bottom: 0.75rem;
 }
@@ -104,16 +103,16 @@
 /* Expanded content */
 .approval-panel__expanded {
   padding: 1rem;
-  background: #f9fafb;
-  border-radius: 10px;
+  background: var(--gray-50);
+  border-radius: 8px;
   margin-bottom: 0.75rem;
   font-size: 0.9rem;
-  color: #4b5563;
+  color: var(--gray-600);
 }
 
 .approval-panel__expanded strong {
   display: block;
-  color: #374151;
+  color: var(--gray-700);
   margin-bottom: 0.3rem;
   font-size: 0.85rem;
 }
@@ -135,8 +134,8 @@
 
 .approval-panel__faculty-tag {
   padding: 0.2rem 0.6rem;
-  background: #ede9fe;
-  color: #6366f1;
+  background: var(--ink-50);
+  color: var(--ink-600);
   border-radius: 12px;
   font-size: 0.78rem;
   font-weight: 500;
@@ -150,8 +149,8 @@
   gap: 0.3rem;
   margin-top: 0.75rem;
   padding: 0.4rem 0.9rem;
-  background: #eef2ff;
-  color: #6366f1;
+  background: var(--ink-50);
+  color: var(--ink-600);
   border: none;
   border-radius: 8px;
   font-size: 0.85rem;
@@ -159,7 +158,7 @@
   cursor: pointer;
 }
 
-.approval-panel__view-full:hover { background: #e0e7ff; }
+.approval-panel__view-full:hover { background: var(--ink-100); }
 
 /* Actions */
 .approval-panel__actions {
@@ -173,61 +172,61 @@
   align-items: center;
   gap: 0.35rem;
   padding: 0.55rem 1.25rem;
-  background: #10b981;
-  color: white;
+  background: var(--green-500);
+  color: #fff;
   border: none;
-  border-radius: 10px;
+  border-radius: 8px;
   font-weight: 600;
   font-size: 0.9rem;
   cursor: pointer;
   transition: background 0.2s;
 }
 
-.approval-panel__approve-btn:hover { background: #059669; }
+.approval-panel__approve-btn:hover { background: var(--green-600); }
 
 .approval-panel__reject-btn {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
   padding: 0.55rem 1.25rem;
-  background: white;
-  color: #ef4444;
-  border: 1.5px solid #fecaca;
-  border-radius: 10px;
+  background: #fff;
+  color: var(--red-500);
+  border: 1.5px solid var(--red-200);
+  border-radius: 8px;
   font-weight: 600;
   font-size: 0.9rem;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
 }
 
-.approval-panel__reject-btn:hover { background: #fef2f2; border-color: #ef4444; }
+.approval-panel__reject-btn:hover { background: var(--red-50); border-color: var(--red-500); }
 
 .approval-panel__expand-btn {
   padding: 0.55rem 1rem;
-  background: #f3f4f6;
-  color: #6b7280;
+  background: var(--gray-100);
+  color: var(--gray-500);
   border: none;
-  border-radius: 10px;
+  border-radius: 8px;
   font-size: 0.9rem;
   cursor: pointer;
   transition: background 0.2s;
 }
 
-.approval-panel__expand-btn:hover { background: #e5e7eb; }
+.approval-panel__expand-btn:hover { background: var(--gray-200); }
 
 /* Reject form */
 .approval-panel__reject-form {
   margin-top: 0.75rem;
   padding: 1rem;
-  background: #fef2f2;
-  border-radius: 10px;
-  border: 1px solid #fecaca;
+  background: var(--red-50);
+  border-radius: 8px;
+  border: 1px solid var(--red-200);
 }
 
 .approval-panel__reject-textarea {
   width: 100%;
   padding: 0.6rem;
-  border: 1.5px solid #fca5a5;
+  border: 1.5px solid var(--red-300);
   border-radius: 8px;
   font-size: 0.9rem;
   font-family: inherit;
@@ -236,7 +235,7 @@
   box-sizing: border-box;
 }
 
-.approval-panel__reject-textarea:focus { outline: none; border-color: #ef4444; }
+.approval-panel__reject-textarea:focus { border-color: var(--red-500); }
 
 .approval-panel__reject-actions {
   display: flex;
@@ -248,8 +247,8 @@
   align-items: center;
   gap: 0.35rem;
   padding: 0.45rem 1rem;
-  background: #ef4444;
-  color: white;
+  background: var(--red-500);
+  color: #fff;
   border: none;
   border-radius: 8px;
   font-weight: 600;
@@ -257,31 +256,31 @@
   cursor: pointer;
 }
 
-.approval-panel__confirm-reject:hover { background: #dc2626; }
+.approval-panel__confirm-reject:hover { background: var(--red-600); }
 
 .approval-panel__cancel-reject {
   padding: 0.45rem 1rem;
-  background: white;
-  color: #6b7280;
-  border: 1px solid #d1d5db;
+  background: #fff;
+  color: var(--gray-500);
+  border: 1px solid var(--gray-300);
   border-radius: 8px;
   font-size: 0.85rem;
   cursor: pointer;
 }
 
-.approval-panel__cancel-reject:hover { color: #374151; }
+.approval-panel__cancel-reject:hover { color: var(--gray-700); }
 
 /* Loading & Empty */
 .approval-panel__loading, .approval-panel__empty {
   text-align: center;
   padding: 4rem 2rem;
-  color: #6b7280;
+  color: var(--gray-500);
 }
 
 .approval-panel__spinner {
   width: 40px; height: 40px;
-  border: 3px solid #e5e7eb;
-  border-top-color: #6366f1;
+  border: 3px solid var(--gray-200);
+  border-top-color: var(--ink-600);
   border-radius: 50%;
   animation: ap-spin 0.8s linear infinite;
   margin: 0 auto 1rem;
@@ -289,7 +288,7 @@
 
 @keyframes ap-spin { to { transform: rotate(360deg); } }
 
-.approval-panel__empty-icon { font-size: 3rem; color: #10b981; margin-bottom: 1rem; }
+.approval-panel__empty-icon { font-size: 3rem; color: var(--green-500); margin-bottom: 1rem; }
 
 /* Pagination */
 .approval-panel__pagination {
@@ -301,14 +300,14 @@
 
 .approval-panel__page-btn {
   width: 36px; height: 36px;
-  border: 1.5px solid #e5e7eb;
+  border: 1.5px solid var(--gray-200);
   border-radius: 8px;
-  background: white;
+  background: #fff;
   cursor: pointer;
   font-weight: 500;
 }
 
-.approval-panel__page-btn--active { background: #6366f1; color: white; border-color: #6366f1; }
+.approval-panel__page-btn--active { background: var(--ink-600); color: #fff; border-color: var(--ink-600); }
 
 @media (max-width: 640px) {
   .approval-panel__actions { flex-direction: column; }

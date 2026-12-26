@@ -1,8 +1,8 @@
 .traffic-light-container {
-  background: white;
+  background: #fff;
   border-radius: 0.75rem;
   padding: 1.5rem;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-card);
 }
 
 .traffic-light-card.loading {
@@ -17,8 +17,8 @@
 .spinner {
   width: 2rem;
   height: 2rem;
-  border: 3px solid #f1f5f9;
-  border-top-color: #1F3C88;
+  border: 3px solid var(--gray-100);
+  border-top-color: var(--ink-600);
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
 }
@@ -33,14 +33,14 @@
 
 .traffic-light-header h3 {
   font-size: 1.25rem;
-  font-weight: 700;
-  color: #1e293b;
+  font-weight: 600;
+  color: var(--gray-800);
   margin: 0 0 0.25rem 0;
 }
 
 .subtitle {
   font-size: 0.875rem;
-  color: #64748b;
+  color: var(--gray-500);
   margin: 0;
 }
 
@@ -58,22 +58,22 @@
   gap: 0.75rem;
   padding: 1rem;
   border-radius: 0.5rem;
-  border: 2px solid;
+  border: 1px solid;
 }
 
 .summary-item.green {
-  background-color: #f0fdf4;
-  border-color: #86efac;
+  background-color: var(--green-50);
+  border-color: var(--green-200);
 }
 
 .summary-item.yellow {
-  background-color: #fefce8;
-  border-color: #fde047;
+  background-color: var(--marker-50);
+  border-color: var(--marker-300);
 }
 
 .summary-item.red {
-  background-color: #fef2f2;
-  border-color: #fca5a5;
+  background-color: var(--red-50);
+  border-color: var(--red-300);
 }
 
 .summary-item .light-icon {
@@ -81,28 +81,28 @@
 }
 
 .summary-item.green .light-icon {
-  color: #16a34a;
+  color: var(--green-600);
 }
 
 .summary-item.yellow .light-icon {
-  color: #ca8a04;
+  color: var(--marker-600);
 }
 
 .summary-item.red .light-icon {
-  color: #dc2626;
+  color: var(--red-600);
 }
 
 .summary-item .count {
   display: block;
   font-size: 1.75rem;
-  font-weight: 700;
-  color: #1e293b;
+  font-weight: 600;
+  color: var(--gray-800);
 }
 
 .summary-item .label {
   display: block;
   font-size: 0.75rem;
-  color: #64748b;
+  color: var(--gray-500);
   font-weight: 500;
 }
 
@@ -112,15 +112,14 @@
   align-items: center;
   gap: 1rem;
   padding: 1rem 1.5rem;
-  background-color: #fef2f2;
-  border-left: 4px solid #dc2626;
+  background-color: var(--red-50);
   border-radius: 0.5rem;
   margin-bottom: 1.5rem;
 }
 
 .alert-icon {
   font-size: 1.5rem;
-  color: #dc2626;
+  color: var(--red-600);
   flex-shrink: 0;
 }
 
@@ -130,32 +129,32 @@
 
 .alert-content strong {
   display: block;
-  color: #991b1b;
+  color: var(--red-800);
   font-size: 0.9375rem;
   margin-bottom: 0.25rem;
 }
 
 .alert-content p {
-  color: #7f1d1d;
+  color: var(--red-900);
   font-size: 0.875rem;
   margin: 0;
 }
 
 .view-details-btn {
   padding: 0.5rem 1rem;
-  background-color: white;
-  border: 1px solid #dc2626;
-  color: #dc2626;
+  background-color: #fff;
+  border: 1px solid var(--red-600);
+  color: var(--red-600);
   border-radius: 0.375rem;
   font-size: 0.875rem;
   font-weight: 500;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .view-details-btn:hover {
-  background-color: #dc2626;
-  color: white;
+  background-color: var(--red-600);
+  color: #fff;
 }
 
 /* Tabla de estancados */
@@ -171,24 +170,24 @@
 }
 
 .stuck-table thead {
-  background-color: #f8fafc;
+  background-color: var(--gray-50);
 }
 
 .stuck-table th {
   padding: 0.75rem;
   text-align: left;
   font-weight: 600;
-  color: #475569;
-  border-bottom: 2px solid #e2e8f0;
+  color: var(--gray-600);
+  border-bottom: 2px solid var(--gray-200);
 }
 
 .stuck-table td {
   padding: 0.75rem;
-  border-bottom: 1px solid #f1f5f9;
+  border-bottom: 1px solid var(--gray-100);
 }
 
 .days-waiting {
-  color: #dc2626;
+  color: var(--red-600);
   font-weight: 600;
 }
 
@@ -199,16 +198,16 @@
   font-size: 0.8125rem;
   font-weight: 500;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .action-btn.notify {
-  background-color: #1F3C88;
-  color: white;
+  background-color: var(--ink-600);
+  color: #fff;
 }
 
 .action-btn.notify:hover {
-  background-color: #162d6b;
+  background-color: var(--ink-900);
 }
 
 /* Ranking de instituciones */
@@ -219,7 +218,7 @@
 .institutions-ranking h4 {
   font-size: 1rem;
   font-weight: 600;
-  color: #1e293b;
+  color: var(--gray-800);
   margin: 0 0 1rem 0;
 }
 
@@ -234,11 +233,11 @@
   grid-template-columns: 2fr 1fr 1fr 1.5fr;
   gap: 1rem;
   padding: 0.75rem 1rem;
-  background-color: #f8fafc;
+  background-color: var(--gray-50);
   border-radius: 0.5rem;
   font-weight: 600;
   font-size: 0.875rem;
-  color: #475569;
+  color: var(--gray-600);
 }
 
 .ranking-row {
@@ -252,19 +251,7 @@
 }
 
 .ranking-row:hover {
-  background-color: #f8fafc;
-}
-
-.ranking-row.green {
-  border-left: 4px solid #16a34a;
-}
-
-.ranking-row.yellow {
-  border-left: 4px solid #ca8a04;
-}
-
-.ranking-row.red {
-  border-left: 4px solid #dc2626;
+  background-color: var(--gray-50);
 }
 
 .institution-info {
@@ -278,21 +265,21 @@
   height: 2.5rem;
   border-radius: 0.375rem;
   object-fit: cover;
-  border: 2px solid #e2e8f0;
+  border: 2px solid var(--gray-200);
 }
 
 .inst-name {
   font-weight: 500;
-  color: #1e293b;
+  color: var(--gray-800);
 }
 
 .avg-days {
   font-weight: 600;
-  color: #1e293b;
+  color: var(--gray-800);
 }
 
 .total-apps {
-  color: #64748b;
+  color: var(--gray-500);
 }
 
 .traffic-status {
@@ -306,21 +293,21 @@
 }
 
 .status-light.green {
-  color: #16a34a;
+  color: var(--green-600);
 }
 
 .status-light.yellow {
-  color: #ca8a04;
+  color: var(--marker-600);
 }
 
 .status-light.red {
-  color: #dc2626;
+  color: var(--red-600);
 }
 
 .status-text {
   font-size: 0.875rem;
   font-weight: 500;
-  color: #64748b;
+  color: var(--gray-500);
 }
 
 /* Nota de mejores prácticas */
@@ -328,27 +315,26 @@
   display: flex;
   gap: 1rem;
   padding: 1rem;
-  background-color: #f0fdf4;
-  border-left: 4px solid #16a34a;
+  background-color: var(--green-50);
   border-radius: 0.5rem;
   margin-top: 1.5rem;
 }
 
 .success-icon {
   font-size: 1.25rem;
-  color: #16a34a;
+  color: var(--green-600);
   flex-shrink: 0;
 }
 
 .best-practice-note strong {
   display: block;
-  color: #166534;
+  color: var(--green-700);
   font-size: 0.9375rem;
   margin-bottom: 0.25rem;
 }
 
 .best-practice-note p {
-  color: #15803d;
+  color: var(--green-600);
   font-size: 0.875rem;
   margin: 0;
 }

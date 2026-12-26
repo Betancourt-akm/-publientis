@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
 import './NotFound.css'; // Import the CSS file
-import { FaGraduationCap, FaHome, FaUser, FaBriefcase, FaSearch } from 'react-icons/fa';
 import { useContext } from 'react';
 import { Context } from '../context';
 
@@ -10,34 +9,26 @@ const NotFound = () => {
     return (
         <div className="not-found-container">
             <div className="not-found-box">
-                <div className="not-found-icon">
-                    <FaGraduationCap />
-                </div>
-                <h1>404</h1>
-                <h2>Página no encontrada</h2>
-                <p>La página que buscas no existe o fue movida. Explora el Marketplace de Talento o navega por las oportunidades disponibles.</p>
+                <p className="not-found-code">Error 404</p>
+                <h1>Esta página no existe</h1>
                 
                 <div className="not-found-actions">
                     <Link to="/" className="action-button home-button">
-                        <FaHome className="button-icon" />
-                        Ir al Inicio
+                        Ir al inicio
                     </Link>
                     
                     {user ? (
                         <Link to="/perfil" className="action-button profile-button">
-                            <FaUser className="button-icon" />
-                            Mi Perfil
+                            Mi perfil
                         </Link>
                     ) : (
                         <Link to="/login" className="action-button login-button">
-                            <FaUser className="button-icon" />
-                            Iniciar Sesión
+                            Iniciar sesión
                         </Link>
                     )}
                     
                     <Link to="/jobs" className="action-button jobs-button">
-                        <FaBriefcase className="button-icon" />
-                        Ver Oportunidades
+                        Ver oportunidades
                     </Link>
                 </div>
                 

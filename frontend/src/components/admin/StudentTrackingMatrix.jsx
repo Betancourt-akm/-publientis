@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { FaExclamationTriangle, FaCheckCircle, FaClock, FaUserGraduate, FaBriefcase, FaFileContract } from 'react-icons/fa';
+import { FaExclamationTriangle, FaCheckCircle, FaClock, FaUserGraduate, FaFileContract } from 'react-icons/fa';
 import axiosInstance from '../../utils/axiosInstance';
 import './StudentTrackingMatrix.css';
 
@@ -83,35 +83,31 @@ const StudentTrackingMatrix = () => {
   const alerts = [
     {
       id: 'without_practice',
-      label: 'Sin Práctica',
+      label: 'Sin práctica',
       count: studentsWithoutPractice?.length || 0,
       level: 'critical',
-      icon: <FaExclamationTriangle />,
-      description: 'Egresados sin vinculación laboral'
+      icon: <FaExclamationTriangle />
     },
     {
       id: 'expired_convenios',
-      label: 'Convenios Vencidos',
+      label: 'Convenios vencidos',
       count: expiredConvenios?.length || 0,
       level: 'warning',
-      icon: <FaFileContract />,
-      description: 'Instituciones que no pueden publicar vacantes'
+      icon: <FaFileContract />
     },
     {
       id: 'stuck',
       label: 'Estancados',
       count: stuckStudents?.length || 0,
       level: 'alert',
-      icon: <FaClock />,
-      description: 'Estudiantes sin respuesta >5 días'
+      icon: <FaClock />
     },
     {
       id: 'validation',
-      label: 'Validaciones Pendientes',
+      label: 'Validaciones pendientes',
       count: pendingValidations?.length || 0,
       level: 'action',
-      icon: <FaUserGraduate />,
-      description: 'Documentos que requieren aprobación'
+      icon: <FaUserGraduate />
     }
   ];
 
@@ -121,22 +117,16 @@ const StudentTrackingMatrix = () => {
       <div className="matrix-header">
         <div className="header-stats">
           <div className="stat-card primary">
-            <div className="stat-icon">
-              <FaUserGraduate />
-            </div>
             <div className="stat-content">
               <span className="stat-value">{activeStudents || 0}</span>
-              <span className="stat-label">Estudiantes Activos</span>
+              <span className="stat-label">Estudiantes activos</span>
             </div>
           </div>
 
           <div className="stat-card success">
-            <div className="stat-icon">
-              <FaBriefcase />
-            </div>
             <div className="stat-content">
               <span className="stat-value">{placementRate || 0}%</span>
-              <span className="stat-label">Tasa de Vinculación</span>
+              <span className="stat-label">Tasa de vinculación</span>
             </div>
           </div>
         </div>
@@ -144,7 +134,7 @@ const StudentTrackingMatrix = () => {
 
       {/* Alertas Críticas */}
       <div className="alerts-dashboard">
-        <h3 className="section-title">🚨 Centro de Alertas Activas</h3>
+        <h3 className="section-title">Casos que necesitan atención</h3>
         
         <div className="alerts-grid">
           {alerts.map(alert => (
@@ -158,7 +148,6 @@ const StudentTrackingMatrix = () => {
                 <div className="alert-count">{alert.count}</div>
               </div>
               <h4 className="alert-label">{alert.label}</h4>
-              <p className="alert-description">{alert.description}</p>
             </div>
           ))}
         </div>
@@ -169,7 +158,7 @@ const StudentTrackingMatrix = () => {
         {/* Egresados sin Práctica */}
         {activeAlert === 'without_practice' && studentsWithoutPractice?.length > 0 && (
           <div className="detail-section critical">
-            <h3>⚠️ Egresados Sin Práctica - Requiere Intervención Inmediata</h3>
+            <h3>Egresados sin práctica</h3>
             <div className="detail-list">
               {studentsWithoutPractice.map(student => (
                 <div key={student._id} className="detail-item">
@@ -183,10 +172,10 @@ const StudentTrackingMatrix = () => {
                   </div>
                   <div className="item-actions">
                     <button className="action-btn primary" onClick={() => handleContactStudent(student._id)}>
-                      Contactar Estudiante
+                      Contactar estudiante
                     </button>
                     <button className="action-btn secondary">
-                      Ver Perfil
+                      Ver perfil
                     </button>
                   </div>
                 </div>
@@ -198,7 +187,7 @@ const StudentTrackingMatrix = () => {
         {/* Convenios Vencidos */}
         {activeAlert === 'expired_convenios' && expiredConvenios?.length > 0 && (
           <div className="detail-section warning">
-            <h3>📄 Instituciones con Convenio Vencido</h3>
+            <h3>Instituciones con convenio vencido</h3>
             <div className="detail-list">
               {expiredConvenios.map(institution => (
                 <div key={institution._id} className="detail-item">
@@ -212,10 +201,10 @@ const StudentTrackingMatrix = () => {
                   </div>
                   <div className="item-actions">
                     <button className="action-btn warning">
-                      Notificar Renovación
+                      Notificar renovación
                     </button>
                     <button className="action-btn secondary">
-                      Ver Convenio
+                      Ver convenio
                     </button>
                   </div>
                 </div>
@@ -227,7 +216,7 @@ const StudentTrackingMatrix = () => {
         {/* Estudiantes Estancados */}
         {activeAlert === 'stuck' && stuckStudents?.length > 0 && (
           <div className="detail-section alert">
-            <h3>⏰ Estudiantes Sin Respuesta ({'>'}5 días)</h3>
+            <h3>Estudiantes sin respuesta hace más de 5 días</h3>
             <div className="detail-list">
               {stuckStudents.map(student => (
                 <div key={student.applicationId} className="detail-item">
@@ -241,10 +230,10 @@ const StudentTrackingMatrix = () => {
                   </div>
                   <div className="item-actions">
                     <button className="action-btn alert">
-                      Notificar Institución
+                      Notificar institución
                     </button>
                     <button className="action-btn secondary">
-                      Ver Postulación
+                      Ver postulación
                     </button>
                   </div>
                 </div>
@@ -256,7 +245,7 @@ const StudentTrackingMatrix = () => {
         {/* Validaciones Pendientes */}
         {activeAlert === 'validation' && pendingValidations?.length > 0 && (
           <div className="detail-section action">
-            <h3>✅ Documentos Pendientes de Validación</h3>
+            <h3>Documentos pendientes de validación</h3>
             <div className="detail-list">
               {pendingValidations.map(item => (
                 <div key={item._id} className="detail-item">
@@ -275,7 +264,7 @@ const StudentTrackingMatrix = () => {
                       <FaCheckCircle /> Validar
                     </button>
                     <button className="action-btn secondary">
-                      Ver Documento
+                      Ver documento
                     </button>
                     <button className="action-btn danger">
                       Rechazar
@@ -290,28 +279,9 @@ const StudentTrackingMatrix = () => {
         {/* Vista General */}
         {activeAlert === 'all' && (
           <div className="detail-section overview">
-            <h3>📊 Vista General del Sistema</h3>
             <p className="overview-text">
-              Selecciona una categoría de alertas arriba para ver los detalles y tomar acciones.
+              Elige una de las categorías de arriba para ver cada caso y actuar.
             </p>
-            <div className="overview-summary">
-              <div className="summary-item critical">
-                <strong>{studentsWithoutPractice?.length || 0}</strong>
-                <span>Requieren intervención urgente</span>
-              </div>
-              <div className="summary-item warning">
-                <strong>{expiredConvenios?.length || 0}</strong>
-                <span>Convenios a renovar</span>
-              </div>
-              <div className="summary-item alert">
-                <strong>{stuckStudents?.length || 0}</strong>
-                <span>Estudiantes estancados</span>
-              </div>
-              <div className="summary-item action">
-                <strong>{pendingValidations?.length || 0}</strong>
-                <span>Validaciones pendientes</span>
-              </div>
-            </div>
           </div>
         )}
       </div>
@@ -322,7 +292,7 @@ const StudentTrackingMatrix = () => {
           <FaClock /> Última actualización: {new Date().toLocaleTimeString('es-CO')}
         </p>
         <button className="refresh-btn" onClick={fetchTrackingMatrix}>
-          Actualizar Ahora
+          Actualizar ahora
         </button>
       </div>
     </div>

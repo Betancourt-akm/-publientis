@@ -136,17 +136,15 @@ const MyEvaluations = () => {
         {/* Header con estadísticas */}
         <div className="evaluations-header">
           <div className="header-content">
-            <FaAward className="header-icon" />
             <div>
-              <h1>Mis Evaluaciones</h1>
-              <p>Gestiona y revisa tus evaluaciones de prácticas profesionales</p>
+              <h1>Mis evaluaciones</h1>
             </div>
           </div>
 
           {stats && stats.count > 0 && (
             <div className="stats-card">
               <div className="stat-item">
-                <span className="stat-label">Calificación Promedio</span>
+                <span className="stat-label">Calificación promedio</span>
                 <div className="stat-value-container">
                   <span className="stat-value">{stats.average}</span>
                   <div className="stat-stars">{renderStars(Math.round(stats.average))}</div>
@@ -154,7 +152,7 @@ const MyEvaluations = () => {
               </div>
               <div className="stat-divider"></div>
               <div className="stat-item">
-                <span className="stat-label">Total Evaluaciones</span>
+                <span className="stat-label">Total evaluaciones</span>
                 <span className="stat-value">{stats.count}</span>
               </div>
               {stats.recommendations > 0 && (
@@ -253,14 +251,14 @@ const MyEvaluations = () => {
                       </div>
                       {evaluation.ratings.pedagogicalSkills && (
                         <div className="rating-item">
-                          <span>Habilidades Profesionales</span>
+                          <span>Habilidades profesionales</span>
                           {renderStars(evaluation.ratings.pedagogicalSkills)}
                           <span className="rating-number">{evaluation.ratings.pedagogicalSkills}</span>
                         </div>
                       )}
                       {evaluation.ratings.workEnvironment && (
                         <div className="rating-item">
-                          <span>Ambiente de Trabajo</span>
+                          <span>Ambiente de trabajo</span>
                           {renderStars(evaluation.ratings.workEnvironment)}
                           <span className="rating-number">{evaluation.ratings.workEnvironment}</span>
                         </div>
@@ -276,7 +274,7 @@ const MyEvaluations = () => {
 
                     {evaluation.areasForImprovement && (
                       <div className="feedback-section">
-                        <strong>Áreas de Mejora:</strong>
+                        <strong>Áreas de mejora:</strong>
                         <p>{evaluation.areasForImprovement}</p>
                       </div>
                     )}
@@ -366,7 +364,7 @@ const MyEvaluations = () => {
                       className="evaluate-button"
                       onClick={() => handleEvaluate(application)}
                     >
-                      Evaluar Ahora
+                      Evaluar ahora
                     </button>
                   </div>
                 ))

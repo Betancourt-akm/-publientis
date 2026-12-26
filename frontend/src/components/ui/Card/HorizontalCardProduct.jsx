@@ -83,7 +83,7 @@ const HorizontalCardProduct = ({ category, heading }) => {
                                         <img 
                                             src={product.productImage[0]} 
                                             alt={product.productName || 'Imagen del producto'} 
-                                            className="object-cover h-full w-full transform hover:scale-105 transition-transform duration-300"
+                                            className="object-cover h-full w-full transform transition-transform duration-300"
                                         />
                                     </div>
                                     <div className="informacion-producto">
@@ -100,7 +100,7 @@ const HorizontalCardProduct = ({ category, heading }) => {
                                                     className="boton-ir-carrito bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-md text-sm font-medium transition-colors duration-200 flex items-center gap-2"
                                                     onClick={(e) => e.stopPropagation()}
                                                 >
-                                                    🛒 Ir al Carrito
+                                                    Ir al Carrito
                                                 </Link>
                                             ) : (
                                                 <button 

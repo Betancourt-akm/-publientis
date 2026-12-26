@@ -6,7 +6,7 @@ import academicApi from '../services/academicApi';
 import Spinner from '../../../components/common/Spinner';
 import axiosInstance from '../../../utils/axiosInstance';
 import { openChatWith } from '../../../components/chat/GlobalChatManager';
-import { FaGraduationCap, FaUserFriends, FaBook, FaLightbulb, FaBriefcase, FaUsers, FaCertificate, FaFlask, FaBookmark } from 'react-icons/fa';
+import { FaGraduationCap, FaUserFriends, FaBook, FaBriefcase, FaUsers, FaCertificate, FaFlask, FaBookmark } from 'react-icons/fa';
 import SEO from '../../../components/SEO';
 import PublicationComposer from '../components/PublicationComposer';
 
@@ -129,7 +129,7 @@ const AcademicFeed = () => {
   return (
     <div className="min-h-screen bg-gray-100">
       <SEO
-        title="Feed Académico"
+        title="Feed académico"
         description="Explora publicaciones académicas, investigaciones y logros de la comunidad universitaria en Publientis."
         url="https://publientis.online"
       />
@@ -144,7 +144,7 @@ const AcademicFeed = () => {
             
             <Link to="/" className="flex items-center gap-3 px-2 py-2 hover:bg-gray-200 rounded-lg transition-colors">
               <FaGraduationCap className="w-9 h-9 p-2 bg-gray-300 rounded-full text-blue-600" />
-              <span className="font-medium text-gray-900">Feed Académico</span>
+              <span className="font-medium text-gray-900">Feed académico</span>
             </Link>
             
             <Link to="/friends" className="flex items-center gap-3 px-2 py-2 hover:bg-gray-200 rounded-lg transition-colors">
@@ -289,7 +289,7 @@ const AcademicFeed = () => {
           <div className="space-y-4">
             <div>
               <div className="flex items-center justify-between px-2 mb-2">
-                <h3 className="text-gray-500 font-semibold text-sm">Amigos Conectados</h3>
+                <h3 className="text-gray-500 font-semibold text-sm">Amigos conectados</h3>
                 <Link to="/friends" className="text-xs text-blue-600 hover:underline">Ver todos</Link>
               </div>
               <div className="space-y-1">
@@ -307,7 +307,7 @@ const AcademicFeed = () => {
                           className="w-9 h-9 rounded-full object-cover"
                         />
                       ) : (
-                        <div className="w-9 h-9 rounded-full bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center text-white font-semibold text-sm">
+                        <div className="w-9 h-9 rounded-full bg-blue-400 flex items-center justify-center text-white font-semibold text-sm">
                           {contact.name.charAt(0)}
                         </div>
                       )}

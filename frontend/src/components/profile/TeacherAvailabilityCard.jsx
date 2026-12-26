@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { FaBolt, FaChalkboardTeacher, FaClock, FaCheckCircle, FaSave, FaGraduationCap } from 'react-icons/fa';
+import { FaBolt, FaChalkboardTeacher, FaClock, FaCheckCircle, FaSave } from 'react-icons/fa';
 import axiosInstance from '../../utils/axiosInstance';
 import { CAREER_STAGE_OPTIONS, EDU_UNIVERSITY_OPTIONS } from '../../common/eduTaxonomy';
 import './TeacherAvailabilityCard.css';
@@ -79,11 +79,8 @@ const TeacherAvailabilityCard = ({ user, onUpdated }) => {
       <div className="tac-header">
         <div>
           <h3 className="tac-title">
-            <FaBolt className="tac-title__icon" /> Disponibilidad Docente Recurrente
+            <FaBolt className="tac-title__icon" /> Disponibilidad docente recurrente
           </h3>
-          <p className="tac-subtitle">
-            Activa en 1 clic si estás disponible para suplencias docentes, tutorías o horas cátedra. Los colegios podrán filtrarte en la vitrina.
-          </p>
         </div>
       </div>
 
@@ -97,8 +94,7 @@ const TeacherAvailabilityCard = ({ user, onUpdated }) => {
           />
           <FaBolt className="tac-option__icon" />
           <div>
-            <strong>Disponible para suplencias académicas / cobertura por días</strong>
-            <small>Cobertura docente inmediata (24h) en colegios e institutos</small>
+            <strong>Suplencias</strong>
           </div>
         </label>
 
@@ -134,7 +130,7 @@ const TeacherAvailabilityCard = ({ user, onUpdated }) => {
       <div className="tac-stage-grid">
         <div className="tac-field">
           <label htmlFor="tac-origin-university">
-            <FaGraduationCap /> Universidad de origen (Antioquia)
+            Universidad de origen (Antioquia)
           </label>
           <select
             id="tac-origin-university"
@@ -152,7 +148,7 @@ const TeacherAvailabilityCard = ({ user, onUpdated }) => {
 
         <div className="tac-field">
           <label htmlFor="tac-career-stage">
-            <FaGraduationCap /> Etapa formativa / laboral
+            Etapa formativa / laboral
           </label>
           <select
             id="tac-career-stage"
@@ -170,7 +166,7 @@ const TeacherAvailabilityCard = ({ user, onUpdated }) => {
 
         <div className="tac-field">
           <label htmlFor="tac-practice-hours">
-            <FaClock /> Horas de práctica / intervención en aula
+            Horas de práctica / intervención en aula
           </label>
           <input
             id="tac-practice-hours"
@@ -178,14 +174,14 @@ const TeacherAvailabilityCard = ({ user, onUpdated }) => {
             min={0}
             max={5000}
             step={10}
-            className="tac-notes-input"
+            className="tac-hours-input"
             value={practiceHours}
             onChange={(e) => setPracticeHours(e.target.value)}
             placeholder="Ej: 180"
             disabled={saving}
           />
           <small className="tac-field-hint">
-            Se adjuntan automáticamente como experiencia demostrable en tus postulaciones.
+            Se adjuntan a tus postulaciones.
           </small>
         </div>
       </div>

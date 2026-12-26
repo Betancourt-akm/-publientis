@@ -73,7 +73,7 @@ const ProductFilters = ({ filters, updateFilter, updateFilters, clearFilters, ha
                   name="category"
                   checked={filters.category === category}
                   onChange={() => updateFilter('category', category)}
-                  className="w-4 h-4 text-[#F2B705] focus:ring-[#F2B705]"
+                  className="w-4 h-4 text-[#1F3C88] focus:ring-[#1F3C88]"
                 />
                 <span className="ml-2 text-gray-700 group-hover:text-[#1F3C88]">
                   {category}
@@ -88,7 +88,7 @@ const ProductFilters = ({ filters, updateFilter, updateFilters, clearFilters, ha
             {filters.category && (
               <button
                 onClick={() => updateFilter('category', '')}
-                className="text-sm text-[#1F3C88] hover:text-[#162D66]"
+                className="text-sm text-[#1F3C88] hover:text-[#0E1B3F]"
               >
                 Limpiar categoría
               </button>
@@ -125,7 +125,7 @@ const ProductFilters = ({ filters, updateFilter, updateFilters, clearFilters, ha
             </div>
             <button
               onClick={applyPriceFilter}
-              className="w-full px-4 py-2 bg-[#F2B705] text-white rounded hover:bg-[#d9a305] transition-colors"
+              className="w-full px-4 py-2 bg-[#1F3C88] text-white rounded hover:bg-[#4A5366] transition-colors"
             >
               Aplicar Precio
             </button>
@@ -135,7 +135,7 @@ const ProductFilters = ({ filters, updateFilter, updateFilters, clearFilters, ha
                   setPriceRange({ min: 0, max: filterOptions.priceRange.max });
                   updateFilters({ minPrice: 0, maxPrice: 0 });
                 }}
-                className="w-full text-sm text-[#1F3C88] hover:text-[#162D66]"
+                className="w-full text-sm text-[#1F3C88] hover:text-[#0E1B3F]"
               >
                 Limpiar precio
               </button>
@@ -155,7 +155,7 @@ const ProductFilters = ({ filters, updateFilter, updateFilters, clearFilters, ha
                   name="brand"
                   checked={filters.brand === brand}
                   onChange={() => updateFilter('brand', brand)}
-                  className="w-4 h-4 text-[#F2B705] focus:ring-[#F2B705]"
+                  className="w-4 h-4 text-[#1F3C88] focus:ring-[#1F3C88]"
                 />
                 <span className="ml-2 text-gray-700 group-hover:text-[#1F3C88]">
                   {brand}
@@ -170,7 +170,7 @@ const ProductFilters = ({ filters, updateFilter, updateFilters, clearFilters, ha
             {filters.brand && (
               <button
                 onClick={() => updateFilter('brand', '')}
-                className="text-sm text-[#1F3C88] hover:text-[#162D66]"
+                className="text-sm text-[#1F3C88] hover:text-[#0E1B3F]"
               >
                 Limpiar editorial
               </button>
@@ -189,7 +189,7 @@ const ProductFilters = ({ filters, updateFilter, updateFilters, clearFilters, ha
                 name="rating"
                 checked={filters.minRating === rating}
                 onChange={() => updateFilter('minRating', rating)}
-                className="w-4 h-4 text-[#F2B705] focus:ring-[#F2B705]"
+                className="w-4 h-4 text-[#1F3C88] focus:ring-[#1F3C88]"
               />
               <span className="ml-2 flex items-center gap-1 group-hover:text-[#1F3C88]">
                 {[...Array(rating)].map((_, i) => (
@@ -221,7 +221,7 @@ const ProductFilters = ({ filters, updateFilter, updateFilters, clearFilters, ha
               type="checkbox"
               checked={filters.inStock === true}
               onChange={(e) => updateFilter('inStock', e.target.checked ? true : null)}
-              className="w-4 h-4 text-[#F2B705] focus:ring-[#F2B705] rounded"
+              className="w-4 h-4 text-[#1F3C88] focus:ring-[#1F3C88] rounded"
             />
             <span className="ml-2 text-gray-700 group-hover:text-[#1F3C88]">
               En stock
@@ -254,7 +254,7 @@ const ProductFilters = ({ filters, updateFilter, updateFilters, clearFilters, ha
               Filtros
             </h2>
             {hasActiveFilters && (
-              <span className="px-2 py-1 bg-[#FFF9E6] text-[#1F3C88] text-xs font-semibold rounded-full">
+              <span className="px-2 py-1 bg-[#F6F7F9] text-[#1F3C88] text-xs font-semibold rounded-full">
                 Activos
               </span>
             )}
@@ -268,12 +268,12 @@ const ProductFilters = ({ filters, updateFilter, updateFilters, clearFilters, ha
       <div className="lg:hidden fixed bottom-4 right-4 z-40">
         <button
           onClick={() => setShowMobileFilters(true)}
-          className="bg-[#F2B705] text-white px-6 py-3 rounded-full shadow-lg hover:bg-[#d9a305] transition-colors flex items-center gap-2"
+          className="bg-[#1F3C88] text-white px-6 py-3 rounded-full shadow-lg hover:bg-[#4A5366] transition-colors flex items-center gap-2"
         >
           <FaFilter />
           Filtros
           {hasActiveFilters && (
-            <span className="bg-white text-[#F2B705] px-2 py-1 rounded-full text-xs font-bold">
+            <span className="bg-white text-[#1F3C88] px-2 py-1 rounded-full text-xs font-bold">
               {Object.values(filters).filter(v => v && v !== 'createdAt' && v !== 1).length}
             </span>
           )}
@@ -308,7 +308,7 @@ const ProductFilters = ({ filters, updateFilter, updateFilters, clearFilters, ha
               <div className="p-4 border-t">
                 <button
                   onClick={() => setShowMobileFilters(false)}
-                  className="w-full px-4 py-3 bg-[#F2B705] text-white rounded-lg hover:bg-[#d9a305] transition-colors font-semibold"
+                  className="w-full px-4 py-3 bg-[#1F3C88] text-white rounded-lg hover:bg-[#4A5366] transition-colors font-semibold"
                 >
                   Ver Resultados
                 </button>

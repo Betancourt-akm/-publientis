@@ -2,13 +2,13 @@ import React, { useState, useEffect, useContext } from 'react';
 import axiosInstance from '../../utils/axiosInstance';
 import { useParams, useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
-import { FaEye, FaEyeSlash } from 'react-icons/fa';
+import { FaCheckCircle, FaEye, FaEyeSlash, FaRegCircle } from 'react-icons/fa';
 import { Context } from '../../context';
 
 // Componente para mostrar los requisitos de la contraseña
 const PasswordRequirement = ({ met, label }) => (
-  <p className={`flex items-center text-sm ${met ? 'text-green-500' : 'text-gray-500'}`}>
-    <span className='mr-2'>{met ? '✔' : '❌'}</span>
+  <p className={`flex items-center text-sm ${met ? 'text-green-600' : 'text-gray-500'}`}>
+    {met ? <FaCheckCircle className='mr-2 shrink-0' aria-hidden='true' /> : <FaRegCircle className='mr-2 shrink-0' aria-hidden='true' />}
     {label}
   </p>
 );
@@ -167,29 +167,28 @@ const ResetPassword = () => {
     };
 
     return (
-        <section id='reset-password'>
-            <div className='mx-auto container p-4 mt-12'>
-                <div className='bg-white p-6 w-full max-w-md mx-auto shadow-lg rounded-md'>
-                    <h2 className='text-2xl font-bold mb-4 text-center'>Crea tu Nueva Contraseña</h2>
-                    <form onSubmit={handleSubmit} className='flex flex-col gap-4'>
-                        <div>
-                            <label className='mb-1 font-semibold'>Nueva Contraseña:</label>
-                            <div className='form-input flex items-center p-0 overflow-hidden'>
-                                <input
-                                    type={showPassword ? 'text' : 'password'}
-                                    placeholder='••••••••'
-                                    name='password'
-                                    value={data.password}
-                                    onChange={handleOnChange}
-                                    required
-                                    className='w-full p-2 border-none outline-none flex-grow bg-transparent'
-                                    disabled={loading}
-                                />
-                                <div className='cursor-pointer text-xl text-gray-500 p-2' onClick={() => setShowPassword(prev => !prev)}>
-                                    {showPassword ? <FaEyeSlash /> : <FaEye />}
-                                </div>
-                            </div>
-                            {data.password && (
+        <section id='reset-password' className='auth'>
+            <div className='auth__inner'>
+                <h1 className='auth__title'>Crea tu nueva contraseña</h1>
+                <form onSubmit={handleSubmit} className='auth__form'>
+                    <div className='field'>
+                        <label htmlFor='password'>Nueva contraseña</label>
+                        <div className='field__reveal'>
+                            <input
+                                type={showPassword ? 'text' : 'password'}
+                                id='password'
+                                name='password'
+                                autoComplete='new-password'
+                                value={data.password}
+                                onChange={handleOnChange}
+                                required
+                                disabled={loading}
+                            />
+                            <button type='button' aria-label={showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'} onClick={() => setShowPassword(prev => !prev)}>
+                                {showPassword ? <FaEyeSlash /> : <FaEye />}
+                            </button>
+                        </div>
+                        {data.password && (
                                 <div className='mt-2'>
                                     <PasswordRequirement label='Al menos 8 caracteres' met={passwordValidation.minLength} />
                                     <PasswordRequirement label='Una letra mayúscula' met={passwordValidation.hasUpper} />
@@ -198,33 +197,29 @@ const ResetPassword = () => {
                                     <PasswordRequirement label='Un carácter especial' met={passwordValidation.hasSpecial} />
                                 </div>
                             )}
+                    </div>
+                    <div className='field'>
+                        <label htmlFor='confirmPassword'>Confirmar nueva contraseña</label>
+                        <div className='field__reveal'>
+                            <input
+                                type={showConfirmPassword ? 'text' : 'password'}
+                                id='confirmPassword'
+                                name='confirmPassword'
+                                autoComplete='new-password'
+                                value={data.confirmPassword}
+                                onChange={handleOnChange}
+                                required
+                                disabled={loading}
+                            />
+                            <button type='button' aria-label={showConfirmPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'} onClick={() => setShowConfirmPassword(prev => !prev)}>
+                                {showConfirmPassword ? <FaEyeSlash /> : <FaEye />}
+                            </button>
                         </div>
-                        <div>
-                            <label className='mb-1 font-semibold'>Confirmar Nueva Contraseña:</label>
-                            <div className='form-input flex items-center p-0 overflow-hidden'>
-                                <input
-                                    type={showConfirmPassword ? 'text' : 'password'}
-                                    placeholder='••••••••'
-                                    name='confirmPassword'
-                                    value={data.confirmPassword}
-                                    onChange={handleOnChange}
-                                    required
-                                    className='w-full p-2 border-none outline-none flex-grow bg-transparent'
-                                    disabled={loading}
-                                />
-                                <div className='cursor-pointer text-xl text-gray-500 p-2' onClick={() => setShowConfirmPassword(prev => !prev)}>
-                                    {showConfirmPassword ? <FaEyeSlash /> : <FaEye />}
-                                </div>
-                            </div>
-                        </div>
-                        <button 
-                            disabled={loading}
-                            className='btn btn-primary w-full mt-4'
-                        >
-                            {loading ? 'Restableciendo...' : 'Restablecer Contraseña'}
-                        </button>
-                    </form>
-                </div>
+                    </div>
+                    <button disabled={loading} className='button'>
+                        {loading ? 'Guardando' : 'Guardar contraseña'}
+                    </button>
+                </form>
             </div>
         </section>
     );

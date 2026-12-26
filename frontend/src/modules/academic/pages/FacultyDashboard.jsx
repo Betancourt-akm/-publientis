@@ -141,19 +141,16 @@ const FacultyDashboard = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="mb-8">
           <h1 className="text-3xl font-bold text-gray-900 mb-2">
-            Panel de Facultad
+            Panel de facultad
           </h1>
-          <p className="text-gray-600">
-            Gestión y moderación de publicaciones académicas
-          </p>
         </div>
 
         <div className="bg-white rounded-lg shadow mb-6">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 p-6">
-            <div className="bg-blue-50 rounded-lg p-4">
+            <div className="bg-gray-50 rounded-lg p-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm text-gray-600">Publicaciones Pendientes</p>
+                  <p className="text-sm text-gray-600">Publicaciones pendientes</p>
                   <p className="text-2xl font-bold text-blue-600">{pendingPublications.length}</p>
                 </div>
                 <div className="bg-blue-100 p-3 rounded-full">
@@ -164,10 +161,10 @@ const FacultyDashboard = () => {
               </div>
             </div>
 
-            <div className="bg-green-50 rounded-lg p-4">
+            <div className="bg-gray-50 rounded-lg p-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm text-gray-600">Aprobadas Este Mes</p>
+                  <p className="text-sm text-gray-600">Aprobadas este mes</p>
                   <p className="text-2xl font-bold text-green-600">-</p>
                 </div>
                 <div className="bg-green-100 p-3 rounded-full">
@@ -181,7 +178,7 @@ const FacultyDashboard = () => {
             <div className="bg-purple-50 rounded-lg p-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm text-gray-600">Total Estudiantes</p>
+                  <p className="text-sm text-gray-600">Total estudiantes</p>
                   <p className="text-2xl font-bold text-purple-600">-</p>
                 </div>
                 <div className="bg-purple-100 p-3 rounded-full">
@@ -196,7 +193,7 @@ const FacultyDashboard = () => {
 
         <div className="bg-white rounded-lg shadow">
           <div className="border-b border-gray-200">
-            <nav className="flex -mb-px">
+            <nav className="flex -mb-px overflow-x-auto">
               <button
                 onClick={() => setActiveTab('pending')}
                 className={`px-6 py-4 text-sm font-medium ${
@@ -205,7 +202,7 @@ const FacultyDashboard = () => {
                     : 'text-gray-600 hover:text-gray-900 hover:border-gray-300'
                 }`}
               >
-                Publicaciones Pendientes
+                Publicaciones pendientes
               </button>
               <button
                 onClick={() => setActiveTab('students')}
@@ -259,9 +256,6 @@ const FacultyDashboard = () => {
                     <h3 className="mt-2 text-sm font-medium text-gray-900">
                       No hay publicaciones pendientes
                     </h3>
-                    <p className="mt-1 text-sm text-gray-500">
-                      Todas las publicaciones han sido revisadas
-                    </p>
                   </div>
                 ) : (
                   <div className="space-y-4">
@@ -334,13 +328,13 @@ const FacultyDashboard = () => {
                             onClick={() => handleApprove(publication._id)}
                             className="flex-1 px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700 transition-colors"
                           >
-                            ✓ Aprobar
+                            Aprobar
                           </button>
                           <button
                             onClick={() => handleRejectClick(publication)}
                             className="flex-1 px-4 py-2 bg-red-600 text-white rounded-md hover:bg-red-700 transition-colors"
                           >
-                            ✗ Rechazar
+                            Rechazar
                           </button>
                         </div>
                       </div>
@@ -352,13 +346,13 @@ const FacultyDashboard = () => {
 
             {activeTab === 'students' && (
               <div className="text-center py-12">
-                <p className="text-gray-500">Gestión de estudiantes - Próximamente</p>
+                <p className="text-gray-500">Gestión de estudiantes - próximamente</p>
               </div>
             )}
 
             {activeTab === 'announcements' && (
               <div className="text-center py-12">
-                <p className="text-gray-500">Crear anuncios - Próximamente</p>
+                <p className="text-gray-500">Crear anuncios - próximamente</p>
               </div>
             )}
           </div>
@@ -369,7 +363,7 @@ const FacultyDashboard = () => {
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
           <div className="bg-white rounded-lg p-6 max-w-md w-full mx-4">
             <h3 className="text-lg font-semibold text-gray-900 mb-4">
-              Rechazar Publicación
+              Rechazar publicación
             </h3>
             <p className="text-sm text-gray-600 mb-4">
               Por favor proporciona una razón para el rechazo de "{selectedPublication?.title}"
@@ -396,7 +390,7 @@ const FacultyDashboard = () => {
                 onClick={handleRejectConfirm}
                 className="flex-1 px-4 py-2 bg-red-600 text-white rounded-md hover:bg-red-700"
               >
-                Confirmar Rechazo
+                Confirmar rechazo
               </button>
             </div>
           </div>

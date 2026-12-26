@@ -1,9 +1,8 @@
 // src/pages/SignUp.jsx
 import React, { useState, useEffect } from 'react';
 import axiosInstance from '../../utils/axiosInstance';
-import { FaEye, FaEyeSlash } from "react-icons/fa";
+import { FaCheckCircle, FaEye, FaEyeSlash, FaRegCircle } from "react-icons/fa";
 import { Link, useNavigate, useLocation } from 'react-router-dom';
-import loginIcons from '../../assest/signin.png';
 import imageTobase64 from '../../helpers/imageTobase64';
 import SummaryApi from '../../common';
 import { toast } from 'react-toastify';
@@ -12,8 +11,8 @@ import CascadingSelect from '../../components/hierarchy/CascadingSelect';
 
 
 const PasswordRequirement = ({ met, label }) => (
-  <p className={`flex items-center ${met ? 'text-green-500' : 'text-gray-500'}`}>
-    <span className='mr-2'>{met ? '✔' : '❌'}</span>
+  <p className={`flex items-center ${met ? 'text-green-600' : 'text-gray-500'}`}>
+    {met ? <FaCheckCircle className='mr-2 shrink-0' aria-hidden='true' /> : <FaRegCircle className='mr-2 shrink-0' aria-hidden='true' />}
     {label}
   </p>
 );
@@ -102,7 +101,7 @@ export default function SignUp() {
       password: newPassword,
       confirmPassword: newPassword
     }));
-    toast.success('¡Se ha generado una contraseña segura!');
+    toast.success('Contraseña segura generada');
   };
 
   const handleOnChange = e => {
@@ -207,47 +206,41 @@ export default function SignUp() {
   };
 
   return (
-    <section id="signup" className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center py-12 px-4">
-      <div className="max-w-md w-full">
-        <div className="text-center mb-8">
-          <div className="inline-flex items-center gap-2 bg-gradient-to-br from-blue-600 to-indigo-700 p-3 rounded-xl mb-4">
-            <span className="text-white font-bold text-2xl">P</span>
-          </div>
-          <h1 className="text-3xl font-bold text-gray-900 mb-2">Únete a Publientis</h1>
-          <p className="text-gray-600">Construye tu futuro académico</p>
-        </div>
-        <div className="bg-white p-8 rounded-2xl shadow-xl">
-          {/* Avatar */}
-          <div className="flex flex-col items-center mb-6">
-            <div className="relative w-24 h-24 rounded-full overflow-hidden">
-              <img
-                src={data.profilePic || loginIcons}
-                alt="Profile"
-                className="w-full h-full object-cover"
-              />
-              <label>
-                <div className="absolute bottom-0 w-full bg-gray-200 bg-opacity-80 text-center py-1 cursor-pointer text-xs">
-                  Subir foto
-                </div>
-                <input type="file" className="hidden" onChange={handleUploadPic} />
-              </label>
-            </div>
-          </div>
+    <section id="signup" className="auth">
+      <div className="auth__inner auth__inner--wide">
+        <h1 className="auth__title">Crea tu cuenta</h1>
+        <p className="auth__lead">
+          ¿Ya tienes una? <Link to="/login" className="link">Inicia sesión</Link>
+        </p>
 
-          <form className="pt-6 flex flex-col gap-4" onSubmit={handleSubmit}>
+          <form className="auth__form" onSubmit={handleSubmit}>
+            {/* Foto */}
+            <div className="flex items-center gap-4">
+              <img
+                src={data.profilePic || '/default-avatar.png'}
+                alt=""
+                className="w-16 h-16 rounded-lg object-cover"
+              />
+              <label className="button-line cursor-pointer focus-within:ring-2 focus-within:ring-ink-600">
+                {data.profilePic ? 'Cambiar foto' : 'Subir foto'}
+                <input type="file" className="sr-only" onChange={handleUploadPic} />
+              </label>
+              <span className="text-sm text-gray-500">Opcional</span>
+            </div>
+
             {/* Rol */}
-            <div>
-              <label className="block mb-2 font-semibold text-gray-700">¿Cuál es tu rol?</label>
+            <div className="field">
+              <label htmlFor="signup-role">¿Cuál es tu rol?</label>
               <select
+                id="signup-role"
                 name="role"
                 value={data.role}
                 onChange={handleOnChange}
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                 required
               >
-                <option value="STUDENT">🎓 Egresado / Estudiante</option>
-                <option value="FACULTY">👨‍🏫 Docente / Facultad</option>
-                <option value="ORGANIZATION">🏢 Empresa / Institución</option>
+                <option value="STUDENT">Egresado / estudiante</option>
+                <option value="FACULTY">Docente / facultad</option>
+                <option value="ORGANIZATION">Empresa / institución</option>
               </select>
               {data.role === 'FACULTY' && (
                 <p className="mt-2 text-sm text-gray-600">
@@ -257,49 +250,49 @@ export default function SignUp() {
             </div>
 
             {/* Nombre */}
-            <div>
-              <label className="block mb-2 font-semibold text-gray-700">Nombre completo</label>
+            <div className="field">
+              <label htmlFor="signup-name">Nombre completo</label>
               <input
                 type="text"
+                id="signup-name"
                 name="name"
                 value={data.name}
                 onChange={handleOnChange}
                 required
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                 placeholder="Juan Pérez"
               />
             </div>
 
             {/* Email */}
-            <div>
-              <label className="block mb-2 font-semibold text-gray-700">Correo electrónico</label>
+            <div className="field">
+              <label htmlFor="signup-email">Correo electrónico</label>
               <input
                 type="email"
+                id="signup-email"
                 name="email"
                 value={data.email}
                 onChange={handleOnChange}
                 required
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                 placeholder="tu@email.com"
               />
             </div>
             {/* Teléfono */}
-            <div>
-              <label className="block mb-2 font-semibold text-gray-700">Celular</label>
+            <div className="field">
+              <label htmlFor="signup-tel">Celular</label>
               <input
                 type="tel"
+                id="signup-tel"
                 name="tel"
                 value={data.tel}
                 onChange={handleOnChange}
                 required
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                 placeholder="3001234567"
               />
             </div>
 
             {/* Jerarquía Académica para STUDENT y FACULTY */}
             {['STUDENT', 'FACULTY'].includes(data.role) && (
-              <div className='mb-6'>
+              <div>
                 <CascadingSelect
                   onSelectionComplete={(selection) => {
                     setAcademicHierarchy({
@@ -314,27 +307,28 @@ export default function SignUp() {
             )}
 
             {/* Contraseña */}
-            <div>
-              <div className='flex justify-between items-center mb-2'>
-              <label className="font-semibold text-gray-700">Contraseña</label>
-              <button type='button' onClick={handleSuggestPassword} className='text-xs text-blue-600 hover:underline font-medium'>Sugerir contraseña</button>
-            </div>
-              <div className="w-full border border-gray-300 rounded-lg flex items-center overflow-hidden focus-within:ring-2 focus-within:ring-blue-500 focus-within:border-blue-500">
+            <div className="field">
+              <div className="field__top">
+                <label htmlFor="signup-password">Contraseña</label>
+                <button type='button' onClick={handleSuggestPassword} className='link py-1'>Sugerir contraseña</button>
+              </div>
+              <div className="field__reveal">
                 <input
                   type={showPassword ? "text" : "password"}
+                  id="signup-password"
                   name="password"
+                  autoComplete="new-password"
                   value={data.password}
                   onChange={handleOnChange}
                   required
-                  className="w-full px-4 py-3 border-none outline-none flex-grow"
-                  placeholder="••••••••"
                 />
-                <div
-                  className="px-3 cursor-pointer text-gray-500 hover:text-gray-700"
+                <button
+                  type="button"
+                  aria-label={showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
                   onClick={() => setShowPassword(prev => !prev)}
                 >
                   {showPassword ? <FaEyeSlash /> : <FaEye />}
-                </div>
+                </button>
               </div>
               {data.password && (
                 <div className='mt-2 text-sm'>
@@ -348,40 +342,33 @@ export default function SignUp() {
             </div>
 
             {/* Confirmar contraseña */}
-            <div>
-              <label className="block mb-2 font-semibold text-gray-700">Confirmar contraseña</label>
-              <div className="w-full border border-gray-300 rounded-lg flex items-center overflow-hidden focus-within:ring-2 focus-within:ring-blue-500 focus-within:border-blue-500">
+            <div className="field">
+              <label htmlFor="signup-confirmPassword">Confirmar contraseña</label>
+              <div className="field__reveal">
                 <input
                   type={showConfirmPassword ? "text" : "password"}
+                  id="signup-confirmPassword"
                   name="confirmPassword"
+                  autoComplete="new-password"
                   value={data.confirmPassword}
                   onChange={handleOnChange}
                   required
-                  className="w-full px-4 py-3 border-none outline-none flex-grow"
-                  placeholder="••••••••"
                 />
-                <div
-                  className="px-3 cursor-pointer text-gray-500 hover:text-gray-700"
+                <button
+                  type="button"
+                  aria-label={showConfirmPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
                   onClick={() => setShowConfirmPassword(prev => !prev)}
                 >
                   {showConfirmPassword ? <FaEyeSlash /> : <FaEye />}
-                </div>
+                </button>
               </div>
             </div>
 
             {/* Botón */}
-            <button disabled={loading} className='w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 disabled:bg-gray-400 transition-all mt-6'>
-                {loading ? 'Creando cuenta...' : 'Crear Cuenta'}
-              </button>
+            <button disabled={loading} className='button'>
+              {loading ? 'Creando cuenta' : 'Crear cuenta'}
+            </button>
           </form>
-
-          <p className="mt-6 text-center text-gray-600">
-            ¿Ya tienes cuenta?{" "}
-            <Link to="/login" className="text-blue-600 hover:text-blue-700 font-semibold hover:underline">
-              Inicia sesión
-            </Link>
-          </p>
-        </div>
       </div>
     </section>
   );

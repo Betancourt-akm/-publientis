@@ -116,9 +116,6 @@ const EvaluationForm = ({ application, evaluatorType, onClose, onSuccess }) => {
           <p className="form-subtitle">
             {application?.jobOffer?.title || 'Práctica Profesional'}
           </p>
-          <p className="evaluation-info">
-            Tu evaluación ayuda a mejorar la calidad de las prácticas pedagógicas
-          </p>
         </div>
 
         {error && (
@@ -155,10 +152,10 @@ const EvaluationForm = ({ application, evaluatorType, onClose, onSuccess }) => {
           </div>
 
           <div className="feedback-section">
-            <h3>Retroalimentación Cualitativa</h3>
+            <h3>Retroalimentación cualitativa</h3>
 
             <div className="form-group">
-              <label>Fortalezas Destacadas</label>
+              <label>Fortalezas destacadas</label>
               <textarea
                 value={formData.strengths}
                 onChange={(e) => setFormData({ ...formData, strengths: e.target.value })}
@@ -168,7 +165,7 @@ const EvaluationForm = ({ application, evaluatorType, onClose, onSuccess }) => {
             </div>
 
             <div className="form-group">
-              <label>Áreas de Mejora</label>
+              <label>Áreas de mejora</label>
               <textarea
                 value={formData.areasForImprovement}
                 onChange={(e) => setFormData({ ...formData, areasForImprovement: e.target.value })}
@@ -178,7 +175,7 @@ const EvaluationForm = ({ application, evaluatorType, onClose, onSuccess }) => {
             </div>
 
             <div className="form-group">
-              <label>Comentarios Adicionales</label>
+              <label>Comentarios adicionales</label>
               <textarea
                 value={formData.comments}
                 onChange={(e) => setFormData({ ...formData, comments: e.target.value })}
@@ -196,9 +193,6 @@ const EvaluationForm = ({ application, evaluatorType, onClose, onSuccess }) => {
                 />
                 <span>Permitir mostrar esta evaluación en el perfil público</span>
               </label>
-              <p className="visibility-note">
-                Las evaluaciones públicas ayudan a otros a conocer tu desempeño
-              </p>
             </div>
           </div>
 
@@ -220,7 +214,7 @@ const EvaluationForm = ({ application, evaluatorType, onClose, onSuccess }) => {
                 <>Enviando...</>
               ) : (
                 <>
-                  <FaCheckCircle /> Enviar Evaluación
+                  <FaCheckCircle /> Enviar evaluación
                 </>
               )}
             </button>

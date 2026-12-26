@@ -1,0 +1,62 @@
+/* Tokens de diseño de Publientis: blanco, grises y un solo azul. Las familias marker y green
+   se conservan por nombre, pero apuntan a gris y azul; el rojo queda para errores y borrados. Mismos valores que tailwind.config.js. */
+:root {
+  --ink-50: #F3F5F9;
+  --ink-100: #E7EBF3;
+  --ink-200: #CDD5E4;
+  --ink-300: #A5B2CC;
+  --ink-400: #7288B3;
+  --ink-500: #4A6199;
+  --ink-600: #1F3C88;
+  --ink-700: #182F6C;
+  --ink-800: #132555;
+  --ink-900: #0E1B3F;
+  --gray-50: #F6F7F9;
+  --gray-100: #EDEFF3;
+  --gray-200: #DFE3EA;
+  --gray-300: #C6CCD7;
+  --gray-400: #6E788C;
+  --gray-500: #5B6579;
+  --gray-600: #4A5366;
+  --gray-700: #343C4E;
+  --gray-800: #222939;
+  --gray-900: #151B29;
+  --marker-50: #F6F7F9;
+  --marker-100: #EDEFF3;
+  --marker-200: #DFE3EA;
+  --marker-300: #DFE3EA;
+  --marker-400: #1F3C88;
+  --marker-500: #4A5366;
+  --marker-600: #4A5366;
+  --marker-700: #343C4E;
+  --marker-800: #222939;
+  --marker-900: #151B29;
+  --green-50: #F3F5F9;
+  --green-100: #E7EBF3;
+  --green-200: #CDD5E4;
+  --green-300: #A5B2CC;
+  --green-400: #7288B3;
+  --green-500: #4A6199;
+  --green-600: #1F3C88;
+  --green-700: #182F6C;
+  --green-800: #132555;
+  --green-900: #0E1B3F;
+  --red-50: #FAF3F2;
+  --red-100: #F3E3E1;
+  --red-200: #E3C4C0;
+  --red-300: #CF9A94;
+  --red-400: #B9635B;
+  --red-500: #A8443B;
+  --red-600: #963A32;
+  --red-700: #7C2F29;
+  --red-800: #632621;
+  --red-900: #4B1D19;
+
+  --font-text: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-heading: "Bricolage Grotesque", "Figtree", system-ui, sans-serif;
+
+  --line: var(--gray-200);
+  --shadow-card: 0 1px 2px rgba(21, 27, 41, 0.05);
+  --shadow-card-hover: 0 2px 6px rgba(21, 27, 41, 0.1);
+  --shadow-float: 0 12px 32px rgba(21, 27, 41, 0.14);
+}
