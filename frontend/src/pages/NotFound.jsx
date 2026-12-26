@@ -10,7 +10,7 @@ const NotFound = () => {
         <div className="not-found-container">
             <div className="not-found-box">
                 <p className="not-found-code">Error 404</p>
-                <h1>Esta página no está en el horario</h1>
+                <h1>Esta página no existe</h1>
                 
                 <div className="not-found-actions">
                     <Link to="/" className="action-button home-button">

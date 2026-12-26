@@ -583,7 +583,7 @@ const JobBoard = () => {
                   </span>
                   {job.isUrgentReplacement && (
                     <span className="job-card__urgent-badge">
-                      En 24 horas
+                      Suplencia
                     </span>
                   )}
                   <span className="job-card__modality">

@@ -38,7 +38,6 @@ const Login = () => {
         setLoading(true);
         
         console.log('=== INICIANDO LOGIN ===');
-        console.log('Datos de login:', data);
         
         try {
             const response = await axiosInstance.post('/api/auth/login', data);
@@ -48,7 +47,6 @@ const Login = () => {
             console.log('Response completa:', response);
             
             const dataApi = response.data;
-            console.log('Datos de respuesta:', dataApi);
             console.log('dataApi.success:', dataApi.success, 'tipo:', typeof dataApi.success);
             console.log('dataApi.token:', dataApi.token ? 'Presente' : 'Ausente');
 

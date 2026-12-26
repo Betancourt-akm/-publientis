@@ -3,7 +3,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { Context } from '../../context';
 import { usePlatformConfig } from '../../context/PlatformConfigContext';
 import {
-  FaSearch, FaSlidersH, FaTimes, FaExclamationTriangle, FaRedo, FaMapMarkerAlt, FaWhatsapp
+  FaSearch, FaSlidersH, FaTimes, FaExclamationTriangle, FaRedo, FaMapMarkerAlt
 } from 'react-icons/fa';
 import axiosInstance from '../../utils/axiosInstance';
 import SEO from '../../components/SEO';
@@ -12,20 +12,14 @@ import {
   EDU_UNIVERSITY_OPTIONS
 } from '../../common/eduTaxonomy';
 import TalentoCard from '../../components/marketplace/TalentoCard';
-import WeekTimetable from '../../components/marketplace/WeekTimetable';
 import VacanteCard from '../../components/marketplace/VacanteCard';
 import './TalentMarketplace.css';
-
-const WHATSAPP_CONCIERGE_URL =
-  'https://wa.me/573053550028?text=' +
-  encodeURIComponent(
-    'Hola Publientis, busco un profe o practicante urgente para nuestra institución. Área/Materia: ___ | Ciudad: ___ | Modalidad (cobertura docente 24h / práctica / vinculación directa): ___'
-  );
 
 const TalentMarketplace = () => {
   const { user } = useContext(Context);
   const { isModuleEnabled } = usePlatformConfig();
   const navigate = useNavigate();
+  const isOrg = user?.role === 'ORGANIZATION';
   const [searchParams] = useSearchParams();
 
   const academicAndJobsEnabled = isModuleEnabled('academicAndJobsEnabled');
@@ -237,36 +231,26 @@ const TalentMarketplace = () => {
       {/* ── HERO ── */}
       <section className="mp-hero">
         <div className="mp-hero__inner">
-          <div className="mp-hero__split">
-            <div className="mp-hero__text">
-              <h1 className="mp-hero__title">
-                Profes y practicantes para tu colegio
-              </h1>
-
-              <div className="mp-hero__cta-row">
-                <a
-                  href={WHATSAPP_CONCIERGE_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mp-hero__cta mp-hero__cta--primary"
-                >
-                  <FaWhatsapp aria-hidden="true" /> Pedir un profe
-                </a>
-                {academicAndJobsEnabled && (
-                  <Link to="/jobs?type=practica" className="mp-hero__cta mp-hero__cta--outline">
-                    Ver empleos
-                  </Link>
-                )}
-              </div>
-              <Link
-                to={user?.role === 'ORGANIZATION' ? '/jobs/create' : '/sign-up?role=ORGANIZATION'}
-                className="mp-hero__textlink"
-              >
-                {user?.role === 'ORGANIZATION' ? 'Publicar vacante' : 'Registrar mi colegio'}
+          <h1 className="mp-hero__title">
+            {isOrg ? 'Encuentra talento para tu institución' : 'Encuentra tu lugar de práctica o tu empleo'}
+          </h1>
+          <div className="mp-hero__cta-row">
+            {academicAndJobsEnabled && (
+              <Link to={isOrg ? '/jobs/create' : '/jobs'} className="mp-hero__cta mp-hero__cta--primary">
+                {isOrg ? 'Publicar vacante' : 'Ver prácticas y empleos'}
               </Link>
-            </div>
-            <WeekTimetable />
+            )}
+            {!user && (
+              <Link to="/sign-up?role=STUDENT" className="mp-hero__cta mp-hero__cta--outline">
+                Crear mi perfil
+              </Link>
+            )}
           </div>
+          {!user && (
+            <Link to="/sign-up?role=ORGANIZATION" className="mp-hero__textlink">
+              Busco talento para mi institución
+            </Link>
+          )}
         </div>
       </section>
 
@@ -354,7 +338,7 @@ const TalentMarketplace = () => {
                   {academicAndJobsEnabled && (
                     <>
                       <option value="all_jobs">Todos los tipos</option>
-                      <option value="reemplazo_urgente">Suplencia en 24 horas</option>
+                      <option value="reemplazo_urgente">Suplencia</option>
                       <option value="practica_patrocinada">Práctica con patrocinio</option>
                       <option value="practica_academica">Práctica sin patrocinio</option>
                       <option value="empleo">Empleo directo</option>
@@ -490,45 +474,6 @@ const TalentMarketplace = () => {
           </div>
         )}
 
-        {/* TALENT SECTION */}
-        {studentShowcaseEnabled && (
-        <section className="mp-section">
-          <div className="mp-section__header">
-            <div>
-              <h2 className="mp-section__title">
-                {hasSearched && activeTab === 'talent' ? `Talento: ${searchResults.length} ${searchResults.length === 1 ? 'resultado' : 'resultados'}` : 'Talento'}
-              </h2>
-            </div>
-            {!hasSearched && (
-              <Link to="/jobs" className="mp-section__link">
-                Ver todos
-              </Link>
-            )}
-          </div>
-
-          {contentLoading && !hasSearched ? (
-            <div className="mp-loading">
-              <div className="mp-spinner" /><span>Cargando talento...</span>
-            </div>
-          ) : searchLoading && hasSearched && activeTab === 'talent' ? (
-            <div className="mp-loading">
-              <div className="mp-spinner" /><span>Buscando...</span>
-            </div>
-          ) : displayTalent.length > 0 ? (
-            <div className="mp-grid mp-grid--talent">
-              {displayTalent.map(talent => (
-                <TalentoCard key={talent._id} talent={talent} />
-              ))}
-            </div>
-          ) : (
-            <div className="mp-empty">
-              <p>{hasSearched ? 'No se encontraron perfiles con esos criterios.' : 'Aún no hay perfiles publicados.'}</p>
-              {!user && <Link to="/sign-up?role=STUDENT" className="mp-empty__cta">Crear mi perfil</Link>}
-            </div>
-          )}
-        </section>
-        )}
-
         {/* OPPORTUNITIES SECTION */}
         {academicAndJobsEnabled && (
         <section className="mp-section">
@@ -572,6 +517,45 @@ const TalentMarketplace = () => {
         </section>
         )}
 
+
+        {/* TALENT SECTION */}
+        {studentShowcaseEnabled && (
+        <section className="mp-section">
+          <div className="mp-section__header">
+            <div>
+              <h2 className="mp-section__title">
+                {hasSearched && activeTab === 'talent' ? `Talento: ${searchResults.length} ${searchResults.length === 1 ? 'resultado' : 'resultados'}` : 'Talento'}
+              </h2>
+            </div>
+            {!hasSearched && (
+              <Link to="/jobs" className="mp-section__link">
+                Ver todos
+              </Link>
+            )}
+          </div>
+
+          {contentLoading && !hasSearched ? (
+            <div className="mp-loading">
+              <div className="mp-spinner" /><span>Cargando talento...</span>
+            </div>
+          ) : searchLoading && hasSearched && activeTab === 'talent' ? (
+            <div className="mp-loading">
+              <div className="mp-spinner" /><span>Buscando...</span>
+            </div>
+          ) : displayTalent.length > 0 ? (
+            <div className="mp-grid mp-grid--talent">
+              {displayTalent.map(talent => (
+                <TalentoCard key={talent._id} talent={talent} />
+              ))}
+            </div>
+          ) : (
+            <div className="mp-empty">
+              <p>{hasSearched ? 'No se encontraron perfiles con esos criterios.' : 'Aún no hay perfiles publicados.'}</p>
+              {!user && <Link to="/sign-up?role=STUDENT" className="mp-empty__cta">Crear mi perfil</Link>}
+            </div>
+          )}
+        </section>
+        )}
 
         {/* COMMUNITY HINT — solo visible si el módulo social está activo */}
         {socialNetworkEnabled && (

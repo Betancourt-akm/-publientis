@@ -215,7 +215,7 @@ const CreateJobOffer = () => {
                 checked={form.isUrgentReplacement}
                 onChange={(e) => setForm((prev) => ({ ...prev, isUrgentReplacement: e.target.checked }))}
               />
-              Cobertura docente en 24 horas, para suplencias o vacantes urgentes
+              Es una suplencia o una vacante urgente
             </label>
           </div>
         </section>

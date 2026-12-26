@@ -1,5 +1,0 @@
-.wt { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
-.wt__day { padding-bottom: 4px; font-size: 0.875rem; text-align: center; color: var(--gray-500); }
-.wt__cell { height: 68px; border-radius: 8px; background: var(--gray-100); }
-.wt__cell--open { display: grid; place-items: center; background: var(--ink-600); color: #fff; font-size: 0.8125rem; font-weight: 500; }
-@media (max-width: 640px) { .wt { display: none; } }

@@ -95,7 +95,6 @@ const TeacherAvailabilityCard = ({ user, onUpdated }) => {
           <FaBolt className="tac-option__icon" />
           <div>
             <strong>Suplencias</strong>
-            <small>En 24 horas</small>
           </div>
         </label>
 

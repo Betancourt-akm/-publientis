@@ -2,7 +2,6 @@ import React, { useEffect, useContext } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Context } from '../context';
 import SEO from '../components/SEO';
-import WeekTimetable from '../components/marketplace/WeekTimetable';
 
 const AUDIENCES = [
   {
@@ -43,18 +42,17 @@ export default function Home() {
       <div className="page">
         <section className="about-hero">
           <div>
-            <h1>Que ningún grupo se quede sin profe</h1>
+            <h1>Prácticas y empleo en educación</h1>
             <p className="page__lead">
-              Unimos a los colegios de Antioquia con quienes se forman para enseñar.
+              Ayudamos a practicantes y profesionales a encontrar su lugar ideal de prácticas o su empleo.
             </p>
             <div className="page__actions">
-              <Link to="/jobs" className="button">Ver empleos</Link>
+              <Link to="/jobs" className="button">Ver prácticas y empleos</Link>
               {user?._id
                 ? <Link to="/" className="button-line">Explorar talento</Link>
                 : <Link to="/sign-up" className="button-line">Crear cuenta</Link>}
             </div>
           </div>
-          <WeekTimetable />
         </section>
 
         <section className="page__section">

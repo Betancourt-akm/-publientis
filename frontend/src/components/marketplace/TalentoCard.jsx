@@ -77,12 +77,6 @@ const TalentoCard = ({ talent, onAction, jobOfferId }) => {
     cl.academicSupportVerified && cl.backgroundCheckVerified && cl.childProtectionCheckVerified
   );
   const isVerified = talent.profileStatus === 'verified' || hasFullChecklist;
-  const avail = talent.availability || {};
-  const availBadges = [
-    avail.availableForSubstitutions && 'Suplencias 24h',
-    avail.availableForTutoring && 'Tutorías',
-    avail.availableForHourly && 'Horas cátedra'
-  ].filter(Boolean);
   const verifiedItems = [
     cl.academicSupportVerified && 'Soporte académico',
     cl.backgroundCheckVerified && 'Antecedentes',
@@ -90,12 +84,11 @@ const TalentoCard = ({ talent, onAction, jobOfferId }) => {
   ].filter(Boolean);
   const stageLabel = CAREER_STAGE_SHORT[talent.careerStage] || '';
   const uniBadge = EDU_UNIVERSITY_SHORT[talent.originUniversity] || '';
-  const practiceHours = Number(talent.practiceHours || 0);
 
   const headline = talent.headline || talent.academicProgramRef?.name || talent.educationSummary?.field ||
     talent.educationSummary?.degree || 'Programa sin especificar';
   const school = uniBadge || talent.facultyRef?.name || talent.legacyFaculty || talent.educationSummary?.institution;
-  const facts = [school, stageLabel, practiceHours > 0 && `${practiceHours} h en aula`].filter(Boolean);
+  const facts = [school, stageLabel].filter(Boolean);
 
   return (
     <article onClick={goToProfile} className="tc">
@@ -129,7 +122,6 @@ const TalentoCard = ({ talent, onAction, jobOfferId }) => {
       </div>
 
       {facts.length > 0 && <p className="tc__facts">{facts.join(' · ')}</p>}
-      {availBadges.length > 0 && <p className="tc__avail">{availBadges.join(', ')}</p>}
 
       <div className="tc__foot">
         <button type="button" onClick={(e) => { e.stopPropagation(); goToProfile(); }} className="tc__view">

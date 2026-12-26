@@ -135,7 +135,7 @@ const AcademicProfilePage = () => {
   ].filter(Boolean);
   const recurrentAvail = pUser?.availability || {};
   const recurrentAvailLabels = [
-    recurrentAvail.availableForSubstitutions && 'Suplencias académicas (24h)',
+    recurrentAvail.availableForSubstitutions && 'Suplencias',
     recurrentAvail.availableForTutoring && 'Tutorías / clases particulares',
     recurrentAvail.availableForHourly && 'Horas cátedra / media jornada'
   ].filter(Boolean);

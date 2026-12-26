@@ -4,7 +4,7 @@ import { FaCheckCircle } from 'react-icons/fa';
 import './VacanteCard.css';
 
 const getTypeLabel = (type, compensation, isUrgentReplacement) => {
-  if (isUrgentReplacement) return 'Suplencia en 24 horas';
+  if (isUrgentReplacement) return 'Suplencia';
   if (type === 'practica') {
     return compensation?.type === 'remunerada' ? 'Práctica con patrocinio' : 'Práctica académica';
   }

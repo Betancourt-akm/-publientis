@@ -16,7 +16,7 @@ import './HeaderBrand.css';
 const WHATSAPP_CONCIERGE_URL =
   'https://wa.me/573053550028?text=' +
   encodeURIComponent(
-    'Hola Publientis, busco un profe o practicante urgente. Área: ___ | Ciudad: ___ | Modalidad (cobertura docente / práctica / vinculación): ___'
+    'Hola Publientis, busco practicantes o profesionales para mi institución. Área: ___ | Ciudad: ___ | Vínculo (práctica / empleo): ___'
   );
 
 const Header = () => {
@@ -165,10 +165,10 @@ const Header = () => {
               target="_blank"
               rel="noopener noreferrer"
               className="header-concierge-btn"
-              title="¿Buscas profe o practicante urgente? Pídelo por WhatsApp"
+              title="¿Buscas talento para tu institución? Escríbenos por WhatsApp"
             >
               <FaWhatsapp />
-              <span>Profe urgente</span>
+              <span>Busco talento</span>
             </a>
 
             {/* Mobile: search toggle */}
