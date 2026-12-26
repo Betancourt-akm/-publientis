@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useContext } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { Context } from '../../context';
 import { FaStar, FaBookmark, FaTimes, FaCheckCircle } from 'react-icons/fa';
 import axiosInstance from '../../utils/axiosInstance';
@@ -124,9 +124,9 @@ const TalentoCard = ({ talent, onAction, jobOfferId }) => {
       {facts.length > 0 && <p className="tc__facts">{facts.join(' · ')}</p>}
 
       <div className="tc__foot">
-        <button type="button" onClick={(e) => { e.stopPropagation(); goToProfile(); }} className="tc__view">
+        <Link to={`/academic/profile/${talent._id}`} onClick={(e) => e.stopPropagation()} className="tc__view">
           Ver perfil
-        </button>
+        </Link>
         {user?.role === 'ORGANIZATION' && (
           <button
             type="button"

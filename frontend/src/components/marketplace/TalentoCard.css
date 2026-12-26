@@ -39,7 +39,7 @@
   transition: background-color 0.15s ease;
 }
 
-.tc__view { flex: 1; }
+.tc__view { flex: 1; display: grid; place-items: center; text-decoration: none; }
 .tc__save { width: 44px; display: grid; place-items: center; color: var(--gray-600); }
 .tc__view:hover,
 .tc__save:hover:not(:disabled) { background: var(--gray-50); }

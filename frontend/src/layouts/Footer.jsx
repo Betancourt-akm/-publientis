@@ -7,7 +7,7 @@ const COLUMNS = [
   {
     title: 'Colegios y entidades',
     links: [
-      { to: '/', label: 'Buscar talento' },
+      { to: '/sign-up?role=ORGANIZATION', label: 'Registrar mi institución' },
       { to: '/jobs/create', label: 'Publicar una oferta' },
       { to: '/organization-dashboard', label: 'Panel de mi institución' }
     ]

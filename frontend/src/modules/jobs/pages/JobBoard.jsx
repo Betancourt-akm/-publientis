@@ -553,8 +553,8 @@ const JobBoard = () => {
         </div>
       ) : !errorMsg && jobs.length === 0 ? (
         <div className="job-board__empty">
-          <h3>Sin resultados</h3>
-          <p>Prueba con menos filtros.</p>
+          <h3>{activeFilterCount > 0 || search ? "Sin resultados" : "Aún no hay ofertas publicadas"}</h3>
+          {(activeFilterCount > 0 || search) && <p>Prueba con menos filtros.</p>}
           {activeFilterCount > 0 && (
             <button type="button" className="job-board__clear-filters" onClick={clearFilters}>
               Ver todas las oportunidades

@@ -142,3 +142,8 @@
   .profile-head__photo { width: 72px; height: 72px; font-size: 2rem; }
   .profile-head__facts { grid-template-columns: 1fr 1fr; gap: 16px; }
 }
+
+/* Enlaces de texto con área de toque suficiente en móvil */
+@media (max-width: 760px) {
+  .auth__lead .link { display: inline-block; padding: 8px 0; }
+}

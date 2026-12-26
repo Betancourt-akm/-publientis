@@ -251,11 +251,11 @@ const TalentMarketplace = () => {
             </h1>
             {!user && (
               <p className="mp-hero__lead">
-                Conectamos a practicantes y profesionales de la educación con colegios e instituciones.
+                Conectamos a practicantes y profesionales de la educación con colegios e instituciones
               </p>
             )}
             {academicAndJobsEnabled && (
-              <Link to={isOrg ? '/jobs/create' : '/jobs'} className="mp-hero__cta">
+              <Link to={isOrg ? '/jobs/create' : '/jobs'} className={user ? 'mp-hero__cta' : 'mp-hero__textlink'}>
                 {isOrg ? 'Publicar vacante' : 'Ver prácticas y empleos'}
               </Link>
             )}
@@ -539,7 +539,7 @@ const TalentMarketplace = () => {
             <div className="mp-loading">
               <div className="mp-spinner" /><span>Buscando...</span>
             </div>
-          ) : displayJobs.length > 0 ? (
+          ) : loadError ? null : displayJobs.length > 0 ? (
             <div className="mp-grid mp-grid--jobs">
               {displayJobs.map(vacancy => (
                 <VacanteCard key={vacancy._id} vacancy={vacancy} />
@@ -578,7 +578,7 @@ const TalentMarketplace = () => {
             <div className="mp-loading">
               <div className="mp-spinner" /><span>Buscando...</span>
             </div>
-          ) : displayTalent.length > 0 ? (
+          ) : loadError ? null : displayTalent.length > 0 ? (
             <div className="mp-grid mp-grid--talent">
               {displayTalent.map(talent => (
                 <TalentoCard key={talent._id} talent={talent} />

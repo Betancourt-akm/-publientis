@@ -63,6 +63,18 @@
 
 .mp-hero__cta:hover { background: var(--ink-600); color: #fff; }
 
+.mp-hero__textlink {
+  display: inline-block;
+  padding: 12px 0;
+  color: #fff;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--ink-300);
+  text-underline-offset: 4px;
+}
+
+.mp-hero__textlink:hover { color: #fff; text-decoration-color: #fff; }
+
 .mp-doors {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -74,8 +86,8 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  min-height: 400px;
-  padding: 72px 20px 28px;
+  min-height: 344px;
+  padding: 64px 20px 28px;
   border-radius: 140px 140px 0 0;
   color: var(--ink-900);
   text-align: center;
@@ -87,7 +99,8 @@
 .mp-door--tint { background: var(--ink-200); }
 .mp-door:hover { color: var(--ink-900); background: var(--ink-100); }
 .mp-door:focus-visible,
-.mp-hero__cta:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.mp-hero__cta:focus-visible,
+.mp-hero__textlink:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 .mp-door__icon { font-size: 2.5rem; color: var(--ink-600); }
 .mp-door__title { margin-top: 24px; font-family: var(--font-heading, 'Bricolage Grotesque', sans-serif); font-size: 1.5rem; line-height: 1.15; font-weight: 600; }
 .mp-door__text { margin-top: 8px; color: var(--gray-700); }
@@ -103,6 +116,8 @@
   color: #fff;
   font-weight: 600;
 }
+
+.mp-door--tint .mp-door__go { background: transparent; border: 1px solid var(--ink-600); color: var(--ink-600); }
 
 /* Cómo funciona */
 .mp-steps { padding: 0 24px 56px; background: var(--ink-100); }
@@ -434,7 +449,7 @@
   .mp-hero__inner { gap: 28px; }
   .mp-hero__title { margin-bottom: 12px; }
   .mp-hero__lead { margin-bottom: 0; font-size: 1rem; }
-  .mp-hero:not(.mp-hero--compact) .mp-hero__cta { display: none; }
+  .mp-hero__textlink { margin-top: 8px; }
   .mp-doors { grid-template-columns: 1fr; gap: 12px; }
   .mp-door {
     display: grid;

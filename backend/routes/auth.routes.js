@@ -4,6 +4,7 @@ const authController = require('../controller/auth.controller');
 const passport = require('passport');
 // Asegúrate de que la ruta a tu generador de tokens sea correcta
 const { generateToken } = require('../utils/jwt'); 
+const { rateLimits } = require('../middleware/security');
 
 // =================================================
 // --- Rutas de Autenticación Local (Email/Pass) ---
@@ -13,7 +14,7 @@ const { generateToken } = require('../utils/jwt');
 router.post('/register', authController.register);
 
 // Ruta para el inicio de sesión de usuarios
-router.post('/login', authController.login);
+router.post('/login', rateLimits.login, authController.login);
 
 // Ruta para el cierre de sesión
 router.get('/logout', authController.logout);

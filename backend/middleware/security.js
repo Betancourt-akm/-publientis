@@ -3,7 +3,7 @@ const { logSecurity, logAudit } = require('../utils/simpleLogger');
 const rateLimit = require('express-rate-limit');
 
 // Configuración de Rate Limiting
-const createRateLimit = (windowMs, max, message) => {
+const createRateLimit = (windowMs, max, message, options = {}) => {
   return rateLimit({
     windowMs,
     max,
@@ -18,18 +18,46 @@ const createRateLimit = (windowMs, max, message) => {
     skipSuccessfulRequests: false,
     // Usar la configuración por defecto que maneja IPv6 correctamente
     // No necesitamos keyGenerator personalizado
+    ...options
   });
 };
 
+const isReadRequest = (req) => ['GET', 'HEAD', 'OPTIONS'].includes(req.method);
+
 // Rate limits específicos por tipo de endpoint
 const rateLimits = {
-  // Rate limit general
-  // DESARROLLO: 1000 requests por 15 minutos
-  // PRODUCCIÓN: 100 requests por 15 minutos
-  general: createRateLimit(
-    15 * 60 * 1000, // 15 minutos
-    process.env.NODE_ENV === 'production' ? 100 : 1000, // ✅ 1000 en desarrollo
-    'Demasiadas solicitudes desde esta IP, intenta de nuevo en 15 minutos'
+  // Rate limit general, por IP y cada 15 minutos.
+  // Las lecturas tienen un límite amplio porque una universidad o un colegio
+  // comparte una sola IP. Las escrituras conservan el límite de 100.
+  general: [
+    createRateLimit(
+      15 * 60 * 1000,
+      3000,
+      'Demasiadas solicitudes desde esta IP, intenta de nuevo en 15 minutos',
+      { skip: (req) => !isReadRequest(req) }
+    ),
+    createRateLimit(
+      15 * 60 * 1000,
+      process.env.NODE_ENV === 'production' ? 100 : 1000,
+      'Demasiadas solicitudes desde esta IP, intenta de nuevo en 15 minutos',
+      { skip: isReadRequest }
+    )
+  ],
+
+  // Inicio de sesión: 30 intentos fallidos por IP cada 15 minutos.
+  // Se suma al bloqueo por cuenta que ya hace auth.controller.
+  login: createRateLimit(
+    15 * 60 * 1000,
+    30,
+    'Demasiados intentos fallidos desde esta red, intenta de nuevo en 15 minutos',
+    {
+      skipFailedRequests: false,
+      skipSuccessfulRequests: true,
+      handler: (req, res) => res.status(429).json({
+        success: false,
+        message: 'Demasiados intentos fallidos desde esta red. Intenta de nuevo en 15 minutos.'
+      })
+    }
   ),
 
   // Rate limit para autenticación
